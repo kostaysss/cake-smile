@@ -3,27 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Свадебные торты — cake.smile. Индивидуальный проект под вашу пару: дегустация, 11 шагов заказа, от 3000 ₽/кг + дизайн и доставка. Форматы, доставка по СПб и ЛО, сертификаты для площадок." />
+  <meta name="description" content="Свадебные торты — cake.smile. Индивидуальный проект под вашу пару: дегустация, 6 шагов заказа, от 3300 ₽/кг + дизайн и доставка. Форматы, доставка по СПб и ЛО, сертификаты для площадок." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Свадебные торты — cake.smile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -40,10 +45,10 @@
           <p class="lead">Свадебный торт — это отдельный проект, который создаётся для конкретной пары и больше никогда не повторится. Продумаем вкус, форму и дизайн под вашу историю и возьмём на себя ответственную доставку.</p>
           <div class="subhero-actions">
             <a href="#" class="btn btn-primary js-tg">Обсудить свадебный торт</a>
-            <a href="#formats" class="btn btn-outline">Форматы тортов</a>
+            <a href="tastings.html" class="btn btn-outline">Дегустация</a>
           </div>
         </div>
-        <div class="ph ph-subhero"><span>фото</span></div>
+        <figure class="subhero-photo-card"><img src="assets/wedding-hero.jpg" alt="Свадебный торт cake.smile" /></figure>
       </div>
     </div>
   </section>
@@ -51,8 +56,7 @@
   <!-- Начните с дегустации -->
   <section class="section">
     <div class="container">
-      <div class="showcase">
-        <div class="ph ph-showcase"><span>фото</span></div>
+      <div class="showcase wedding-tasting">
         <div class="showcase-body">
           <span class="eyebrow">С чего начать</span>
           <h2>Начните с дегустации</h2>
@@ -61,6 +65,7 @@
             <a href="tastings.html" class="btn btn-primary">Подробнее о дегустации</a>
           </div>
         </div>
+        <figure class="wedding-tasting-photo"><img src="assets/tasting.jpg?v=1" alt="Дегустационный набор начинок cake.smile" loading="lazy" /></figure>
       </div>
     </div>
   </section>
@@ -70,23 +75,18 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Как заказать</span>
-        <h2>Свадебный торт за 11 шагов</h2>
-        <p class="section-sub">Понятный процесс от идеи до готового торта — сопровождаем на каждом этапе.</p>
+        <h2>Свадебный торт за 6 шагов</h2>
+        <p class="section-sub">От вашей идеи до главного десерта свадебного вечера — сопровождаем вас на каждом этапе.</p>
       </div>
-      <ol class="steps">
-        <li>Расскажите нам о вашей идее.</li>
-        <li>Мы обсудим возможность реализации.</li>
-        <li>Рассчитаем необходимый вес.</li>
-        <li>Подберём форму.</li>
-        <li>Подберём дизайн.</li>
-        <li>Рассчитаем стоимость доставки.</li>
-        <li>Заключим договор.</li>
-        <li>Вносится 50% предоплаты.</li>
-        <li>Ближе к мероприятию уточняются все финальные детали.</li>
-        <li>За 2–3 дня производится окончательный расчёт заказа.</li>
-        <li>При необходимости оплату можно разделить на 3 части.</li>
+      <ol class="steps wedding-steps">
+        <li><strong>Обсуждаем вашу идею</strong><br />Знакомимся с концепцией свадьбы, учитываем ваши пожелания и предлагаем варианты реализации</li>
+        <li><strong>Создаём торт на макете</strong><br />Рассчитываем необходимый вес, подбираем форму, дизайн и начинку</li>
+        <li><strong>Согласовываем стоимость</strong><br />Рассчитываем стоимость торта, оформления и доставки до свадебной площадки</li>
+        <li><strong>Бронируем вашу дату</strong><br />Заключаем договор и фиксируем заказ после внесения 50% предоплаты</li>
+        <li><strong>Уточняем финальные детали</strong><br />Ближе к свадьбе согласовываем все нюансы. За 2–3 дня до мероприятия производится окончательный расчёт. А также устанавливается время привоза торта, назначение ответственных по приемке торта.</li>
+        <li><strong>Создаём и доставляем ваш торт</strong><br />Воплощаем согласованную идею и бережно доставляем торт на свадебную площадку.</li>
       </ol>
-      <p class="info-note">Для расчёта веса ориентируемся на <b>180–200 г торта на одного гостя</b>.</p>
+      <p class="info-note">Для вашего удобства предусмотрена возможность разделить оплату на три части.</p>
     </div>
   </section>
 
@@ -95,8 +95,9 @@
     <div class="container">
       <div class="section-head"><span class="eyebrow">Стоимость</span><h2>Из чего складывается цена</h2></div>
       <div class="pricebox">
-        <div class="amount">от 3 000 ₽ / кг<small><span class="plus">+</span> индивидуальный дизайн &nbsp;<span class="plus">+</span> доставка</small></div>
+        <div class="amount">от 3 300 ₽ / кг<small><span class="plus">+</span> индивидуальный дизайн &nbsp;<span class="plus">+</span> доставка</small></div>
       </div>
+      <p class="info-note">Для расчёта веса ориентируемся на <b>180–200 г торта на одного гостя</b>.</p>
       <p class="info-note">Цена состоит из нескольких частей: вес торта, сложность индивидуального дизайна и доставка. Точную стоимость рассчитаем после обсуждения деталей.</p>
     </div>
   </section>
@@ -111,14 +112,14 @@
       </div>
       <div class="delivery-grid">
         <div class="delivery-card"><h3>Охлаждённым</h3><p>Торт доставляется охлаждённым, чтобы сохранить форму и вкус.</p></div>
-        <div class="delivery-card"><h3>Укрепление</h3><p>Конструкция дополнительно укрепляется для перевозки.</p></div>
+        <div class="delivery-card"><h3>Укрепление</h3><p>Используем исключительно металлические конструкции, дополняя их трубочками. Этот способ проверен тремя годами работы со сложными конструкциями.</p></div>
         <div class="delivery-card"><h3>Надёжная сборка</h3><p>Собираем с учётом безопасной транспортировки.</p></div>
         <div class="delivery-card"><h3>Наши курьеры</h3><p>Доставляем сами — без сторонних служб.</p></div>
       </div>
       <div class="pricebox" style="margin-top:34px;">
         <div class="amount" style="font-size:1.7rem;">Санкт-Петербург и Ленинградская область<small>Без холодильника торт может находиться до 3 часов — после доставки сразу поставьте его в холодильник.</small></div>
       </div>
-      <p class="info-note">Можно заказать <b>сопровождение кондитера</b> — стоимость рассчитывается индивидуально в зависимости от сложности торта.</p>
+      <p class="info-note">Можно заказать <b>сопровождение кондитера</b> — стоимость рассчитывается индивидуально в зависимости от сложности торта. Если задумка изначально включает сборку на площадке, доплаты за сопровождение кондитера нет. Менеджер уточнит детали после утверждения макета свадебного торта.</p>
     </div>
   </section>
 
@@ -128,18 +129,19 @@
       <div class="section-head">
         <span class="eyebrow">Форматы</span>
         <h2>Каталог свадебных тортов</h2>
+        <a class="btn btn-outline" href="https://weddywood.ru/members/cakesmile/">Свадебное портфолио</a>
         <p class="section-sub">Выберите формат — на отдельной странице описание, особенности, вес, начинки и примеры работ.</p>
       </div>
       <div class="dessert-grid">
-        <a class="dessert-card" href="wedding-pie.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Торт-пирог</h3><p>Широкий и низкий торт, чаще всего с ягодами.</p><div class="meta">2 начинки · круг/прямоугольник</div></div></a>
-        <a class="dessert-card" href="wedding-longcake.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Лонг-кейк</h3><p>Трендовый длинный торт со свечами с двух сторон.</p><div class="meta">от 6 кг · до 3 начинок</div></div></a>
-        <a class="dessert-card" href="wedding-tiered.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Классический ярусный</h3><p>Ярусы и живые цветы: 1 ярус — 1 начинка.</p><div class="meta">от 4 кг · 2–4 яруса</div></div></a>
-        <a class="dessert-card" href="wedding-oval.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Овальный</h3><p>Изящная форма, одно- и двухъярусный.</p><div class="meta">от 3 кг · двухъярусный от 6 кг</div></div></a>
-        <a class="dessert-card" href="wedding-heart.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Сердце</h3><p>Низкий или высокий торт-сердце с ягодами и рюшами.</p><div class="meta">можно из двух половинок</div></div></a>
-        <a class="dessert-card" href="wedding-unusual.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Необычные формы</h3><p>Торт по вашей истории — концепцию придумаем вместе.</p><div class="meta">индивидуальный проект</div></div></a>
-        <a class="dessert-card" href="wedding-desserts.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Торт + десерты</h3><p>Небольшой торт и дополнительные десерты для гостей.</p><div class="meta">больше вкусов · этажерки</div></div></a>
-        <a class="dessert-card" href="wedding-intimate.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>На камерную свадьбу</h3><p>Небольшой торт для тёплого праздника в узком кругу.</p><div class="meta">камерный формат</div></div></a>
-        <a class="dessert-card" href="wedding-dopamine.html"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Дофаминовый торт</h3><p>Яркий, радостный и «вкусный» на вид дизайн.</p><div class="meta">цвет и настроение</div></div></a>
+        <a class="dessert-card" href="wedding-pie.html"><div class="subhero-photo-card"><img src="assets/wedding-pie-hero.jpg" alt="Круглый свадебный торт-пирог с малиной" loading="lazy" /></div><div class="dessert-info"><h3>Торт-пирог</h3><p>Широкий и низкий торт, чаще всего с ягодами.</p><div class="meta">2 начинки · круг/прямоугольник</div></div></a>
+        <a class="dessert-card" href="wedding-longcake.html"><div class="subhero-photo-card"><img src="assets/wedding-longcake-hero.jpg" alt="Свадебный лонг-кейк с ягодами" loading="lazy" /></div><div class="dessert-info"><h3>Лонг-кейк</h3><p>Трендовый длинный торт со свечами.</p><div class="meta">от 4 кг · до 3 начинок</div></div></a>
+        <a class="dessert-card" href="wedding-tiered.html"><div class="subhero-photo-card"><img src="assets/wedding-hero.jpg" alt="Молодожёны у классического ярусного торта" loading="lazy" /></div><div class="dessert-info"><h3>Классический ярусный</h3><p>1 ярус = 1 начинка</p><div class="meta">От 2 ярусов</div></div></a>
+        <a class="dessert-card" href="wedding-oval.html"><div class="dessert-info"><h3>Овальный</h3><p>Изящная форма, одно- и двухъярусный.</p><div class="meta">от 3 кг · двухъярусный от 6 кг</div></div></a>
+        <a class="dessert-card" href="wedding-heart.html"><div class="subhero-photo-card"><img src="assets/design-2.jpg" alt="Торт-сердце с бордовыми розами" loading="lazy" /></div><div class="dessert-info"><h3>Сердце</h3><p>Низкий или высокий торт-сердце с ягодами и рюшами.</p><div class="meta">можно из двух половинок</div></div></a>
+        <a class="dessert-card" href="wedding-unusual.html"><div class="subhero-photo-card"><img src="assets/design-4.jpg" alt="Скульптурный торт в форме вишен" loading="lazy" /></div><div class="dessert-info"><h3>Необычные формы</h3><p>Торт по вашей истории — концепцию придумаем вместе.</p><div class="meta">индивидуальный проект</div></div></a>
+        <a class="dessert-card" href="wedding-desserts.html"><div class="dessert-info"><h3>Торт + десерты</h3><p>Небольшой торт и дополнительные десерты для гостей.</p><div class="meta">больше вкусов · этажерки</div></div></a>
+        <a class="dessert-card" href="wedding-intimate.html"><div class="dessert-info"><h3>На камерную свадьбу</h3><p>Небольшой торт для тёплого праздника в узком кругу.</p><div class="meta">камерный формат</div></div></a>
+        <a class="dessert-card" href="wedding-dopamine.html"><div class="subhero-photo-card"><img src="assets/wedding.png" alt="Яркий многоярусный свадебный торт" loading="lazy" /></div><div class="dessert-info"><h3>Дофаминовый торт</h3><p>Яркий, радостный и «вкусный» на вид дизайн.</p><div class="meta">цвет и настроение</div></div></a>
       </div>
     </div>
   </section>
@@ -150,15 +152,15 @@
       <div class="section-head">
         <span class="eyebrow">Дополнения</span>
         <h2>Дополнения к свадебному торту</h2>
-        <p class="section-sub">Каталог дополнительных услуг, чтобы собрать сладкую зону под ключ.</p>
+        <p class="section-sub">Поможем собрать ваш заказ под ключ.</p>
       </div>
       <div class="dessert-grid">
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Свечи</h3><p>Свечи для длинного торта.</p><div class="meta">от 300 ₽</div></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Макаронс</h3><p>Для welcome-зоны, с инициалами и в палитре свадьбы.</p><div class="meta">персонализация</div></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Подарки гостям</h3><p>Макаронс в упаковке, шоколадки, памятные карточки.</p><div class="meta">комплимент вечера</div></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Детский стол</h3><p>Кейк-попсы, капкейки, макаронс, трайфлы.</p><div class="meta">для маленьких гостей</div></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Этажерки</h3><p>Круглые, квадратные и другие — под количество гостей.</p><div class="meta">аренда</div></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Посуда</h3><p>Креманки и другие элементы для welcome-зоны.</p><div class="meta">аренда</div></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img class="" src="assets/cake-photo-161.jpg" alt="Свечи для свадебного торта" loading="lazy" /></div><div class="dessert-info"><h3>Свечи</h3><p>Свечи для длинного торта.</p><div class="meta">от 300 ₽</div></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img class="" src="assets/cake-photo-164.jpg" alt="Макаронс" loading="lazy" /></div><div class="dessert-info"><h3>Макаронс</h3><p>Для welcome-зоны, с инициалами и в палитре свадьбы.</p><div class="meta">персонализация</div></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img class="" src="assets/cake-photo-165.jpg" alt="Подарки гостям" loading="lazy" /></div><div class="dessert-info"><h3>Подарки гостям</h3><p>Макаронс в упаковке, шоколадки, памятные карточки.</p><div class="meta">комплимент вечера</div></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img class="" src="assets/cake-photo-166.jpg" alt="Десерты для детского стола" loading="lazy" /></div><div class="dessert-info"><h3>Детский стол</h3><p>Кейк-попсы, капкейки, макаронс, трайфлы.</p><div class="meta">для маленьких гостей</div></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img class="" src="assets/cake-photo-162.jpg" alt="Этажерки для десертов" loading="lazy" /></div><div class="dessert-info"><h3>Этажерки</h3><p>Круглые, квадратные и другие — под количество гостей.</p><div class="meta">аренда</div></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img class="" src="assets/cake-photo-49.jpg" alt="Посуда для свадебных десертов" loading="lazy" /></div><div class="dessert-info"><h3>Посуда</h3><p>Креманки и другие элементы для welcome-зоны.</p><div class="meta">аренда</div></div></div>
       </div>
     </div>
   </section>
@@ -167,7 +169,7 @@
   <section class="section" id="certificates">
     <div class="container">
       <div class="showcase">
-        <div class="ph ph-showcase"><span>фото</span></div>
+        <figure class="subhero-photo-card"><img src="assets/wedding-certificate-section-154.jpg" alt="Молодожёны со свадебным тортом cake.smile" loading="lazy" /></figure>
         <div class="showcase-body">
           <span class="eyebrow">Документы</span>
           <h2>Сертификаты для площадки</h2>
@@ -180,14 +182,13 @@
     </div>
   </section>
 
-  <!-- Отзывы -->
-  <section class="section section-alt">
+  <section class="section section-alt" id="wedding-reviews">
     <div class="container">
-      <div class="section-head"><span class="eyebrow">Отзывы</span><h2>Свадебные торты наших пар</h2></div>
-      <div class="reviews">
-        <figure class="review"><div class="stars">★★★★★</div><blockquote>Заказывали трёхъярусный торт с живыми цветами. Привезли идеально собранным, гости не могли поверить, что это домашняя кондитерская.</blockquote><figcaption>Анна и Павел</figcaption></figure>
-        <figure class="review"><div class="stars">★★★★★</div><blockquote>Сделали торт по нашей истории — с деталями из путешествий. Это было точное попадание, спасибо за концепцию!</blockquote><figcaption>Мария и Илья</figcaption></figure>
-        <figure class="review"><div class="stars">★★★★★</div><blockquote>Площадка попросила сертификаты — всё предоставили без вопросов. И сам торт был бесподобным.</blockquote><figcaption>Екатерина и Роман</figcaption></figure>
+      <div class="section-head"><h2>Отзывы о свадебных тортах</h2></div>
+      <div class="wedding-review-grid">
+        <figure><img src="assets/wedding-review-1.jpg" alt="Свадебный отзыв клиентов cake.smile, карточка 1" width="1024" height="1280" loading="lazy" /></figure>
+        <figure><img src="assets/wedding-review-2.jpg" alt="Свадебный отзыв клиентов cake.smile, карточка 2" width="1024" height="1280" loading="lazy" /></figure>
+        <figure><img src="assets/wedding-review-3.jpg" alt="Свадебный отзыв клиентов cake.smile, карточка 3" width="1024" height="1280" loading="lazy" /></figure>
       </div>
     </div>
   </section>
@@ -203,7 +204,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -217,17 +218,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

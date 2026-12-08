@@ -10,20 +10,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -41,22 +46,43 @@
       <div class="delivery-grid">
         <div class="delivery-card">
           <div class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 10h3.5L21 13v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg></div>
-          <h3>Доставка</h3><p>По городу и ближайшим пригородам. Точную стоимость рассчитаем по адресу.</p>
+          <h3 id="delivery">Доставка</h3>
+          <p>Мы оформляем доставку исключительно нашей службой доставки, чтобы вы оставались спокойны вплоть до получения заказа.</p>
+          <p>Если доставка нашим курьером вам не подойдёт, можно самостоятельно вызвать своего курьера.</p>
+          <p>Интервалы доставки — <strong>10:00–13:00, 13:00–16:00 и 16:00–19:00</strong>. Если вам нужен другой интервал или конкретное время, уточните это у менеджера.</p>
         </div>
         <div class="delivery-card">
           <div class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div>
-          <h3>Самовывоз</h3><p>Забрать заказ можно из нашей точки. Адрес и удобное время согласуем заранее.</p>
+          <h3>Самовывоз</h3><p>Самовывоз по адресу: <a href="https://yandex.ru/maps/org/cakesmile_ru/232460557740?si=c7c5fm4rxqwjqpt8vgndkjw0hg">просп. Металлистов, 117, Санкт-Петербург</a>. Ориентир — 4-я парадная. Вход справа через коричневую металлическую дверь с надписью «Вход для курьеров». Время самовывоза согласуем заранее.</p>
         </div>
         <div class="delivery-card">
           <div class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div>
-          <h3>Оплата</h3><p>Удобным способом — наличными или переводом. Дату закрепляет предоплата.</p>
+          <h3>Оплата</h3><p>Менеджер отправит ссылку на оплату после уточнения всех деталей заказа. Оплата вносится в размере 100%. Свадебные и корпоративные заказы можно оплатить частями.</p>
         </div>
         <div class="delivery-card">
           <div class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div>
-          <h3>Часы работы</h3><p>Ежедневно 08:00 — 18:00. Заказы рекомендуем оформлять заранее.</p>
+          <h3>Часы работы</h3><p>08:00–18:00. Заказы рекомендуем оформлять заранее.</p>
         </div>
       </div>
-      <p class="info-note">Точный адрес точки самовывоза, зону доставки и способы оплаты подскажем в Telegram при оформлении заказа.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="returns">
+    <div class="container">
+      <div class="section-head"><h2>Возврат</h2></div>
+      <div class="delivery-grid return-grid">
+        <div class="delivery-card">
+          <h3>В каких случаях происходит?</h3>
+          <ol>
+            <li>При отмене заказа менее чем за двое суток до даты выдачи заказа — оплата не возвращается.</li>
+            <li>В случае, если торт не понравился по вкусу и есть возражения по другим причинам, не соответствующим ожиданиям — оплата возвращается только при возврате 3/4 части торта.</li>
+          </ol>
+        </div>
+        <div class="delivery-card">
+          <h3>Как нужно вернуть торт?</h3>
+          <p>С помощью личного транспортного средства или с помощью доставки (стоимость доставки оплачивает клиент).</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -71,7 +97,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -85,17 +111,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

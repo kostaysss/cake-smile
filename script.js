@@ -20,17 +20,22 @@
   var burger = document.getElementById("burger");
   var nav = document.getElementById("nav");
   if (burger && nav) {
-    burger.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var setMenuOpen = function (open) {
+      nav.classList.toggle("open", open);
       burger.classList.toggle("open", open);
-      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-expanded", String(open));
+    };
+
+    burger.addEventListener("click", function () {
+      setMenuOpen(burger.getAttribute("aria-expanded") !== "true");
     });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        nav.classList.remove("open");
-        burger.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
-      }
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !nav.classList.contains("open")) return;
+      setMenuOpen(false);
+      burger.focus();
     });
   }
 
@@ -76,7 +81,7 @@
       };
       var msg =
         "Здравствуйте! Хочу заказать торт в cake.smile:\n" +
-        "• Формат: " + pick("format") + "\n" +
+        "• Количество гостей: " + pick("format") + "\n" +
         "• Повод: " + pick("occasion") + "\n" +
         "• Вкус: " + pick("taste") + "\n" +
         "Подскажите, пожалуйста, по стоимости и срокам.";
@@ -145,41 +150,23 @@
     window.addEventListener("pointerup", function () { down = false; });
   })();
 
-  /* ===== Появление блоков при прокрутке (хаотичный порядок) ===== */
+  /* Section headings softly fade in on their first entry. */
   (function () {
     if (!("IntersectionObserver" in window)) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    var sel = [
-      ".section-head", ".hero-split-text", ".hero-photo-card",
-      ".tasting", ".showcase", ".subhero",
-      ".contacts-hero", ".cl-row", ".calc-fields", ".calc-summary",
-      "[class*='-card']", "[class*='-grid'] > *",
-      ".pricebox", ".info-note", ".info-card", ".step",
-      ".ph-gal", ".ag-pol", ".about-polaroid",
-      ".footer-col"
-    ].join(",");
-
-    var all = Array.prototype.slice.call(document.querySelectorAll(sel));
-    // только внешние элементы (без отмеченного предка) — чтобы не было вложенных анимаций
-    var nodes = all.filter(function (n) {
-      return !all.some(function (m) { return m !== n && m.contains(n); });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.add("section-arrived");
+      });
     });
 
-    var variants = ["rv-up", "rv-down", "rv-scale"];
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
-
-    nodes.forEach(function (el) {
-      if (el.getBoundingClientRect().top < vh) return; // уже видно при загрузке — не прячем (без мигания)
-      el.classList.add("reveal", variants[(Math.random() * variants.length) | 0]);
-      el.style.transitionDelay = (Math.random() * 0.14).toFixed(2) + "s";
-      io.observe(el);
+    document.querySelectorAll(".section-head").forEach(function (heading) {
+      if (heading.getBoundingClientRect().top >= window.innerHeight) {
+        observer.observe(heading);
+      }
     });
   })();
 })();

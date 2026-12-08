@@ -10,22 +10,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=157" />
+  <link rel="stylesheet" href="styles.css?v=174" />
 </head>
 <body class="home">
 
   <!-- Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="#top" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="#tastings">Дегустации</a>
-        <a href="#catalog">Каталог</a>
-        <a href="#designs">Дизайны</a>
-        <a href="#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="#about">О нас</a>
-        <a href="#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="#tastings">Дегустация</a>
+          <a href="#catalog">Каталог</a>
+          <a href="#designs">Примеры дизайнов</a>
+          <a href="#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="#about">О нас</a>
+          <a href="#partners">Сотрудничество</a>
+          <a href="#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -39,11 +44,11 @@
       <div class="hero-d-main">
         <div class="hero-d-card">
           <span class="eyebrow">Кондитерская с индивидуальным подходом</span>
-          <h1 class="hero-brand">cake<span class="dot">.</span>smile</h1>
+          <h1 class="hero-brand"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></h1>
           <p class="hero-slogan">Безупречный вкус и внешний вид под ваше ТЗ — наш базовый минимум. Ценность — в деталях, ответственности за результат и сервисе на каждом этапе.</p>
           <div class="hero-actions">
             <a href="#" class="btn btn-primary js-tg">Написать в Telegram</a>
-            <a href="#tastings" class="btn btn-outline">Наши дегустации</a>
+            <a href="tel:+79819479913" class="btn btn-outline">8 (981) 947-99-13</a>
           </div>
         </div>
       </div>
@@ -57,10 +62,10 @@
   <div class="works-strip">
     <div class="container">
       <div class="ws-grid">
-        <a class="ws-card" href="catalog-wedding.html" data-cap="Свадебные"><img src="assets/design-1.jpg" alt="Свадебные торты" loading="lazy" /></a>
-        <a class="ws-card" href="catalog-birthday.html" data-cap="На праздник"><img src="assets/design-2.jpg" alt="Торты на праздник" loading="lazy" /></a>
-        <a class="ws-card" href="catalog-kids.html" data-cap="Детские"><img src="assets/design-3.jpg" alt="Детские торты" loading="lazy" /></a>
-        <a class="ws-card" href="designs.html" data-cap="Авторские"><img src="assets/design-4.jpg" alt="Авторские дизайны" loading="lazy" /></a>
+        <a class="ws-card" href="catalog-wedding.html" data-cap="Свадебные"><img src="assets/wedding-pie-hero.jpg" alt="Свадебный торт-пирог с малиной" loading="lazy" /></a>
+        <a class="ws-card" href="catalog-birthday.html" data-cap="На праздник"><img src="assets/cake-photo-2.jpg" alt="Праздничный торт с лебедем и капкейками" loading="lazy" /></a>
+        <a class="ws-card" href="catalog-kids.html" data-cap="Детские"><img src="assets/cake-photo-6.jpg" alt="Розовый детский торт с медвежонком и зайцем" loading="lazy" /></a>
+        <a class="ws-card" href="designs.html" data-cap="Авторские"><img src="assets/design-example-74.jpg" alt="Авторский торт в форме аккордеона" loading="lazy" /></a>
       </div>
     </div>
   </div>
@@ -113,21 +118,21 @@
 
         <article class="cat-card">
           <div class="cat-media">
-            <img class="cat-photo" src="assets/kids.png?v=2" alt="Детский торт-Тоторо в праздничном колпаке" />
+            <img class="cat-photo" src="assets/cake-photo-6.jpg" alt="Детский торт cake.smile" loading="lazy" />
           </div>
           <div class="cat-body"><h3>Детский праздник</h3><a href="catalog-kids.html" class="cat-more">Подробнее →</a></div>
         </article>
 
         <article class="cat-card">
           <div class="cat-media">
-            <img class="cat-photo" src="assets/birthday.jpg?v=1" alt="Торт на день рождения со свечами" />
+            <img class="cat-photo" src="assets/cake-photo-2.jpg" alt="Праздничный торт cake.smile" loading="lazy" />
           </div>
           <div class="cat-body"><h3>День рождения</h3><a href="catalog-birthday.html" class="cat-more">Подробнее →</a></div>
         </article>
 
         <article class="cat-card">
           <div class="cat-media">
-            <img class="cat-photo" src="assets/tiramisu.png?v=2" alt="Тирамису на десертной тележке" />
+            <img class="cat-photo cat-photo--tiramisu" src="assets/tiramisu-hero.jpg" alt="Тирамису в сервировочной чаше" />
           </div>
           <div class="cat-body"><h3>Тирамису</h3><a href="catalog-tiramisu.html" class="cat-more">Подробнее →</a></div>
         </article>
@@ -176,14 +181,21 @@
             <li>Медовик</li>
             <li>Красный бархат</li>
             <li>Фисташка-малина</li>
-            <li>Солёная карамель</li>
+            <li>Сникерс</li>
             <li>и другие</li>
           </ul>
           <div class="showcase-actions">
             <a href="fillings.html" class="btn btn-primary">Посмотреть все начинки</a>
           </div>
         </div>
-        <img class="showcase-photo" src="assets/fillings-hero.jpg?v=1" alt="Разрезы авторских тортов cake.smile" />
+        <div class="showcase-cuts" aria-label="Разрезы авторских тортов">
+          <img src="assets/filling-cut-16.jpg" alt="Медовик в разрезе" loading="lazy" />
+          <img src="assets/filling-cut-26.jpg" alt="Наполеон в разрезе" loading="lazy" />
+          <img src="assets/filling-cut-21.jpg" alt="Фисташка-малина в разрезе" loading="lazy" />
+          <img src="assets/filling-cut-14.jpg" alt="Сникерс в разрезе" loading="lazy" />
+          <img src="assets/filling-cut-12.jpg" alt="Манго-маракуйя в разрезе" loading="lazy" />
+          <img src="assets/filling-cut-10.jpg" alt="Красный бархат с клубникой в разрезе" loading="lazy" />
+        </div>
       </div>
     </div>
   </section>
@@ -209,6 +221,14 @@
             <li>поставки десертов в кафе и рестораны, которые знает каждый петербуржец;</li>
             <li>индивидуальные заказы — от небольших бенто-тортов до масштабных тортов на 200 человек.</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="about-team">
+        <img src="assets/about-team.jpg" alt="Команда кондитерской cake.smile" loading="lazy" />
+        <div>
+          <h3>Команда cake.smile</h3>
+          <p>Вместе готовим десерты для кафе и ресторанов и создаём торты по индивидуальным заказам.</p>
         </div>
       </div>
 
@@ -245,7 +265,8 @@
         <div class="pp-text">
           <span class="pp-label">Сотрудничество</span>
           <h2>Кафе и <em>ресторанам</em></h2>
-          <p class="pp-lead">Готовим десерты для кафе, ресторанов и кофеен — от отдельных позиций в меню до регулярных поставок под ваш поток гостей. Разрабатываем под концепцию заведения, подбираем вкусы и подачу, работаем стабильно по объёму и срокам.</p>
+          <p class="pp-lead">Для китайской сети ресторанов мы готовим юэбины и моти-мункейки, а для кофеен и ресторанов с классическим меню — чизкейки, медовики, макаронс и кукис.</p>
+          <p class="pp-lead">Обсудим ваш запрос и проведём серию дегустаций. Вместе выберем вкусы, подберём размер порции, нарезку и подачу. Заранее согласуем объём и график поставок, чтобы каждая партия приезжала вовремя и в нужном количестве. Подготовим все необходимые документы, включая лабораторные испытания на поставляемую продукцию.</p>
           <a href="#" class="pp-btn js-tg">Обсудить сотрудничество</a>
         </div>
         <figure class="pp-photo"><img src="assets/partners.jpg?v=1" alt="Авторские десерты cake.smile — для кафе и ресторанов" loading="lazy" /></figure>
@@ -264,6 +285,7 @@
       <div class="contacts-v2">
         <div class="contacts-hero">
           <div class="ch-ico"><svg class="ic" viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.8.1 2.1l4.7 1.4 1.8 5.4c.3.9 1.4 1 2 .3l2.5-2.6 4.6 3.4c.7.5 1.7.1 1.9-.7L23 4.9c.2-1-.7-1.8-1.5-1.4Z"/><path d="m8 14 9-7-6.5 8"/></svg></div>
+          <img class="ch-brand" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" loading="lazy" />
           <div class="ch-body">
             <h3>Напишите в Telegram</h3>
             <p>Обсудим вкус, декор и дату. Поможем собрать заказ и рассчитаем стоимость.</p>
@@ -271,11 +293,11 @@
           </div>
         </div>
         <div class="contacts-list">
-          <a class="cl-row" href="https://instagram.com/cake.smile" target="_blank" rel="noopener"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="cl-txt"><span class="clabel">Instagram</span><span class="cl-val">@cake.smile</span></span></a>
-          <a class="cl-row" href="tel:+70000000000"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5c0 8.3 6.7 15 15 15 .8 0 1.5-.7 1.5-1.5v-2.6c0-.7-.5-1.3-1.2-1.5l-2.7-.5c-.6-.1-1.2.1-1.5.6l-.7.9C11.7 14 10 12.3 8.6 10l.9-.7c.5-.3.7-.9.6-1.5l-.5-2.7C9.4 4.5 8.8 4 8.1 4H5.5C4.7 4 4 4.7 4 5Z"/></svg></span><span class="cl-txt"><span class="clabel">Телефон</span><span class="cl-val">+7 (000) 000-00-00</span></span></a>
-          <a class="cl-row" href="mailto:hello@cakesmile.ru"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span class="cl-txt"><span class="clabel">Почта</span><span class="cl-val">hello@cakesmile.ru</span></span></a>
-          <div class="cl-row"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="cl-txt"><span class="clabel">Адрес</span><span class="cl-val">Город · точка самовывоза (уточняется)</span></span></div>
-          <div class="cl-row"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="cl-txt"><span class="clabel">Время работы</span><span class="cl-val">Ежедневно 08:00 — 18:00</span></span></div>
+          <a class="cl-row" href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4" target="_blank" rel="noopener"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="cl-txt"><span class="clabel">Instagram</span><span class="cl-val">@cakesmile.ru</span></span></a>
+          <a class="cl-row" href="tel:+79819479913"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5c0 8.3 6.7 15 15 15 .8 0 1.5-.7 1.5-1.5v-2.6c0-.7-.5-1.3-1.2-1.5l-2.7-.5c-.6-.1-1.2.1-1.5.6l-.7.9C11.7 14 10 12.3 8.6 10l.9-.7c.5-.3.7-.9.6-1.5l-.5-2.7C9.4 4.5 8.8 4 8.1 4H5.5C4.7 4 4 4.7 4 5Z"/></svg></span><span class="cl-txt"><span class="clabel">Телефон</span><span class="cl-val">8 (981) 947-99-13</span></span></a>
+          <a class="cl-row" href="mailto:cakesmile_ru@mail.ru"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span class="cl-txt"><span class="clabel">Почта</span><span class="cl-val">cakesmile_ru@mail.ru</span></span></a>
+          <div class="cl-row"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="cl-txt"><span class="clabel">Адрес</span><span class="cl-val"><a href="https://yandex.ru/maps/org/cakesmile_ru/232460557740?si=c7c5fm4rxqwjqpt8vgndkjw0hg">Санкт-Петербург, проспект Металлистов, 117</a><br />Ориентир — 4-я парадная. Вход справа через коричневую металлическую дверь с надписью «Вход для курьеров».</span></span></div>
+          <div class="cl-row"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="cl-txt"><span class="clabel">Время работы</span><span class="cl-val">08:00–18:00</span></span></div>
         </div>
       </div>
     </div>
@@ -294,12 +316,14 @@
           <figure class="calc-photo"><img src="assets/order.jpg?v=2" alt="Примеры тортов cake.smile: кремовый с фруктами, свадебный и малиновый" loading="lazy" /></figure>
           <div class="calc-blocks">
           <div class="calc-block">
-            <span class="calc-lab">Формат</span>
-            <div class="chips" data-name="format" data-key="Формат">
-              <button type="button" class="chip" data-val="Мини-позиции">Мини-позиции</button>
-              <button type="button" class="chip" data-val="Свадебный торт">Свадебный</button>
-              <button type="button" class="chip" data-val="Торт на праздник">На праздник</button>
-              <button type="button" class="chip" data-val="Другое">Другое</button>
+            <span class="calc-lab">На какое количество гостей планируется торт?</span>
+            <div class="chips" data-name="format" data-key="Количество гостей">
+              <button type="button" class="chip" data-val="До 5 человек">До 5 человек</button>
+              <button type="button" class="chip" data-val="5–10 гостей">5–10 гостей</button>
+              <button type="button" class="chip" data-val="10–25 гостей">10–25 гостей</button>
+              <button type="button" class="chip" data-val="30–40 гостей">30–40 гостей</button>
+              <button type="button" class="chip" data-val="40–50 гостей">40–50 гостей</button>
+              <button type="button" class="chip" data-val="Большой праздник">Большой праздник</button>
             </div>
           </div>
           <div class="calc-block">
@@ -326,7 +350,7 @@
           <h3>Ваша заявка</h3>
           <p class="cs-sub">Собирается по мере выбора</p>
           <div class="cs-list">
-            <div class="cs-line" data-k="Формат"><span class="k">Формат</span><span class="v empty">не выбрано</span></div>
+            <div class="cs-line" data-k="Количество гостей"><span class="k">Количество гостей</span><span class="v empty">не выбрано</span></div>
             <div class="cs-line" data-k="Повод"><span class="k">Повод</span><span class="v empty">не выбрано</span></div>
             <div class="cs-line" data-k="Вкус"><span class="k">Вкус</span><span class="v empty">не выбрано</span></div>
           </div>
@@ -341,12 +365,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="#top" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
-        <p class="footer-tag">Торты и десерты ручной работы на любой повод.</p>
+        <a href="#top" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
+        <p class="footer-tag">Торты и десерты для важных поводов.</p>
       </div>
       <div class="footer-col">
         <h4>Разделы</h4>
-        <a href="#tastings">Дегустации</a>
+        <a href="#tastings">Дегустация</a>
         <a href="#catalog">Каталог</a>
         <a href="#designs">Примеры дизайнов</a>
         <a href="#fillings">Авторские вкусы</a>
@@ -354,18 +378,23 @@
       </div>
       <div class="footer-col">
         <h4>Контакты</h4>
+        <span class="footer-muted">ИП Вольская Екатерина Саядовна</span>
+        <span class="footer-muted">ИНН 237307075606</span>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
-        <span class="footer-muted">Город · доставка по договорённости</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
+        <a href="tel:+79819479913">8 (981) 947-99-13</a>
+        <a href="mailto:cakesmile_ru@mail.ru">cakesmile_ru@mail.ru</a>
+        <span class="footer-muted">Санкт-Петербург, проспект Металлистов, 117</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=150"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

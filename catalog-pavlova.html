@@ -3,27 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Торт Павлова — cake.smile. Хрустящее безе, воздушный крем и свежие ягоды. 3500 ₽/кг, от 1,5 кг. Начинки и кремы на выбор, дегустация 7 вкусов 2000 ₽, аренда креманок." />
+  <meta name="description" content="Торт Павлова — cake.smile. Хрустящее безе, воздушный крем и свежие ягоды. 3500 ₽/кг, от 1,5 кг. Начинки и кремы на выбор, дегустация 5 вкусов 1800 ₽, аренда креманок." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Павлова — cake.smile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -43,7 +48,7 @@
             <a href="#tasting" class="btn btn-outline">Дегустация вкусов</a>
           </div>
         </div>
-        <div class="ph ph-subhero"><span>фото</span></div>
+        <figure class="subhero-photo-card"><img src="assets/pavlova-hero.jpg?v=2" alt="Торт Павлова со свежими ягодами" /></figure>
       </div>
     </div>
   </section>
@@ -54,9 +59,9 @@
       <div class="section-head"><span class="eyebrow">Параметры</span><h2>Формат и стоимость</h2></div>
       <div class="delivery-grid">
         <div class="delivery-card"><h3>Минимальный вес</h3><p>От 1,5 кг.</p></div>
-        <div class="delivery-card"><h3>Ягоды</h3><p>Всегда со свежими сезонными ягодами.</p></div>
+        <div class="delivery-card"><h3>Ягоды</h3><p>Клубника, малина, голубика и другие ягоды на ваш вкус.</p></div>
         <div class="delivery-card"><h3>Основа</h3><p>Хрустящее безе + воздушный крем.</p></div>
-        <div class="delivery-card"><h3>Повод</h3><p>Праздничный стол, лёгкий десерт, подарок.</p></div>
+        <div class="delivery-card"><h3>Повод</h3><p>Пары часто выбирают «Павлову» как лёгкий десерт для свадьбы. Её также заказывают и на другие важные праздники.</p></div>
       </div>
       <div class="pricebox" style="margin-top:34px;">
         <div class="amount">3 500 ₽ / кг<small>от 1,5 кг</small></div>
@@ -64,29 +69,10 @@
     </div>
   </section>
 
-  <!-- Начинки -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><span class="eyebrow">Начинки</span><h2>Ягодные сочетания</h2><p class="section-sub">Выберите вкус начинки — все с настоящими ягодами и фруктами.</p></div>
-      <div class="dessert-grid">
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Карамель-вишня</h3><p>Солёная карамель и сочная вишня.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Малина</h3><p>Яркая ягодная классика.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Клубника-манго-маракуйя</h3><p>Тропическое сочетание с кислинкой.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Черника</h3><p>Нежный ягодный вкус.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Кремы -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head"><span class="eyebrow">Кремы</span><h2>Крем на выбор</h2></div>
-      <div class="delivery-grid">
-        <div class="delivery-card"><h3>Мята-клубника</h3><p>Свежий и ягодный.</p></div>
-        <div class="delivery-card"><h3>Манговый</h3><p>Тропический и солнечный.</p></div>
-        <div class="delivery-card"><h3>Фисташковый</h3><p>Ореховый и насыщенный.</p></div>
-        <div class="delivery-card"><h3>Индивидуальный</h3><p>Соберём вкус под ваш запрос.</p></div>
-      </div>
+  <section class="section pavlova-options-section">
+    <div class="container pavlova-options">
+      <div class="pavlova-options-card"><h2>Начинки</h2><ul><li>Клубника</li><li>Карамель</li><li>Малина</li><li>Манго, маракуйя или микс</li><li>Черника</li><li>Лимонный курд</li></ul></div>
+      <div class="pavlova-options-card"><h2>Кремы</h2><ul><li>Мятный</li><li>Манговый — тропический</li><li>С цедрой лайма, апельсина или лимона</li><li>Фисташковый</li><li>Индивидуальный</li></ul></div>
     </div>
   </section>
 
@@ -94,14 +80,14 @@
   <section class="section" id="tasting">
     <div class="container">
       <div class="showcase">
-        <div class="ph ph-showcase"><span>фото</span></div>
+        <figure class="subhero-photo-card"><img src="assets/pavlova-tasting.jpg" alt="Дегустация десертов Павлова" loading="lazy" /></figure>
         <div class="showcase-body">
           <span class="eyebrow">Перед заказом</span>
-          <h2>Дегустация 7 вкусов</h2>
-          <p>Попробуйте 7 вкусов Павловой заранее и выберите любимое сочетание для праздника — стоимость набора 2 000 ₽.</p>
+          <h2>Дегустация 5 вкусов</h2>
+          <p>Попробуйте 5 вкусов Павловой заранее и выберите любимое сочетание для праздника — стоимость набора 1 800 ₽.</p>
           <ul class="showcase-tags">
-            <li>7 вкусов</li>
-            <li>2 000 ₽</li>
+            <li>5 вкусов</li>
+            <li>1 800 ₽</li>
             <li>Аренда креманок</li>
           </ul>
           <div class="showcase-actions">
@@ -109,7 +95,7 @@
           </div>
         </div>
       </div>
-      <p class="info-note">Для подачи можно арендовать креманки — уточните при оформлении заказа.</p>
+      <p class="info-note">Стоимость дегустации полностью вычитается при последующем заказе торта от 4 кг. Для подачи можно арендовать креманки.</p>
     </div>
   </section>
 
@@ -124,7 +110,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -138,17 +124,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

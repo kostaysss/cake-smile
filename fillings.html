@@ -10,20 +10,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
+  <style>
+    .filling-montage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      height: 100%;
+      gap: 3px;
+      background: var(--cr);
+    }
+    .filling-highlight {
+      display: inline-block;
+      max-width: calc(100% - 20px);
+      padding: 4px 10px;
+      border: 1px solid var(--li);
+      border-radius: 999px;
+      background: var(--cr);
+      color: var(--bx);
+      font: 700 .75rem/1.35 var(--sans);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -43,7 +68,14 @@
             <a href="tastings.html" class="btn btn-outline">Дегустация</a>
           </div>
         </div>
-        <figure class="subhero-photo-card"><img src="assets/fillings-hero.jpg?v=1" alt="Разрезы авторских начинок cake.smile" /><figcaption class="sp-cap"><span class="e">Авторские начинки</span><b>Разрезы наших тортов</b></figcaption></figure>
+        <figure class="subhero-photo-card"><div class="filling-montage">
+            <img src="assets/filling-cut-16.jpg" alt="Медовик" />
+            <img src="assets/filling-cut-26.jpg" alt="Наполеон" />
+            <img src="assets/filling-cut-21.jpg" alt="Фисташка-малина" />
+            <img src="assets/filling-cut-14.jpg" alt="Сникерс" />
+            <img src="assets/filling-cut-15.jpg" alt="Лаванда-черника-лимон" />
+            <img src="assets/filling-cut-10.jpg" alt="Красный бархат с клубникой" />
+          </div><figcaption class="sp-cap"><span class="e">Авторские начинки</span><b>Разрезы наших тортов</b></figcaption></figure>
       </div>
     </div>
   </section>
@@ -57,39 +89,37 @@
       </div>
 
       <div class="flavor-cat">
-        <h3 class="cat-title">Классический ассортимент <span class="cat-count">8 начинок</span></h3>
+        <h3 class="cat-title">Классический ассортимент · 3 300 ₽/кг</h3>
         <div class="flavor-tiles">
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-strawberry.jpg?v=2" alt="Разрез торта Клубничный пломбир" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Клубничный пломбир</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-choco-cherry.jpg?v=2" alt="Разрез торта Шоколадный с вишней" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Шоколадный с вишней</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-snickers.jpg?v=2" alt="Разрез торта Сникерс" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Сникерс</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-banana.jpg?v=2" alt="Разрез торта Шоколад-банан-карамель" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Шоколад-банан-карамель</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-mango.jpg?v=2" alt="Разрез торта Манго-маракуйя" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Манго-маракуйя</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-carrot.jpg?v=2" alt="Разрез торта Морковный с лимоном" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Морковный с лимоном</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-pistachio.jpg?v=2" alt="Разрез торта Фисташка-малина" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Фисташка-малина</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-strawberry-cherry.jpg?v=2" alt="Разрез торта Клубника вишня" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Клубника вишня</h3></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-23.jpg" alt="Пломбир — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="filling-highlight">Топ 1 для детских праздников</span><h3>Пломбир</h3><p><strong>От 1 кг · доступно для бенто</strong></p><p>Ванильный бисквит, пропитка с настоящей ванильной пастой с семенами ванили, крем пломбир. Хорошо сочетается с клубникой, её можно добавить в начинку.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-13.jpg" alt="Шоколадный с вишней — разрез" loading="lazy" /></div><div class="flavor-cap"><h3>Шоколадный с вишней</h3><p><strong>От 1 кг · доступно для бенто</strong></p><p>Шоколадный бисквит, шоколадный крем-чиз с шоколадной крошкой, цельная вишня. Классический вкус и выбор большинства!</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-14.jpg" alt="Сникерс — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="filling-highlight">Топ 1 для дней рождений</span><h3>Сникерс</h3><p><strong>От 1 кг · доступно для бенто</strong></p><p>Шоколадный бисквит, арахисовый крем-чиз, цельный арахис, солёная карамель.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-11.jpg" alt="Шоколад-банан-карамель — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="filling-highlight">Топ заказов</span><h3>Шоколад-банан-карамель</h3><p><strong>От 1 кг · доступно для бенто</strong></p><p>Шоколадный бисквит, крем-чиз на сливках, свежие бананы, солёная карамель.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-12.jpg" alt="Манго-маракуйя — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="filling-highlight">Топ заказов</span><h3>Манго-маракуйя</h3><p><strong>От 2 кг</strong></p><p>Ванильный бисквит, манговый крем-чиз, манговый чизкейк, конфитюр из пюре манго и маракуйи.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-21.jpg" alt="Фисташка-малина — разрез" loading="lazy" /></div><div class="flavor-cap"><h3>Фисташка-малина</h3><p><strong>От 1,5 кг</strong></p><p>Ванильный бисквит, фисташковая пропитка, фисташковый крем-чиз, хрустящий слой из малины и шоколада, малиновая начинка.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-10.jpg" alt="Красный бархат с клубникой — разрез" loading="lazy" /></div><div class="flavor-cap"><h3>Красный бархат с клубникой</h3><p><strong>От 1 кг · доступно для бенто</strong></p><p>Бисквиты «Красный бархат» с какао, крем-чиз, клубничная начинка. Можно заменить клубнику на малину или вишню.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-19.jpg" alt="Шоколадный с крошкой — разрез" loading="lazy" /></div><div class="flavor-cap"><h3>Шоколадный с крошкой</h3><p><strong>От 1 кг</strong></p><p>Обновлённый вкус. Шоколадный бисквит, ганаш на тёмном шоколаде с шоколадной крошкой.</p></div></article>
+        </div>
+      </div>
+      <div class="flavor-cat">
+        <h3 class="cat-title">Хиты свадеб · 3 300 ₽/кг</h3>
+        <div class="flavor-tiles">
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-20.jpg" alt="Ряженка-брусника — разрез" loading="lazy" /></div><div class="flavor-cap"><h3>Ряженка-брусника</h3><p><strong>От 2 кг</strong></p><p>Ванильные коржи, пропитка на основе топлёного молока, мусс из ряженки, карамельный крем-чиз, брусничная начинка.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-18.jpg" alt="Базилик-мята-клубника — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="e">3 800 ₽/кг</span><h3>Базилик-мята-клубника</h3><p><strong>От 1,5 кг</strong></p><p>Базиликовые коржи, лаймовая пропитка, взбитый лаймовый ганаш, клубничная начинка с кусочками свежей клубники.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-15.jpg" alt="Лаванда-черника-лимон — разрез" loading="lazy" /></div><div class="flavor-cap"><h3>Лаванда-черника-лимон</h3><p><strong>От 2 кг</strong></p><p>Ванильный бисквит, лавандовая пропитка, черничный чизкейк, конфитюр из черники и лимонный курд. Крем-чиз с лимонной цедрой.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-17.jpg" alt="Морковный с лимоном — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="filling-highlight">Очень свежий</span><h3>Морковный с лимоном</h3><p><strong>От 1,5 кг</strong></p><p>Морковный бисквит со специями и дроблёным грецким орехом, крем-чиз с цедрой апельсина и лайма, лимонный курд.</p></div></article>
+        </div>
+      </div>
+      <div class="flavor-cat">
+        <h3 class="cat-title">Небисквитные варианты</h3>
+        <div class="flavor-tiles">
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-tiramisu.jpg" alt="Тирамису — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="e">4 000 ₽/кг</span><h3>Тирамису</h3><p><strong>От 2 кг</strong></p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-pavlova.jpg" alt="Павлова — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="e">3 500 ₽/кг</span><h3>Павлова</h3><p><strong>От 1,5 кг</strong></p><p>Можно добавить малину, вишню, клубнику, лимонный курд, манго или маракуйю.</p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-16.jpg" alt="Медовик — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="e">3 300 ₽/кг</span><h3>Медовик</h3><p><strong>От 1,5 кг</strong></p></div></article>
+          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cut-26.jpg" alt="Наполеон — разрез" loading="lazy" /></div><div class="flavor-cap"><span class="e">3 800 ₽/кг</span><h3>Наполеон</h3><p><strong>От 2 кг</strong></p><p>Хорошо сочетается с брусникой, её можно добавить в начинку.</p></div></article>
         </div>
       </div>
 
-      <div class="flavor-cat">
-        <h3 class="cat-title">Если хочется необычного <span class="cat-count">4 начинки</span></h3>
-        <div class="flavor-tiles">
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-ryazhenka.jpg?v=2" alt="Разрез торта Ряженка брусника" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Ряженка брусника</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-basil.jpg?v=2" alt="Разрез торта Базилик-мята-клубника" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Базилик-мята-клубника</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-lavender.jpg?v=2" alt="Разрез торта Лаванда-черника с лимоном" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Лаванда-черника с лимоном</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-ferrero.jpg?v=2" alt="Разрез торта Ферреро" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Ферреро</h3></div></article>
-        </div>
-      </div>
-
-      <div class="flavor-cat">
-        <h3 class="cat-title">Если в поисках небисквитных вариантов <span class="cat-count">5 начинок</span></h3>
-        <div class="flavor-tiles">
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-tiramisu.jpg?v=3" alt="Разрез торта Тирамису" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Тирамису</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-pavlova.jpg?v=3" alt="Разрез торта Павлова" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Павлова</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-medovik.jpg?v=2" alt="Разрез торта Медовик" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Медовик</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-cheesecake.jpg?v=2" alt="Разрез торта Чизкейк" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Чизкейк</h3></div></article>
-          <article class="flavor-tile"><div class="flavor-ph"><img class="flavor-photo" src="assets/filling-napoleon.jpg?v=2" alt="Разрез торта Наполеон" /></div><div class="flavor-cap"><span class="e">Разрез</span><h3>Наполеон</h3></div></article>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -116,7 +146,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -130,17 +160,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

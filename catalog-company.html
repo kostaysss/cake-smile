@@ -3,27 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Торты для компаний — cake.smile. Корпоративные торты и капкейки с логотипом, 3000 ₽/кг + дизайн и доставка. Работаем с юрлицами, закрывающие документы и сертификаты." />
+  <meta name="description" content="Торты для компаний — cake.smile. Корпоративные торты и капкейки с логотипом, 3300 ₽/кг + дизайн и доставка. Работаем с юрлицами, закрывающие документы и сертификаты." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Для компаний — cake.smile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
+  <style>
+    .company-format-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: var(--cr2);
+    }
+    .showcase figure {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .showcase figure .showcase-photo {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+    }
+    .company-case-caption {
+      padding: 12px 18px;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -40,10 +67,10 @@
           <p class="lead">Корпоративные праздники, юбилеи компании, конференции и подарки партнёрам. Сделаем торт или десерты в фирменном стиле — с логотипом и в нужном количестве.</p>
           <div class="subhero-actions">
             <a href="#" class="btn btn-primary js-tg">Обсудить заказ</a>
-            <a href="#legal" class="btn btn-outline">Работа с юрлицами</a>
+            <a href="tastings.html" class="btn btn-outline">Дегустация</a>
           </div>
         </div>
-        <div class="ph ph-subhero"><span>фото</span></div>
+        <figure class="subhero-photo-card"><img src="assets/company-hero.jpg" alt="Корпоративный торт cake.smile" /></figure>
       </div>
     </div>
   </section>
@@ -53,14 +80,33 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Форматы</span>
-        <h2>Что мы делаем для компаний</h2>
-        <p class="section-sub">От небольшого торта на отдел до большого праздничного проекта с брендингом.</p>
+        <h2>Идеи дизайна, которые можно адаптировать в вашем торте</h2>
       </div>
-      <div class="dessert-grid">
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Корпоративный торт</h3><p>От 2 кг, в фирменных цветах компании.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Капкейки с логотипом</h3><p>Удобный формат на каждого гостя, с брендингом.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Большой праздничный торт</h3><p>С логотипом, акрилом и декором под мероприятие.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Индивидуальная форма</h3><p>Торт в форме продукта, здания или символа бренда.</p></div></div>
+      <div class="dessert-grid dessert-grid--three">
+        <article class="dessert-card">
+          <img class="company-format-photo" src="assets/company-gift.jpg" alt="Синий торт с логотипами Ленты" loading="lazy" />
+          <div class="dessert-info"><h3>Корпоративный торт в подарок</h3><p>Торт в фирменных цветах компании.</p></div>
+        </article>
+        <article class="dessert-card">
+          <img class="company-format-photo" src="assets/company-cupcakes.jpg" alt="Капкейки с логотипом в коробках" loading="lazy" />
+          <div class="dessert-info"><h3>Капкейки с логотипом</h3><p>Порционный десерт с фирменным оформлением.</p></div>
+        </article>
+        <article class="dessert-card">
+          <img class="company-format-photo" src="assets/company-ketchup.jpg" alt="Красный прямоугольный торт с надписью KETCH UP" loading="lazy" />
+          <div class="dessert-info"><h3>Прямоугольный торт</h3><p>Вес торта на фото — 12 кг.</p></div>
+        </article>
+        <article class="dessert-card">
+          <img class="company-format-photo" src="assets/company-coffee.jpg" alt="Ярусный торт для кофейной компании" loading="lazy" />
+          <div class="dessert-info"><h3>Ярусный торт для кофейной компании</h3><p>Вес торта — 10 кг.</p></div>
+        </article>
+        <article class="dessert-card">
+          <img class="company-format-photo" src="assets/company-cube.jpg" alt="Высокий чёрный торт с золотым декором" loading="lazy" />
+          <div class="dessert-info"><h3>Высокий куб</h3></div>
+        </article>
+        <article class="dessert-card">
+          <img class="company-format-photo" src="assets/company-desserts.jpg" alt="Десерты для корпоративного стола" loading="lazy" />
+          <div class="dessert-info"><h3>В дополнение к торту</h3></div>
+        </article>
       </div>
     </div>
   </section>
@@ -70,23 +116,9 @@
     <div class="container">
       <div class="section-head"><span class="eyebrow">Стоимость</span><h2>Цена рассчитывается по весу</h2></div>
       <div class="pricebox">
-        <div class="amount">от 3 000 ₽ / кг<small><span class="plus">+</span> дизайн &nbsp;<span class="plus">+</span> доставка</small></div>
+        <div class="amount">от 3 300 ₽ / кг<small><span class="plus">+</span> дизайн &nbsp;<span class="plus">+</span> доставка</small></div>
       </div>
       <p class="info-note">Для тиражных заказов (капкейки, наборы) рассчитаем стоимость за штуку. Пришлите бриф — подготовим смету и макет.</p>
-    </div>
-  </section>
-
-  <!-- Начинки -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head"><span class="eyebrow">Вкусы</span><h2>Начинки на выбор</h2><p class="section-sub">Все авторские вкусы доступны и для корпоративных заказов.</p></div>
-      <div class="delivery-grid">
-        <div class="delivery-card"><h3>Классические</h3><p>Медовик, ваниль, красный бархат, эстерхази.</p></div>
-        <div class="delivery-card"><h3>Шоколадные</h3><p>Двойной шоколад, сникерс, солёная карамель.</p></div>
-        <div class="delivery-card"><h3>Ягодные</h3><p>Клубничный чизкейк, фисташка-малина.</p></div>
-        <div class="delivery-card"><h3>Дегустация</h3><p>Перед крупным заказом попробуйте набор из 12 начинок.</p></div>
-      </div>
-      <p class="info-note"><a href="tastings.html">Заказать дегустацию →</a> или посмотреть <a href="index.html#fillings">все вкусы</a>.</p>
     </div>
   </section>
 
@@ -94,7 +126,10 @@
   <section class="section" id="legal">
     <div class="container">
       <div class="showcase">
-        <div class="ph ph-showcase"><span>фото</span></div>
+        <figure>
+          <img class="showcase-photo" src="assets/company-transport.jpg" alt="Торт с грузовыми контейнерами для транспортной компании" loading="lazy" />
+          <figcaption class="company-case-caption">Торт для транспортной компании, которая занимается перевозкой контейнеров. Вес — 10 кг. Макет разработали специально для заказа.</figcaption>
+        </figure>
         <div class="showcase-body">
           <span class="eyebrow">Документы</span>
           <h2>Работаем с юридическими лицами</h2>
@@ -112,15 +147,18 @@
     </div>
   </section>
 
-  <!-- Отзывы -->
-  <section class="section section-alt">
+  <section class="section" id="corporate-steps">
     <div class="container">
-      <div class="section-head"><span class="eyebrow">Отзывы</span><h2>Корпоративные заказы</h2></div>
-      <div class="reviews">
-        <figure class="review"><div class="stars">★★★★★</div><blockquote>Заказывали капкейки с логотипом на юбилей компании — всё точно в фирменных цветах и в срок. Коллеги в восторге.</blockquote><figcaption>Ирина, HR-отдел</figcaption></figure>
-        <figure class="review"><div class="stars">★★★★★</div><blockquote>Большой торт с нашим брендингом на конференцию. Отдельное спасибо за закрывающие документы — с бухгалтерией без вопросов.</blockquote><figcaption>Сергей, event-менеджер</figcaption></figure>
-        <figure class="review"><div class="stars">★★★★★</div><blockquote>Индивидуальная форма торта в виде нашего продукта. Гости фотографировали весь вечер!</blockquote><figcaption>Компания-партнёр</figcaption></figure>
-      </div>
+      <div class="section-head"><h2>Этапы работы с CAKESMILE</h2></div>
+      <ol class="steps">
+        <li><strong>Знакомимся с вашим проектом</strong><br />Обсуждаем концепцию мероприятия, количество гостей, пожелания и бюджет. Предлагаем подходящий формат: от большого корпоративного торта до индивидуальных десертов</li>
+        <li><strong>Разрабатываем индивидуальный дизайн</strong><br />Работаем с вашими фирменными цветами и логотипом. Создаём оформление, которое отражает вашу компанию</li>
+        <li><strong>Подбираем вкусы и проводим дегустацию</strong><br />Знакомим вас с нашим ассортиментом начинок, помогаем определиться со вкусами, рассчитываем необходимый вес и количество десертов. Организовываем дегустацию</li>
+        <li><strong>Согласовываем детали и оформляем заказ</strong><br />Утверждаем дизайн, состав заказа, упаковку, итоговую стоимость и сроки изготовления, размеры торта.</li>
+        <li><strong>Создаём ваш заказ</strong><br />Когда заказ готов, отправляем его на согласование. При необходимости корректируем</li>
+        <li><strong>Организуем доставку</strong><br />Доставляем заказ к согласованному времени, учитывая особенности площадки и формат вашего мероприятия.</li>
+      </ol>
+      <p class="info-note">Вы занимаетесь мероприятием — мы заботимся о его сладкой части!</p>
     </div>
   </section>
 
@@ -128,6 +166,7 @@
     <div class="container cta-inner">
       <h2>Готовим корпоративный заказ?</h2>
       <p>Напишите в Telegram — пришлите повод, количество гостей и пожелания по брендингу, подготовим смету и макет.</p>
+      <a href="tastings.html" class="btn btn-light">Дегустация</a>
       <a href="#" class="btn btn-light js-tg">Написать в Telegram</a>
     </div>
   </section>
@@ -135,7 +174,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -149,17 +188,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

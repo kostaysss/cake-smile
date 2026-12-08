@@ -10,20 +10,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -37,26 +42,12 @@
         <div>
           <span class="format-weight">Десерт</span>
           <h1>Тирамису</h1>
-          <p class="lead">Классический итальянский десерт: нежный крем из маскарпоне с желтками и печенье савоярди собственного производства, пропитанное кофе, с какао.</p>
+          <p class="lead tiramisu-intro">Классический итальянский десерт. Нежный крем из маскарпоне с желтками, печенье савоярди собственного производства, кофейная пропитка и какао.</p>
           <div class="subhero-actions">
             <a href="#" class="btn btn-primary js-tg">Заказать тирамису</a>
-            <a href="catalog-mini.html" class="btn btn-outline">Все мини-позиции</a>
           </div>
         </div>
-        <div class="ph ph-subhero"><span>фото</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Состав -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head"><span class="eyebrow">Состав</span><h2>Настоящий тирамису</h2><p class="section-sub">Готовим по классике, из качественных ингредиентов.</p></div>
-      <div class="delivery-grid">
-        <div class="delivery-card"><h3>Маскарпоне</h3><p>Нежный сливочный сыр — основа крема.</p></div>
-        <div class="delivery-card"><h3>Желтки</h3><p>Крем на желтках — насыщенный и воздушный.</p></div>
-        <div class="delivery-card"><h3>Савоярди</h3><p>Печенье собственного производства.</p></div>
-        <div class="delivery-card"><h3>Кофе и какао</h3><p>Классическая пропитка и подача.</p></div>
+        <figure class="subhero-photo-card tiramisu-cover"><img src="assets/tiramisu-format-51.jpg" alt="Прямоугольный тирамису с савоярди и надписью" /></figure>
       </div>
     </div>
   </section>
@@ -76,15 +67,13 @@
   <section class="section section-alt">
     <div class="container">
       <div class="section-head"><span class="eyebrow">Форматы</span><h2>Варианты подачи</h2><p class="section-sub">Подберём формат под ваш стол и количество гостей.</p></div>
-      <div class="dessert-grid">
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Круглый</h3><p>Классическая форма торта.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Прямоугольный</h3><p>Удобно делить на порции.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Овальный</h3><p>Изящная подача.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>В чаше</h3><p>Эффектно на общий стол.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Креманки</h3><p>Порционно для каждого гостя.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Металлическая форма</h3><p>Для больших компаний.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>Гастроёмкость</h3><p>Максимум порций для мероприятия.</p></div></div>
-        <div class="dessert-card"><div class="ph ph-dessert"><span>фото</span></div><div class="dessert-info"><h3>На подложке</h3><p>Готов к нарезке и подаче.</p></div></div>
+      <div class="dessert-grid dessert-grid--three">
+        <div class="dessert-card"><div class="subhero-photo-card"><img src="assets/tiramisu-format-59.jpg" alt="Круглый тирамису" loading="lazy" /></div><div class="dessert-info"><h3>Круглый</h3><p>Классическая форма торта.</p></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img src="assets/tiramisu-format-51.jpg" alt="Прямоугольный тирамису" loading="lazy" /></div><div class="dessert-info"><h3>Прямоугольный</h3><p>Удобно делить на порции.</p></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img src="assets/tiramisu-format-49.jpg" alt="В чаше" loading="lazy" /></div><div class="dessert-info"><h3>В чаше</h3><p>Эффектно на общий стол.</p></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img src="assets/tiramisu-format-57.jpg" alt="Тирамису в металлической форме" loading="lazy" /></div><div class="dessert-info"><h3>Металлическая форма</h3><p>Для больших компаний.</p></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img src="assets/tiramisu-format-56.jpg" alt="Тирамису в сервировочном блюде" loading="lazy" /></div><div class="dessert-info"><h3>В блюде</h3><p>Максимум порций для мероприятия.</p></div></div>
+        <div class="dessert-card"><div class="subhero-photo-card"><img src="assets/tiramisu-format-62.jpg" alt="На подложке" loading="lazy" /></div><div class="dessert-info"><h3>На подложке</h3><p>Готов к нарезке и подаче.</p></div></div>
       </div>
     </div>
   </section>
@@ -92,8 +81,8 @@
   <!-- Аренда посуды -->
   <section class="section">
     <div class="container">
-      <div class="showcase">
-        <div class="ph ph-showcase"><span>фото</span></div>
+      <div class="showcase tiramisu-rental">
+        <figure class="subhero-photo-card"><img src="assets/tiramisu-rental.jpg" alt="Тирамису и посуда для сервировки" loading="lazy" /></figure>
         <div class="showcase-body">
           <span class="eyebrow">Сервис</span>
           <h2>Аренда посуды</h2>
@@ -108,8 +97,8 @@
 
   <section class="cta-band">
     <div class="container cta-inner">
-      <h2>Любите тирамису?</h2>
-      <p>Напишите в Telegram — выберем формат и вес под ваш повод.</p>
+      <h2>Рассматриваете тирамису для вашего торжества?</h2>
+      <p>Напишите в удобный мессенджер — выберем формат и вес под ваш повод.</p>
       <a href="#" class="btn btn-light js-tg">Заказать тирамису</a>
     </div>
   </section>
@@ -117,7 +106,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -131,17 +120,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

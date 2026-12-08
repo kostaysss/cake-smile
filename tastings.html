@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
   <style>
     .price-card { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 38px; text-align: center; box-shadow: 0 24px 50px -34px rgba(58,20,32,.4); }
     .price-card .amount { font-family: var(--serif); font-size: 3rem; color: var(--bordeaux); line-height: 1; }
@@ -20,7 +20,8 @@
     .price-rules li b { color: var(--bordeaux); }
     .price-rules .mark { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--lilac-soft); border: 1px solid var(--lilac); color: var(--bordeaux); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; margin-top: 1px; }
     .filling-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .filling-item .ph { aspect-ratio: 1 / 1; border-radius: 12px; }
+    .filling-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+    .filling-item p { margin: 5px 0 0; text-align: center; }
     .filling-item h3 { font-family: var(--serif); font-weight: 400; font-size: 1.04rem; color: var(--ink); text-align: center; margin-top: 10px; letter-spacing: .01em; }
     @media (max-width: 900px) { .filling-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 560px) { .filling-grid { grid-template-columns: repeat(2, 1fr); } .price-card { padding: 28px 20px; } .price-card .amount { font-size: 2.4rem; } }
@@ -29,15 +30,20 @@
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -97,7 +103,7 @@
       <div class="section-head">
         <span class="eyebrow">Условия</span>
         <h2>Стоимость <em>дегустации</em></h2>
-        <p class="section-sub">В набор входит 12 начинок — попробуйте всю палитру вкусов.</p>
+        <p class="section-sub">В набор входит 12 начинок.</p>
       </div>
       <div class="price-card">
         <div class="amount">2 500 ₽<small>Набор из 12 начинок</small></div>
@@ -124,27 +130,28 @@
     </div>
   </section>
 
-  <!-- 12 начинок (визуально) -->
+  <!-- Фото начинок для дегустации -->
   <section class="section" id="fillings-visual">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Состав набора</span>
-        <h2>12 начинок в <em>наборе</em></h2>
-        <p class="section-sub">Реальный вид вкусов — фото добавим в галерею.</p>
+        <h2>Начинки для <em>дегустации</em></h2>
+        <p class="section-sub">Посмотрите разрезы. Состав набора из 12 начинок уточним при заказе.</p>
       </div>
       <div class="filling-grid">
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Медовик</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Нежная ваниль</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Красный бархат</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Эстерхази</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Двойной шоколад</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Сникерс</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Клубничный чизкейк</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Фисташка-малина</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Банан-финик</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Солёная карамель</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Морковный</h3></div>
-        <div class="filling-item"><div class="ph"><span>фото</span></div><h3>Тирамису</h3></div>
+        <div class="filling-item"><img src="assets/tasting-napoleon.jpg" alt="Разрез торта: Наполеон" loading="lazy" /><h3>Наполеон</h3><p>Идеально сочетается с брусникой, её можно добавить в начинку.</p></div>
+        <div class="filling-item"><img src="assets/filling-cut-10.jpg" alt="Разрез торта: Красный бархат с клубникой" loading="lazy" /><h3>Красный бархат с клубникой</h3><p>Клубнику можно заменить на малину или вишню.</p></div>
+        <div class="filling-item"><img src="assets/filling-cut-11.jpg" alt="Разрез торта: Шоколад-банан-карамель" loading="lazy" /><h3>Шоколад-банан-карамель</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-12.jpg" alt="Разрез торта: Манго-маракуйя" loading="lazy" /><h3>Манго-маракуйя</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-13.jpg" alt="Разрез торта: Шоколад с вишней" loading="lazy" /><h3>Шоколад с вишней</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-14.jpg" alt="Разрез торта: Сникерс" loading="lazy" /><h3>Сникерс</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-15.jpg" alt="Разрез торта: Лаванда-черника-лимон" loading="lazy" /><h3>Лаванда-черника-лимон</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-16.jpg" alt="Разрез торта: Медовик" loading="lazy" /><h3>Медовик</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-17.jpg" alt="Разрез торта: Морковный с лимоном" loading="lazy" /><h3>Морковный с лимоном</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-18.jpg" alt="Разрез торта: Базилик-лайм-клубника" loading="lazy" /><h3>Базилик-лайм-клубника</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-19.jpg" alt="Разрез торта: Шоколадный с крошкой" loading="lazy" /><h3>Шоколадный с крошкой</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-20.jpg" alt="Разрез торта: Ряженка-брусника" loading="lazy" /><h3>Ряженка-брусника</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-21.jpg" alt="Разрез торта: Фисташка-малина" loading="lazy" /><h3>Фисташка-малина</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-23.jpg" alt="Разрез торта: Пломбир" loading="lazy" /><h3>Пломбир</h3><p>Хорошо сочетается с клубникой, её можно добавить в начинку.</p></div>
       </div>
     </div>
   </section>
@@ -172,7 +179,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -186,17 +193,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

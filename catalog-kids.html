@@ -3,27 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Детские праздники — cake.smile. Торты для детей в любых формах, от 1,5 кг: мастичные фигурки, любимые герои, необычные формы, рисунок, фотопечать." />
+  <meta name="description" content="Детские праздники — cake.smile. Торты для детей в любых формах, от 1 кг: мастичные фигурки, любимые герои, необычные формы, рисунок, фотопечать." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Детские праздники — cake.smile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=148" />
+  <link rel="stylesheet" href="styles.css?v=174" />
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="logo">cake<span class="dot">.</span>smile</a>
+      <a href="index.html" class="logo"><img class="brand-logo-ink" src="assets/brand-logo-ink.png" alt="CakeSmile.ru" width="906" height="209" /></a>
       <nav class="nav" id="nav">
-        <a href="index.html#tastings">Дегустации</a>
-        <a href="index.html#catalog">Каталог</a>
-        <a href="index.html#designs">Дизайны</a>
-        <a href="index.html#fillings">Вкусы</a>
-        <a href="delivery.html">Доставка</a>
-        <a href="index.html#about">О нас</a>
-        <a href="index.html#contacts">Контакты</a>
+        <div class="nav-main">
+          <a href="index.html#tastings">Дегустация</a>
+          <a href="index.html#catalog">Каталог</a>
+          <a href="index.html#designs">Примеры дизайнов</a>
+          <a href="index.html#fillings">Авторские начинки</a>
+          <a href="delivery.html">Доставка и оплата</a>
+        </div>
+        <div class="nav-secondary">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#partners">Сотрудничество</a>
+          <a href="index.html#contacts">Контакты</a>
+        </div>
       </nav>
       <a class="btn btn-primary nav-cta js-tg" href="#">Написать в Telegram</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -40,28 +45,22 @@
           <p class="lead">Мы создаём торты для детей в самых разных формах — с любимыми героями, фигурками, рисунком и фотопечатью. Яркий торт, который запомнится маленькому имениннику и гостям.</p>
           <div class="subhero-actions">
             <a href="#" class="btn btn-primary js-tg">Обсудить детский торт</a>
-            <a href="#categories" class="btn btn-outline">Варианты оформления</a>
+            <a href="fillings.html" class="btn btn-outline">Выбрать вкус</a>
           </div>
         </div>
-        <div class="ph ph-subhero"><span>фото</span></div>
+        <figure class="subhero-photo-card"><img src="assets/kids-hero.jpg" alt="Детский торт cake.smile" /></figure>
       </div>
     </div>
   </section>
 
   <!-- Формат -->
-  <section class="section section-alt">
+  <section class="section section-alt kids-format">
     <div class="container">
-      <div class="section-head"><span class="eyebrow">Формат</span><h2>Что можно сделать</h2><p class="section-sub">Минимальный вес — от 1,5 кг. Форма и оформление — практически любые.</p></div>
-      <div class="delivery-grid">
-        <div class="delivery-card"><h3>Обычный круглый</h3><p>Классика с ярким детским декором.</p></div>
-        <div class="delivery-card"><h3>Необычная форма</h3><p>Торт в форме предмета или объекта.</p></div>
-        <div class="delivery-card"><h3>Форма героя</h3><p>Любимый персонаж целиком.</p></div>
-        <div class="delivery-card"><h3>Фигурки</h3><p>Мастичные фигурки и детали.</p></div>
-        <div class="delivery-card"><h3>Рисунок</h3><p>Ручная роспись по теме праздника.</p></div>
-        <div class="delivery-card"><h3>Фотопечать</h3><p>Съедобное фото любимого героя.</p></div>
-      </div>
-      <div class="pricebox" style="margin-top:34px;">
-        <div class="amount">от 1,5 кг<small>Стоимость — от 3 000 ₽/кг <span class="plus">+</span> дизайн <span class="plus">+</span> доставка</small></div>
+      <div class="section-head"><h2>Что можно сделать</h2></div>
+      <div class="wedding-format-note kids-format-note">
+        <p>Классический круглый торт, необычная форма или торт в виде любимого героя. Для оформления можно выбрать фигурки, рисунок или фотопечать.</p>
+        <p class="kids-format-price"><strong>3 300 ₽/кг</strong> + дизайн + доставка</p>
+        <p class="kids-format-weight">Минимальный вес — от 1 кг.</p>
       </div>
     </div>
   </section>
@@ -69,31 +68,96 @@
   <!-- Категории (карусели) -->
   <section class="section" id="categories">
     <div class="container">
-      <div class="section-head"><span class="eyebrow">Категории</span><h2>Идеи оформления</h2><p class="section-sub">Листайте примеры в каждой категории — добавим больше реальных фото.</p></div>
+      <div class="section-head"><span class="eyebrow">Категории</span><h2>Идеи оформления</h2></div>
 
       <div class="carousel-group">
-        <div class="carousel-head"><h3>Мастичные фигурки</h3><span class="hint">← листайте →</span></div>
-        <div class="carousel"><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div></div>
-      </div>
+        <div class="carousel-head"><h3>Фигурки и герои</h3><span class="hint">← листайте →</span></div>
+        <div class="carousel" tabindex="0" role="group" aria-label="Фигурки и герои">
 
-      <div class="carousel-group">
-        <div class="carousel-head"><h3>Герои</h3><span class="hint">← листайте →</span></div>
-        <div class="carousel"><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div></div>
+          <img class="carousel-photo" src="assets/kids-gallery-89.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-90.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-91.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-92.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-hero.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-94.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-95.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-96.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-97.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-98.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-99.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
+
+        </div>
       </div>
 
       <div class="carousel-group">
         <div class="carousel-head"><h3>Необычные формы</h3><span class="hint">← листайте →</span></div>
-        <div class="carousel"><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div></div>
+        <div class="carousel" tabindex="0" role="group" aria-label="Необычные формы">
+
+          <img class="carousel-photo" src="assets/kids-gallery-100.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-101.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-117.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-103.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-104.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-95.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-116.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
+
+        </div>
       </div>
 
       <div class="carousel-group">
         <div class="carousel-head"><h3>Рисунок</h3><span class="hint">← листайте →</span></div>
-        <div class="carousel"><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div></div>
+        <div class="carousel" tabindex="0" role="group" aria-label="Рисунок">
+
+          <img class="carousel-photo" src="assets/kids-gallery-107.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-108.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-109.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-110.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-111.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-112.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-113.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-114.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-115.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
+
+        </div>
       </div>
 
       <div class="carousel-group">
         <div class="carousel-head"><h3>Фотопечать</h3><span class="hint">← листайте →</span></div>
-        <div class="carousel"><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div><div class="ph"><span>фото</span></div></div>
+        <div class="carousel" tabindex="0" role="group" aria-label="Фотопечать">
+
+          <img class="carousel-photo" src="assets/kids-gallery-118.jpg" alt="Фотопечать — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-119.jpg" alt="Фотопечать — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-120.jpg" alt="Фотопечать — пример детского торта" loading="lazy" />
+
+          <img class="carousel-photo" src="assets/kids-gallery-121.jpg" alt="Фотопечать — пример детского торта" loading="lazy" />
+
+        </div>
       </div>
     </div>
   </section>
@@ -102,7 +166,7 @@
   <section class="section section-alt">
     <div class="container">
       <div class="showcase">
-        <div class="ph ph-showcase"><span>фото</span></div>
+        <img class="showcase-photo" src="assets/kids-dessert-table.jpg" alt="Капкейки с разноцветным декором для детского стола" loading="lazy" />
         <div class="showcase-body">
           <span class="eyebrow">Идея</span>
           <h2>Дополните детский стол</h2>
@@ -126,7 +190,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <a href="index.html" class="logo footer-logo">cake<span class="dot">.</span>smile</a>
+        <a href="index.html" class="logo footer-logo"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></a>
         <p class="footer-tag">Кондитерская с индивидуальным подходом.</p>
       </div>
       <div class="footer-col">
@@ -140,17 +204,18 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="#" class="js-tg">Telegram</a>
-        <a href="#">Instagram</a>
-        <span class="footer-muted">Ежедневно 08:00 — 18:00</span>
+        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span id="year"></span> cake.smile</span>
       <a href="privacy.html" class="footer-muted">Политика конфиденциальности</a>
+      <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
 
-  <script src="script.js?v=148"></script>
+  <script src="script.js?v=174"></script>
 </body>
 </html>

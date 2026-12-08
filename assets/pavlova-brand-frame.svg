@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" preserveAspectRatio="none">
+  <defs>
+    <path id="label" d="M180 6C156 6 137 18 126 35C100 33 83 45 73 67C51 72 39 90 37 109C14 140 7 184 7 240C7 296 14 340 37 371C39 390 51 408 73 413C83 435 100 447 126 445C137 462 156 474 180 474C204 474 223 462 234 445C260 447 277 435 287 413C309 408 321 390 323 371C346 340 353 296 353 240C353 184 346 140 323 109C321 90 309 72 287 67C277 45 260 33 234 35C223 18 204 6 180 6Z"/>
+  </defs>
+  <use href="#label" fill="#fff9ed" stroke="#e9dbcd" stroke-width="1.5"/>
+  <use href="#label" transform="translate(21 24) scale(.883 .9)" fill="#ba9cb5"/>
+  <use href="#label" transform="translate(29 33) scale(.839 .862)" fill="none" stroke="#46062c" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+</svg>
