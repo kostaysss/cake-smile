@@ -980,13 +980,13 @@ h1 em, h2 em { font-family: var(--serif); }
 .pavlova-options:has(.pavlova-options-note) { display: block; }
 .heart-halves-note { max-width: 44rem; margin-inline: auto; padding: clamp(18px, 4vw, 36px); border: 1px solid var(--li); color: var(--bx); }
 .pavlova-options-note {
-  max-width: 46rem;
+  max-width: 56rem;
   margin-inline: auto;
-  padding: clamp(48px, 9vw, 70px) clamp(30px, 10vw, 106px);
+  padding: clamp(52px, 8vw, 84px) clamp(32px, 9vw, 112px);
   background: url("assets/pavlova-options-ornament.svg") center / 100% 100% no-repeat;
   color: var(--bx);
   text-align: center;
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
