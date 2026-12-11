@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" preserveAspectRatio="none">
+  <defs>
+    <path id="outline" d="M380 9c-28 0-42 7-66 8-99 1-169 17-218 41-31 15-49 32-58 51-18 12-28 32-28 61s10 49 28 61c9 19 27 36 58 51 49 24 119 40 218 41 24 1 38 8 66 8s42-7 66-8c99-1 169-17 218-41 31-15 49-32 58-51 18-12 28-32 28-61s-10-49-28-61c-9-19-27-36-58-51-49-24-119-40-218-41-24-1-38-8-66-8Z"/>
+    <path id="sprig" d="M0 0c14-10 33-13 49-8-12 1-15 5-11 8 3 3 11-2 15-8 5 6 14 10 17 7 4-4-3-7-12-8 15-4 31-1 46 9M18-8c2-6 9-9 17-8-4 5-9 8-17 8m69 0c-2-6-9-9-17-8 4 5 9 8 17 8"/>
+  </defs>
+  <g fill="none" stroke="#46062c" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#outline" stroke-width="2.5"/>
+    <use href="#outline" transform="translate(13 12) scale(.966 .929)" stroke-width="1.6"/>
+    <use href="#sprig" transform="translate(328 47)" stroke-width="1.8"/>
+    <use href="#sprig" transform="translate(432 293) rotate(180)" stroke-width="1.8"/>
+  </g>
+</svg>
