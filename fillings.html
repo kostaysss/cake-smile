@@ -32,6 +32,7 @@
     }
   </style>
   <style>
+    .flavor-tiles:has(.flavor-details) { align-items: start; }
     .flavor-tile:has(.flavor-details):hover { transform: none; }
     .flavor-details .flavor-toggle {
       display: inline-flex;
@@ -49,21 +50,36 @@
     .flavor-toggle::after { content: "+"; font-size: 1.1rem; line-height: 1; }
     .flavor-details[open] .flavor-toggle::after { content: "−"; }
     .flavor-details .flavor-description {
-      position: absolute;
-      z-index: 2;
-      inset: 10px 10px auto;
-      max-height: calc(100% - 112px);
-      overflow: auto;
+      margin: 0 0 10px;
       padding: clamp(12px, 1.2vw, 20px);
-      border: 1px solid var(--li);
+      border: 1px solid var(--line);
       border-radius: 10px;
       background: #fff9f1;
-      box-shadow: var(--shadow-sm);
       color: var(--ink);
       text-align: left;
       line-height: 1.5;
     }
     .flavor-description p + p { margin-top: .55rem; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .flavor-details[open] .flavor-description {
+        animation: reveal-flavor-description 260ms ease-out;
+      }
+      @supports (interpolate-size: allow-keywords) {
+        .flavor-details::details-content {
+          interpolate-size: allow-keywords;
+          block-size: 0;
+          overflow: clip;
+          transition: block-size 300ms ease, content-visibility 300ms allow-discrete;
+        }
+        .flavor-details[open]::details-content { block-size: auto; }
+      }
+    }
+
+    @keyframes reveal-flavor-description {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
