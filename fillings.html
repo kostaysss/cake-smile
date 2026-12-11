@@ -31,6 +31,40 @@
       font: 700 .75rem/1.35 var(--sans);
     }
   </style>
+  <style>
+    .flavor-tile:has(.flavor-details):hover { transform: none; }
+    .flavor-details .flavor-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 36px;
+      margin-top: .55rem;
+      padding: .25rem .75rem;
+      border: 1px solid var(--li);
+      border-radius: 999px;
+      background: #fbf1e5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .flavor-toggle::after { content: "+"; font-size: 1.1rem; line-height: 1; }
+    .flavor-details[open] .flavor-toggle::after { content: "−"; }
+    .flavor-details .flavor-description {
+      position: absolute;
+      z-index: 2;
+      inset: 10px 10px auto;
+      max-height: calc(100% - 112px);
+      overflow: auto;
+      padding: clamp(12px, 1.2vw, 20px);
+      border: 1px solid var(--li);
+      border-radius: 10px;
+      background: #fff9f1;
+      box-shadow: var(--shadow-sm);
+      color: var(--ink);
+      text-align: left;
+      line-height: 1.5;
+    }
+    .flavor-description p + p { margin-top: .55rem; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -173,5 +207,39 @@
   </footer>
 
   <script src="script.js?v=174"></script>
+  <script>
+    const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
+
+    document.querySelectorAll('.flavor-details').forEach((details) => {
+      const summary = details.querySelector('summary');
+      const toggle = summary.querySelector('.flavor-toggle');
+      let preview = false;
+
+      toggle.addEventListener('pointerenter', (event) => {
+        if (!mouseHover.matches || event.pointerType !== 'mouse' || details.open) return;
+        preview = true;
+        details.open = true;
+      });
+
+      details.closest('.flavor-tile').addEventListener('pointerleave', () => {
+        if (!preview) return;
+        preview = false;
+        details.open = false;
+      });
+
+      summary.addEventListener('click', (event) => {
+        if (!preview) return;
+        event.preventDefault();
+        preview = false;
+      });
+
+      details.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !details.open) return;
+        preview = false;
+        details.open = false;
+        summary.focus();
+      });
+    });
+  </script>
 </body>
 </html>
