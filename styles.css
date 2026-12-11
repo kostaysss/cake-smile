@@ -1001,3 +1001,8 @@ h1 em, h2 em { font-family: var(--serif); }
 .heart-halves-note { text-align: center; border-radius: 48% / 30%; padding-inline: clamp(24px, 7vw, 70px); }
 .heart-halves-note .showcase-actions { justify-content: center; }
 .birthday-desserts-photo img, .showcase img.photo-uncropped, .subhero-photo-card img.photo-uncropped { object-fit: contain; object-position: center; }
+
+/* Keep the order, pricing, and formats sections close on the wedding catalog. */
+.wedding-catalog-page #how { padding-block-end: clamp(24px, 4vw, 44px); }
+.wedding-catalog-page #price { padding-block: clamp(24px, 4vw, 44px) clamp(16px, 2.5vw, 32px); }
+.wedding-catalog-page #formats { padding-block-start: clamp(16px, 2.5vw, 32px); }
