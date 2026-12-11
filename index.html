@@ -28,8 +28,13 @@
         transform: none;
         box-shadow: var(--shadow-sm);
       }
+      .about-gallery .ag-pol:first-child { transform: rotate(-3deg); }
+      .about-gallery .ag-pol:nth-child(2) { z-index: 2; transform: rotate(3deg); }
       .about-gallery .ag-pol:last-child {
         grid-column: 1 / -1;
+        z-index: 3;
+        margin-block-start: -30px;
+        transform: rotate(-2deg);
         justify-self: center;
         width: calc((100% - 8px) / 2);
         box-sizing: border-box;
