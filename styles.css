@@ -968,3 +968,19 @@ h1 em, h2 em { font-family: var(--serif); }
   height: auto;
   margin: 24px auto 8px;
 }
+/* Filling details and client gallery adjustments */
+.flavor-details > summary { list-style: none; cursor: pointer; }
+.flavor-details > summary::-webkit-details-marker { display: none; }
+.flavor-details > summary:focus-visible { outline: 2px solid var(--bx); outline-offset: -3px; }
+.flavor-toggle, .reviews-map-link { color: var(--bx); text-decoration: underline; text-underline-offset: .18em; }
+.flavor-toggle { display: inline-block; font-size: .875rem; }
+.flavor-cap.flavor-description { padding-top: 0; }
+.flavor-cap .filling-price { font-size: 1.125rem; letter-spacing: .02em; color: var(--bx); }
+.flavor-cap .filling-note { border: 1px solid var(--li); border-radius: 12px; padding: .65rem .85rem; font-size: 1rem; font-weight: 600; color: var(--bx); }
+.pavlova-options:has(.pavlova-options-note) { display: block; }
+.pavlova-options-note, .heart-halves-note { max-width: 44rem; margin-inline: auto; padding: clamp(18px, 4vw, 36px); border: 1px solid var(--li); color: var(--bx); }
+.pavlova-options-note { border-radius: var(--rad-lg); }
+.pavlova-options-note p + p { margin-top: .65rem; }
+.heart-halves-note { text-align: center; border-radius: 48% / 30%; padding-inline: clamp(24px, 7vw, 70px); }
+.heart-halves-note .showcase-actions { justify-content: center; }
+.birthday-desserts-photo img, .showcase img.photo-uncropped, .subhero-photo-card img.photo-uncropped { object-fit: contain; object-position: center; }
