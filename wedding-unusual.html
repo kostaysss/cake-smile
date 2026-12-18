@@ -11,6 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=174" />
+  <style>
+    .wedding-stories { display: grid; gap: 22px; max-width: 850px; margin-inline: auto; }
+    .wedding-story { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+    .wedding-story > img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .wedding-story .dessert-info { padding: clamp(20px, 4vw, 42px); }
+    @media (max-width: 560px) {
+      .wedding-story { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -53,15 +62,41 @@
     </div>
   </section>
 
-<section class="section section-alt">
+  <section class="section section-alt">
     <div class="container">
-      <div class="section-head"><span class="eyebrow">Индивидуальный проект</span><h2>Торт, который создаётся только для вас</h2><p class="section-sub">Свадебный торт — это особенный проект для конкретной пары, который больше никогда не повторится. Если у вас нет готового примера — просто расскажите свою историю, а мы поможем придумать концепцию.</p></div>
-      <div class="dessert-grid">
-        <div class="dessert-card"><div class="dessert-info"><h3>Две вишни</h3><p>Две вишни — каждая соответствует одному человеку, и у каждой внутри свой вкус.</p></div></div>
-        <div class="dessert-card"><div class="dessert-info"><h3>Торт-глобус</h3><p>Пара встречалась в разных странах — на торте отмечены места их истории.</p></div></div>
-        <div class="dessert-card"><div class="dessert-info"><h3>Схема рассадки</h3><p>Торт, созданный по мотивам схемы рассадки гостей на свадьбе.</p></div></div>
+      <div class="section-head"><h2>Индивидуальный проект</h2></div>
+      <div class="wedding-stories">
+        <article class="dessert-card wedding-story">
+          <img src="assets/wedding-seating-arc.jpg" alt="Дугообразный торт со свежими ягодами" loading="lazy" />
+          <div class="dessert-info">
+            <h3>Торт по схеме рассадки</h3>
+            <p>Гостей на свадьбе рассадили по дуге. Мы повторили её изгиб в форме торта и украсили его ягодами.</p>
+            <p class="meta">Вес торта — 10 кг</p>
+          </div>
+        </article>
+        <article class="dessert-card wedding-story">
+          <img src="assets/wedding-mini-cakes.jpg" alt="Яркий свадебный торт с мини-тортами" loading="lazy" />
+          <div class="dessert-info">
+            <h3>Торт с мини-тортами</h3>
+            <p>Для дофаминовой свадьбы мы собрали яркую композицию из большого торта и нескольких мини-тортов. Каждый украсили по-своему.</p>
+            <p class="meta">Вес торта — 10 кг</p>
+          </div>
+        </article>
+        <article class="dessert-card wedding-story">
+          <img src="assets/wedding-two-cherries.jpg" alt="Свадебный торт в форме двух вишен" loading="lazy" />
+          <div class="dessert-info">
+            <h3>Две вишни</h3>
+            <p>Невеста мечтала о свадебном торте в форме двух вишен. Одну мы сделали с шоколадом и вишней, другую — с фисташкой и малиной.</p>
+          </div>
+        </article>
+        <article class="dessert-card wedding-story">
+          <img src="assets/wedding-globe-cake.jpg" alt="Сферический белый торт с кружевным декором" loading="lazy" />
+          <div class="dessert-info">
+            <h3>Торт-шар</h3>
+            <p>Пара много путешествовала вместе. Торт в форме шара напоминал о странах, которые они увидели вдвоём, а кружевной декор перекликался с оформлением свадьбы.</p>
+          </div>
+        </article>
       </div>
-      <p class="info-note">Мы умеем превращать историю пары в дизайн торта. Расскажите вашу — придумаем, как воплотить её в сладком проекте.</p>
     </div>
   </section>
 
