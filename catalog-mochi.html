@@ -11,6 +11,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=174" />
+  <style>
+    .pricebox .amount .mochi-unit-label { font-size: clamp(1.12rem, 1.8vw, 1.3rem); line-height: 1.4; }
+    .mochi-assortment .dessert-info h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); }
+    .mochi-assortment .dessert-info p { font-size: clamp(1.05rem, 1.65vw, 1.2rem); }
+    .mochi-assortment .dessert-info ul { margin-top: .55rem; font-size: clamp(1.06rem, 1.65vw, 1.22rem); line-height: 1.55; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -53,20 +59,20 @@
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head"><h2>Стоимость</h2></div>
-      <div class="pricebox"><div class="amount">260 ₽/шт.<small>моти поштучно</small></div></div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container">
       <div class="section-head"><h2>Ассортимент моти</h2></div>
-      <div class="dessert-grid" style="max-width: 760px; margin-inline: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))">
+      <div class="dessert-grid mochi-assortment" style="max-width: 760px; margin-inline: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr))">
         <article class="dessert-card"><div class="subhero-photo-card"><img src="assets/mini-catalog/mochi-67.jpg" alt="Набор классических моти" loading="lazy" /></div><div class="dessert-info"><h3>Классические моти</h3><p><strong>Набор — 1 500 ₽</strong></p><ul style="padding-inline-start: 1.2em"><li>Мак — лимон</li><li>Фисташка — малина</li><li>Пломбир</li><li>Клубника со сливками</li><li>Манго — маракуйя</li><li>Мята — шоколад</li></ul></div></article>
         <article class="dessert-card"><div class="subhero-photo-card"><img src="assets/mini-catalog/mochi-68.jpg" alt="Набор моти Moon Cakes" loading="lazy" /></div><div class="dessert-info"><h3>Моти Moon Cakes</h3><p><strong>Набор — 1 600 ₽</strong></p><ul style="padding-inline-start: 1.2em"><li>Какао — маршмеллоу</li><li>Яблоко — корица</li><li>Глинтвейн</li><li>Мандарин</li><li>Кешью — карамель</li><li>Oreo</li></ul></div></article>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>Стоимость</h2></div>
+      <div class="pricebox"><div class="amount">260 ₽/шт.<small class="mochi-unit-label">моти поштучно</small></div></div>
     </div>
   </section>
 
