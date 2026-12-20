@@ -11,6 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=174" />
+  <style>
+    .potato-flavors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 720px; margin-inline: auto; list-style: none; }
+    .potato-flavors li { display: grid; place-items: center; padding: 18px 14px; border: 1px solid var(--li-line); border-radius: var(--rad-lg); background: var(--cr2); color: var(--bx); font: clamp(1.06rem, 2vw, 1.3rem)/1.3 var(--serif); text-align: center; }
+    .pricebox .amount .potato-design-note { font-size: clamp(1.06rem, 1.7vw, 1.2rem); line-height: 1.5; }
+    @media (max-width: 420px) {
+      .potato-flavors { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -53,20 +61,6 @@
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head"><h2>Стоимость</h2></div>
-      <div class="pricebox"><div class="amount">220 ₽/шт.</div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>Варианты оформления</h2></div>
-      <p class="info-note">Пирожное «Картошка» можно выполнить в классической форме, в виде эскимо, кейк-попсов, конфет или фигурных десертов с индивидуальным оформлением под ваше мероприятие.</p>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container">
       <div class="section-head"><h2>Примеры оформления пирожного «Картошка»</h2></div>
@@ -92,7 +86,24 @@
   <section class="section">
     <div class="container">
       <div class="section-head"><h2>Разнообразие вкусов</h2><p class="section-sub">Помимо классического шоколадного вкуса, доступны и другие сочетания.</p></div>
-      <div class="info-note" style="text-align: left; max-width: 320px"><ul style="padding-inline-start: 1.2em"><li>Фисташка — малина</li><li>Кокосовая</li><li>Шоколад — ореховое пралине</li><li>Шоколад — карамель</li></ul></div>
+      <ul class="potato-flavors">
+        <li>Фисташка — малина</li>
+        <li>Кокосовая</li>
+        <li>Шоколад — ореховое пралине</li>
+        <li>Шоколад — карамель</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>Стоимость и оформление</h2></div>
+      <div class="pricebox">
+        <div class="amount">
+          220 ₽/шт.
+          <small class="potato-design-note">Пирожное «Картошка» можно выполнить в классической форме, в виде эскимо, кейк-попсов, конфет или фигурных десертов с индивидуальным оформлением под ваше мероприятие.</small>
+        </div>
+      </div>
     </div>
   </section>
 
