@@ -14,17 +14,17 @@
   <style>
     .cupcake-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .cupcake-option { padding: clamp(20px, 3vw, 34px); border: 1px solid var(--li-line); border-radius: var(--rad-lg); background: var(--cr2); }
-    .cupcake-option:nth-child(2), .cupcake-option:nth-child(3) { background: var(--li-soft); }
     .cupcake-option h3 { color: var(--bx); font-size: clamp(1.25rem, 2vw, 1.65rem); margin-bottom: 14px; }
     .cupcake-option ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
     .cupcake-option li { padding: 4px 12px; border: 1px solid var(--li-line); border-radius: 18px; background: var(--cr2); }
     .cupcake-option p { max-width: 50ch; color: var(--muted); }
     .cupcake-option ul + p { margin-top: 12px; }
     .cupcake-gallery { gap: clamp(16px, 2vw, 26px); }
-    .cupcake-set { max-width: 480px; margin-inline: auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--rad-lg); background: var(--cr2); box-shadow: var(--shadow-sm); }
-    .cupcake-set img { display: block; width: 100%; height: auto; }
-    .cupcake-set figcaption { padding: clamp(18px, 4vw, 30px); text-align: center; }
+    .cupcake-set { max-width: 340px; margin-inline: auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--rad-lg); background: var(--cr2); box-shadow: var(--shadow-sm); }
+    .cupcake-set img { display: block; width: 100%; height: auto; max-height: min(320px, 40svh); object-fit: contain; }
+    .cupcake-set figcaption { padding: clamp(14px, 3vw, 22px); text-align: center; }
     .cupcake-set figcaption p { font-size: 1.05rem; margin-top: 6px; }
+    .info-note.cupcake-price-note { font-size: clamp(1.08rem, 1.7vw, 1.25rem); line-height: 1.55; }
     @media (max-width: 640px) {
       .cupcake-options { grid-template-columns: 1fr; }
     }
@@ -76,8 +76,8 @@
       <div class="section-head"><h2>Соберите своё вкусовое сочетание</h2><p class="section-sub">Вы можете самостоятельно выбрать основу капкейка и дополнить её любой начинкой из нашего ассортимента.</p></div>
       <div class="cupcake-options">
         <article class="cupcake-option"><h3>Основа капкейка</h3><ul><li>Ванильная</li><li>Шоколадная</li><li>Морковная</li><li>Красный бархат</li></ul></article>
-        <article class="cupcake-option"><h3>Начинки</h3><ul><li>Клубника</li><li>Малина</li><li>Манго — маракуйя</li><li>Вишня</li><li>Черника</li><li>Брусника</li><li>Лимонный курд</li><li>Арахисовая паста</li><li>Карамель</li><li>Банан</li><li>Арахис</li><li>Шоколадный крем</li></ul></article>
         <article class="cupcake-option"><h3>Крем</h3><p>Кремовая шапочка из нежного крем-чиза. Любая форма и цвет входят в базовую стоимость.</p></article>
+        <article class="cupcake-option"><h3>Начинки</h3><ul><li>Клубника</li><li>Малина</li><li>Манго — маракуйя</li><li>Вишня</li><li>Черника</li><li>Брусника</li><li>Лимонный курд</li><li>Арахисовая паста</li><li>Карамель</li><li>Банан</li><li>Арахис</li><li>Шоколадный крем</li></ul></article>
         <article class="cupcake-option"><h3>Дополнительный декор</h3><ul><li>Свежие ягоды</li><li>Живые цветы</li><li>Фигурный кремовый декор</li><li>Декоративные элементы разных форм</li><li>Съедобная фотопечать — 500&nbsp;₽</li></ul><p>Стоимость оформления рассчитывается индивидуально по сложности дизайна.</p></article>
       </div>
     </div>
@@ -124,7 +124,7 @@
     <div class="container">
       <div class="section-head"><h2>Стоимость</h2></div>
       <div class="pricebox"><div class="amount">300 ₽/шт.<small>+ дополнительный декор</small></div></div>
-      <p class="info-note">Минимальный заказ — от 4 штук. Доступны наборы по 4, 6, 9, 12 штук и более.</p>
+      <p class="info-note cupcake-price-note">Минимальный заказ — от 4 штук. Доступны наборы по 4, 6, 9, 12 штук и более.</p>
     </div>
   </section>
 
