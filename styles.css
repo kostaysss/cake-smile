@@ -265,7 +265,7 @@ body.home .site-header.scrolled .burger span { background: var(--ink); }
 .cat-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 22px 22px 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .cat-body h3 { font-family: "Lora", Georgia, serif; font-style: italic; font-weight: 500; color: #fff; font-size: 1.34rem; }
 .cat-more { font-family: var(--sans); font-weight: 700; font-size: .82rem; color: var(--li-soft); white-space: nowrap; transform: translateY(4px); opacity: 0; transition: opacity .22s, transform .22s; }
-.cat-card:hover .cat-more { opacity: 1; transform: translateY(0); }
+.cat-card:hover .cat-more, .cat-card:focus-visible .cat-more { opacity: 1; transform: translateY(0); }
 @media (hover: none) { .cat-more { opacity: 1; transform: none; } }
 
 /* ===== Галерея ===== */
@@ -1006,3 +1006,16 @@ h1 em, h2 em { font-family: var(--serif); }
 .wedding-catalog-page #how { padding-block-end: clamp(24px, 4vw, 44px); }
 .wedding-catalog-page #price { padding-block: clamp(24px, 4vw, 44px) clamp(16px, 2.5vw, 32px); }
 .wedding-catalog-page #formats { padding-block-start: clamp(16px, 2.5vw, 32px); }
+
+/* Заявка с доступным для копирования текстом */
+.request-fields { display: grid; gap: 8px; padding: clamp(18px, 3vw, 30px); background: var(--cr2); border: 1px solid var(--line); border-radius: var(--rad-lg); }
+.request-fields label { font-weight: 700; color: var(--ink); }
+.request-fields label:not(:first-child) { margin-top: 10px; }
+.request-fields label span { font-weight: 400; color: var(--muted); }
+.request-fields input, .request-fields select, #requestDraft { width: 100%; min-width: 0; padding: 10px 12px; background: white; color: var(--ink); border: 1px solid var(--li-d); border-radius: 8px; font: inherit; }
+.request-draft-label { display: block; color: white; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+#requestDraft { display: block; resize: vertical; }
+.request-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.request-actions .btn { white-space: normal; }
+#calcNote:empty { margin: 0; }
+.cat-card:focus-visible { outline: 3px solid var(--bx); outline-offset: 3px; }

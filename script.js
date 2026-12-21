@@ -8,13 +8,12 @@
   ---------------------------------------------------------------- */
   var TELEGRAM_USERNAME = "cakesmilee"; // Telegram-логин кондитерской
   var TG_LINK = "https://t.me/" + TELEGRAM_USERNAME;
-
-  // Проставляем ссылку на всех кнопках .js-tg
-  document.querySelectorAll(".js-tg").forEach(function (el) {
-    el.setAttribute("href", TG_LINK);
-    el.setAttribute("target", "_blank");
-    el.setAttribute("rel", "noopener");
+  document.querySelectorAll('.js-tg[href="#"]').forEach(function (link) {
+    link.href = TG_LINK;
+    link.target = "_blank";
+    link.rel = "noopener";
   });
+
 
   /* ===== Мобильное меню ===== */
   var burger = document.getElementById("burger");
@@ -54,54 +53,49 @@
     window.addEventListener("resize", onScroll);
   })();
 
-  /* ===== Расчёт за 3 вопроса ===== */
+  /* ===== Подготовка заявки ===== */
   var calcForm = document.getElementById("calcForm");
   if (calcForm) {
-    // Выбор чипов (по одному в группе)
-    calcForm.querySelectorAll(".chips").forEach(function (group) {
-      group.addEventListener("click", function (e) {
-        var chip = e.target.closest(".chip");
-        if (!chip) return;
-        group.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
-        chip.classList.add("active");
-        // Живая сводка «Ваша заявка»
-        var key = group.getAttribute("data-key");
-        if (key) {
-          var line = document.querySelector('.cs-line[data-k="' + key + '"] .v');
-          if (line) { line.textContent = chip.textContent.trim(); line.classList.remove("empty"); }
-        }
-      });
+    var draft = document.getElementById("requestDraft");
+    var copy = document.getElementById("copyRequest");
+    var open = document.getElementById("openRequest");
+    var note = document.getElementById("calcNote");
+    var guests = calcForm.elements.guests;
+
+    function updateDraft() {
+      var date = calcForm.elements.date.value;
+      var parts = ["Здравствуйте! Хочу заказать торт в cake.smile."];
+      if (guests.value && guests.validity.valid) parts.push("Количество гостей: " + guests.value);
+      if (date) parts.push("Дата события: " + date.split("-").reverse().join("."));
+      if (calcForm.elements.occasion.value) parts.push("Повод: " + calcForm.elements.occasion.value);
+      parts.push("Вкус: " + (calcForm.elements.taste.value || "помогите выбрать"));
+      parts.push("Подскажите, пожалуйста, по стоимости и срокам.");
+      draft.value = parts.join("\n");
+      open.href = TG_LINK + "?text=" + encodeURIComponent(draft.value);
+      note.textContent = "";
+    }
+
+    calcForm.addEventListener("input", updateDraft);
+    calcForm.addEventListener("change", updateDraft);
+    calcForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (calcForm.reportValidity()) draft.focus();
     });
-
-    calcForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var pick = function (name) {
-        var g = calcForm.querySelector('.chips[data-name="' + name + '"] .chip.active');
-        return g ? g.getAttribute("data-val") : "—";
-      };
-      var msg =
-        "Здравствуйте! Хочу заказать торт в cake.smile:\n" +
-        "• Количество гостей: " + pick("format") + "\n" +
-        "• Повод: " + pick("occasion") + "\n" +
-        "• Вкус: " + pick("taste") + "\n" +
-        "Подскажите, пожалуйста, по стоимости и срокам.";
-
-      var note = document.getElementById("calcNote");
-      var openTg = function () { window.open(TG_LINK, "_blank", "noopener"); };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(function () {
-          if (note) note.hidden = false;
-          openTg();
-        }).catch(function () {
-          if (note) { note.hidden = false; note.textContent = "Скопируйте текст заявки и отправьте нам в Telegram."; }
-          openTg();
-        });
-      } else {
-        if (note) note.hidden = false;
-        openTg();
+    open.addEventListener("click", function (event) {
+      if (!calcForm.reportValidity()) event.preventDefault();
+    });
+    copy.addEventListener("click", async function () {
+      if (!calcForm.reportValidity()) return;
+      try {
+        await navigator.clipboard.writeText(draft.value);
+        note.textContent = "Заявка скопирована.";
+      } catch (error) {
+        draft.focus();
+        draft.select();
+        note.textContent = "Скопируйте выделенный текст вручную.";
       }
     });
+    updateDraft();
   }
 
   /* ===== Соц-иконки в футере (бренд-колонка) ===== */
