@@ -45,6 +45,25 @@
       }
     }
   </style>
+  <style>
+    .home-hero-mobile { display: none; }
+    @media (max-width: 900px) {
+      .hero-d .hero-d-main { padding: 86px 22px 22px; }
+      .hero-d .hero-d-card { padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; }
+      .hero-d-card > .eyebrow, .hero-d-card > .hero-brand, .hero-d-card > .hero-slogan, .hero-d-card > .hero-actions { display: none; }
+      .home-hero-mobile { display: block; color: #fff; }
+      .home-hero-mobile h1 { color: inherit; font-size: clamp(2rem, 7.4vw, 3.25rem); line-height: 1.12; }
+      .home-hero-mobile p { max-width: 40ch; margin: 12px 0 20px; font-size: 1.04rem; line-height: 1.5; }
+      .home-hero-mobile .hero-actions { flex-direction: row; gap: 10px; }
+      .home-hero-mobile .hero-actions .btn { width: auto; min-height: 46px; padding: 10px 14px; }
+      .hero-d .hero-d-photo { order: 0; padding: 0 22px 26px; }
+      .hero-d .hero-frame { width: min(100%, 440px); padding: 5px; }
+      .hero-d .hf-inner { aspect-ratio: 16 / 9; }
+      .hero-d .hf-inner img { height: 100%; object-position: center 46%; }
+      .home .hero-d + .works-strip { margin-top: 16px; }
+      #catalog { scroll-margin-top: 76px; }
+    }
+  </style>
 </head>
 <body class="home">
 
@@ -77,6 +96,14 @@
     <div class="hero-d-grid">
       <div class="hero-d-main">
         <div class="hero-d-card">
+          <div class="home-hero-mobile">
+            <h1>Торты и десерты на заказ</h1>
+            <p>Подберём начинку и оформление для вашего события.</p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-primary">Открыть каталог</a>
+              <a href="#" class="btn btn-outline js-tg">Обсудить заказ</a>
+            </div>
+          </div>
           <span class="eyebrow">Кондитерская с индивидуальным подходом</span>
           <h1 class="hero-brand"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></h1>
           <p class="hero-slogan">Безупречный вкус и внешний вид под ваше ТЗ — наш базовый минимум. Ценность — в деталях, ответственности за результат и сервисе на каждом этапе.</p>
