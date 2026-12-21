@@ -52,6 +52,22 @@
       .home .hero-d + .works-strip { margin-top: 16px; }
     }
   </style>
+  <style>
+    .hero-offer { color: #fff; font-size: 1.02rem; line-height: 1.4; margin-bottom: 10px; }
+    .hero-d-card .hero-catalog-link { display: inline-block; margin-top: 12px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    #catalog { scroll-margin-top: 104px; }
+    .home-catalog-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 auto 30px; max-width: 900px; }
+    .home-catalog-index > div { padding: 14px; background: var(--cr2); border: 1px solid var(--li-line); border-radius: var(--rad); color: var(--ink); }
+    .home-catalog-index > div > div { display: flex; flex-wrap: wrap; column-gap: 14px; }
+    .home-catalog-index a { display: inline-flex; align-items: center; min-height: 36px; color: var(--bx); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 640px) {
+      #catalog { padding-block: 46px; scroll-margin-top: 76px; }
+      #catalog .section-head { margin-bottom: 22px; }
+      #catalog .cat-card { min-height: 210px; }
+      .home-catalog-index { grid-template-columns: 1fr; gap: 9px; margin-bottom: 20px; }
+      .hero-d-card .hero-slogan { margin-bottom: 18px; }
+    }
+  </style>
 </head>
 <body class="home">
 
@@ -86,11 +102,13 @@
         <div class="hero-d-card">
           <span class="eyebrow">Кондитерская с индивидуальным подходом</span>
           <h1 class="hero-brand"><img class="brand-logo-cream" src="assets/brand-logo-cream.png" alt="CakeSmile.ru" width="906" height="209" /></h1>
+          <p class="hero-offer">Торты и десерты на заказ в Санкт-Петербурге</p>
           <p class="hero-slogan">Безупречный вкус и внешний вид под ваше ТЗ — наш базовый минимум. Ценность — в деталях, ответственности за результат и сервисе на каждом этапе.</p>
           <div class="hero-actions">
             <a href="https://t.me/cakesmilee" class="btn btn-primary js-tg" target="_blank" rel="noopener">Написать в Telegram</a>
             <a href="tel:+79819479913" class="btn btn-outline">8 (981) 947-99-13</a>
           </div>
+          <a class="hero-catalog-link" href="#catalog">Открыть каталог →</a>
         </div>
       </div>
       <figure class="hero-d-photo">
@@ -111,21 +129,6 @@
     </div>
   </div>
 
-  <!-- Дегустации -->
-  <section class="section" id="tastings">
-    <div class="container">
-      <div class="tasting">
-        <div class="tasting-media"><img class="tasting-photo" src="assets/tasting-set-new.jpg" alt="Дегустационный набор начинок cake.smile" /></div>
-        <div class="tasting-body">
-          <span class="eyebrow">Дегустации</span>
-          <h2>Убедитесь во вкусе <em>заранее</em></h2>
-          <p>Попробуйте вкусы до заказа торта. Это лучший способ сделать правильный выбор для вашего праздника. Набор из 8 начинок — 2 500 ₽, при заказе торта от 4 кг стоимость набора учитывается в цене торта по условиям дегустации.</p>
-          <a href="tastings.html" class="btn btn-light">Узнать подробнее</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Каталог -->
   <section class="section section-alt" id="catalog">
     <div class="container">
@@ -134,13 +137,23 @@
         <h2>Ассортимент под ваше <em>событие</em></h2>
         <p class="section-sub">Подбираем формат, вес и оформление под конкретный повод. Выберите направление — внутри подробное описание, цены и примеры.</p>
       </div>
+      <nav class="home-catalog-index" aria-label="Быстрый выбор в каталоге">
+        <div>
+          <strong>По поводу</strong>
+          <div><a href="catalog-wedding.html">Свадьба</a><a href="catalog-birthday.html">День рождения</a><a href="catalog-kids.html">Детский праздник</a><a href="catalog-company.html">Корпоратив</a></div>
+        </div>
+        <div>
+          <strong>По виду десерта</strong>
+          <div><a href="catalog-mini.html">Бенто и мини-десерты</a><a href="catalog-tiramisu.html">Тирамису</a><a href="catalog-pavlova.html">Павлова</a></div>
+        </div>
+      </nav>
       <div class="catalog-grid">
 
         <a class="cat-card" href="catalog-mini.html">
           <div class="cat-media">
             <img class="cat-photo" src="assets/mini-720.webp" srcset="assets/mini-420.webp 420w, assets/mini-720.webp 720w, assets/mini-1020.webp 1020w" sizes="(max-width: 640px) 440px, (max-width: 980px) 50vw, 270px" loading="lazy" decoding="async" alt="Боксы с трайфл-стаканчиками и бенто-торт" />
           </div>
-          <div class="cat-body"><h3>Мини-позиции</h3><span class="cat-more" aria-hidden="true">Подробнее →</span></div>
+          <div class="cat-body"><h3>Бенто и мини-десерты</h3><span class="cat-more" aria-hidden="true">Подробнее →</span></div>
         </a>
 
         <a class="cat-card" href="catalog-wedding.html">
@@ -154,7 +167,7 @@
           <div class="cat-media">
             <img class="cat-photo" src="assets/company-720.webp" srcset="assets/company-420.webp 420w, assets/company-720.webp 720w, assets/company-1020.webp 1020w" sizes="(max-width: 640px) 440px, (max-width: 980px) 50vw, 270px" loading="lazy" decoding="async" alt="Корпоративные торты с фирменным логотипом" />
           </div>
-          <div class="cat-body"><h3>Для компании</h3><span class="cat-more" aria-hidden="true">Подробнее →</span></div>
+          <div class="cat-body"><h3>Корпоративные заказы</h3><span class="cat-more" aria-hidden="true">Подробнее →</span></div>
         </a>
 
         <a class="cat-card" href="catalog-kids.html">
@@ -187,6 +200,21 @@
 
       </div>
       <p class="info-note">Не нашли подходящий вариант в нашем ассортименте? <a href="https://t.me/cakesmilee" class="js-tg" target="_blank" rel="noopener">Напишите нам</a> — обсудим вашу идею и поможем создать индивидуальный торт под ваше событие.</p>
+    </div>
+  </section>
+
+  <!-- Дегустации -->
+  <section class="section" id="tastings">
+    <div class="container">
+      <div class="tasting">
+        <div class="tasting-media"><img class="tasting-photo" src="assets/tasting-set-new.jpg" alt="Дегустационный набор начинок cake.smile" /></div>
+        <div class="tasting-body">
+          <span class="eyebrow">Дегустации</span>
+          <h2>Убедитесь во вкусе <em>заранее</em></h2>
+          <p>Попробуйте вкусы до заказа торта. Это лучший способ сделать правильный выбор для вашего праздника. Набор из 8 начинок — 2 500 ₽, при заказе торта от 4 кг стоимость набора учитывается в цене торта по условиям дегустации.</p>
+          <a href="tastings.html" class="btn btn-light">Узнать подробнее</a>
+        </div>
+      </div>
     </div>
   </section>
 

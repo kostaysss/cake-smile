@@ -23,6 +23,25 @@
     .portfolio-controls button:disabled { opacity: .45; cursor: default; }
     .portfolio-photos > .carousel-photo { flex: 0 0 clamp(142px, 43vw, 250px); width: clamp(142px, 43vw, 250px); }
   </style>
+  <style>
+    #portfolio-title { scroll-margin-top: 110px; }
+    .portfolio-photos > .portfolio-preview { display: block; overflow: hidden; }
+    .portfolio-preview:focus-visible { outline: 3px solid var(--bx); outline-offset: -3px; }
+    .portfolio-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .portfolio-count { min-width: 52px; align-self: center; text-align: center; color: var(--muted); font-size: .82rem; }
+    .portfolio-dialog { margin: auto; width: min(94vw, 740px); max-height: 94vh; border: 1px solid var(--li-line); border-radius: var(--rad-lg); background: var(--cr2); color: var(--ink); }
+    .portfolio-dialog::backdrop { background: rgba(29, 13, 22, .78); }
+    .portfolio-dialog-content { display: grid; gap: 10px; padding: clamp(12px, 4vw, 22px); }
+    .portfolio-dialog-content img { display: block; width: 100%; max-height: 52vh; object-fit: contain; }
+    .portfolio-dialog-content input { min-width: 0; width: 100%; padding: 8px; font: inherit; border: 1px solid var(--li-d); border-radius: 8px; }
+    .portfolio-dialog-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .portfolio-dialog-actions .btn { padding: 8px 12px; }
+    #portfolio-copy-status:empty { display: none; }
+    @media (max-width: 640px) {
+      #portfolio-title { scroll-margin-top: 76px; }
+      .portfolio-album { scroll-margin-top: 82px; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -86,45 +105,46 @@
         <div class="carousel-head">
           <h3 id="family-title">Для мамы и бабушки</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="family-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="family-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="family-photos" tabindex="0" role="region" aria-labelledby="family-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-003.jpg" alt="Для мамы и бабушки — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-004.jpg" alt="Для мамы и бабушки — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-005.jpg" alt="Для мамы и бабушки — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-006.jpg" alt="Для мамы и бабушки — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-007.jpg" alt="Для мамы и бабушки — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-008.jpg" alt="Для мамы и бабушки — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-009.jpg" alt="Для мамы и бабушки — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-010.jpg" alt="Для мамы и бабушки — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-011.jpg" alt="Для мамы и бабушки — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-012.jpg" alt="Для мамы и бабушки — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-013.jpg" alt="Для мамы и бабушки — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-014.jpg" alt="Для мамы и бабушки — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-015.jpg" alt="Для мамы и бабушки — пример 13" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-016.jpg" alt="Для мамы и бабушки — пример 14" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-017.jpg" alt="Для мамы и бабушки — пример 15" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-018.jpg" alt="Для мамы и бабушки — пример 16" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-019.jpg" alt="Для мамы и бабушки — пример 17" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-020.jpg" alt="Для мамы и бабушки — пример 18" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-021.jpg" alt="Для мамы и бабушки — пример 19" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-022.jpg" alt="Для мамы и бабушки — пример 20" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-023.jpg" alt="Для мамы и бабушки — пример 21" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-024.jpg" alt="Для мамы и бабушки — пример 22" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-025.jpg" alt="Для мамы и бабушки — пример 23" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-026.jpg" alt="Для мамы и бабушки — пример 24" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-027.jpg" alt="Для мамы и бабушки — пример 25" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-028.jpg" alt="Для мамы и бабушки — пример 26" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-029.jpg" alt="Для мамы и бабушки — пример 27" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-030.jpg" alt="Для мамы и бабушки — пример 28" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-031.jpg" alt="Для мамы и бабушки — пример 29" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-032.jpg" alt="Для мамы и бабушки — пример 30" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-033.jpg" alt="Для мамы и бабушки — пример 31" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-034.jpg" alt="Для мамы и бабушки — пример 32" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-035.jpg" alt="Для мамы и бабушки — пример 33" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-036.jpg" alt="Для мамы и бабушки — пример 34" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-003.jpg" aria-label="Для мамы и бабушки — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-003.jpg" alt="Для мамы и бабушки — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-004.jpg" aria-label="Для мамы и бабушки — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-004.jpg" alt="Для мамы и бабушки — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-005.jpg" aria-label="Для мамы и бабушки — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-005.jpg" alt="Для мамы и бабушки — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-006.jpg" aria-label="Для мамы и бабушки — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-006.jpg" alt="Для мамы и бабушки — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-007.jpg" aria-label="Для мамы и бабушки — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-007.jpg" alt="Для мамы и бабушки — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-008.jpg" aria-label="Для мамы и бабушки — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-008.jpg" alt="Для мамы и бабушки — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-009.jpg" aria-label="Для мамы и бабушки — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-009.jpg" alt="Для мамы и бабушки — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-010.jpg" aria-label="Для мамы и бабушки — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-010.jpg" alt="Для мамы и бабушки — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-011.jpg" aria-label="Для мамы и бабушки — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-011.jpg" alt="Для мамы и бабушки — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-012.jpg" aria-label="Для мамы и бабушки — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-012.jpg" alt="Для мамы и бабушки — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-013.jpg" aria-label="Для мамы и бабушки — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-013.jpg" alt="Для мамы и бабушки — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-014.jpg" aria-label="Для мамы и бабушки — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-014.jpg" alt="Для мамы и бабушки — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-015.jpg" aria-label="Для мамы и бабушки — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-015.jpg" alt="Для мамы и бабушки — пример 13" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-016.jpg" aria-label="Для мамы и бабушки — пример 14: открыть фото"><img src="assets/designs-portfolio/cake-016.jpg" alt="Для мамы и бабушки — пример 14" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-017.jpg" aria-label="Для мамы и бабушки — пример 15: открыть фото"><img src="assets/designs-portfolio/cake-017.jpg" alt="Для мамы и бабушки — пример 15" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-018.jpg" aria-label="Для мамы и бабушки — пример 16: открыть фото"><img src="assets/designs-portfolio/cake-018.jpg" alt="Для мамы и бабушки — пример 16" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-019.jpg" aria-label="Для мамы и бабушки — пример 17: открыть фото"><img src="assets/designs-portfolio/cake-019.jpg" alt="Для мамы и бабушки — пример 17" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-020.jpg" aria-label="Для мамы и бабушки — пример 18: открыть фото"><img src="assets/designs-portfolio/cake-020.jpg" alt="Для мамы и бабушки — пример 18" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-021.jpg" aria-label="Для мамы и бабушки — пример 19: открыть фото"><img src="assets/designs-portfolio/cake-021.jpg" alt="Для мамы и бабушки — пример 19" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-022.jpg" aria-label="Для мамы и бабушки — пример 20: открыть фото"><img src="assets/designs-portfolio/cake-022.jpg" alt="Для мамы и бабушки — пример 20" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-023.jpg" aria-label="Для мамы и бабушки — пример 21: открыть фото"><img src="assets/designs-portfolio/cake-023.jpg" alt="Для мамы и бабушки — пример 21" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-024.jpg" aria-label="Для мамы и бабушки — пример 22: открыть фото"><img src="assets/designs-portfolio/cake-024.jpg" alt="Для мамы и бабушки — пример 22" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-025.jpg" aria-label="Для мамы и бабушки — пример 23: открыть фото"><img src="assets/designs-portfolio/cake-025.jpg" alt="Для мамы и бабушки — пример 23" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-026.jpg" aria-label="Для мамы и бабушки — пример 24: открыть фото"><img src="assets/designs-portfolio/cake-026.jpg" alt="Для мамы и бабушки — пример 24" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-027.jpg" aria-label="Для мамы и бабушки — пример 25: открыть фото"><img src="assets/designs-portfolio/cake-027.jpg" alt="Для мамы и бабушки — пример 25" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-028.jpg" aria-label="Для мамы и бабушки — пример 26: открыть фото"><img src="assets/designs-portfolio/cake-028.jpg" alt="Для мамы и бабушки — пример 26" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-029.jpg" aria-label="Для мамы и бабушки — пример 27: открыть фото"><img src="assets/designs-portfolio/cake-029.jpg" alt="Для мамы и бабушки — пример 27" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-030.jpg" aria-label="Для мамы и бабушки — пример 28: открыть фото"><img src="assets/designs-portfolio/cake-030.jpg" alt="Для мамы и бабушки — пример 28" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-031.jpg" aria-label="Для мамы и бабушки — пример 29: открыть фото"><img src="assets/designs-portfolio/cake-031.jpg" alt="Для мамы и бабушки — пример 29" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-032.jpg" aria-label="Для мамы и бабушки — пример 30: открыть фото"><img src="assets/designs-portfolio/cake-032.jpg" alt="Для мамы и бабушки — пример 30" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-033.jpg" aria-label="Для мамы и бабушки — пример 31: открыть фото"><img src="assets/designs-portfolio/cake-033.jpg" alt="Для мамы и бабушки — пример 31" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-034.jpg" aria-label="Для мамы и бабушки — пример 32: открыть фото"><img src="assets/designs-portfolio/cake-034.jpg" alt="Для мамы и бабушки — пример 32" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-035.jpg" aria-label="Для мамы и бабушки — пример 33: открыть фото"><img src="assets/designs-portfolio/cake-035.jpg" alt="Для мамы и бабушки — пример 33" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-036.jpg" aria-label="Для мамы и бабушки — пример 34: открыть фото"><img src="assets/designs-portfolio/cake-036.jpg" alt="Для мамы и бабушки — пример 34" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -132,24 +152,25 @@
         <div class="carousel-head">
           <h3 id="jubilee-title">Юбилей</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="jubilee-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="jubilee-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="jubilee-photos" tabindex="0" role="region" aria-labelledby="jubilee-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-037.jpg" alt="Юбилей — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-038.jpg" alt="Юбилей — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-039.jpg" alt="Юбилей — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-040.jpg" alt="Юбилей — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-041.jpg" alt="Юбилей — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-047.jpg" alt="Юбилей — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-048.jpg" alt="Юбилей — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-049.jpg" alt="Юбилей — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-050.jpg" alt="Юбилей — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-051.jpg" alt="Юбилей — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-052.jpg" alt="Юбилей — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-053.jpg" alt="Юбилей — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-054.jpg" alt="Юбилей — пример 13" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-037.jpg" aria-label="Юбилей — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-037.jpg" alt="Юбилей — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-038.jpg" aria-label="Юбилей — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-038.jpg" alt="Юбилей — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-039.jpg" aria-label="Юбилей — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-039.jpg" alt="Юбилей — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-040.jpg" aria-label="Юбилей — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-040.jpg" alt="Юбилей — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-041.jpg" aria-label="Юбилей — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-041.jpg" alt="Юбилей — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-047.jpg" aria-label="Юбилей — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-047.jpg" alt="Юбилей — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-048.jpg" aria-label="Юбилей — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-048.jpg" alt="Юбилей — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-049.jpg" aria-label="Юбилей — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-049.jpg" alt="Юбилей — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-050.jpg" aria-label="Юбилей — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-050.jpg" alt="Юбилей — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-051.jpg" aria-label="Юбилей — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-051.jpg" alt="Юбилей — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-052.jpg" aria-label="Юбилей — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-052.jpg" alt="Юбилей — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-053.jpg" aria-label="Юбилей — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-053.jpg" alt="Юбилей — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-054.jpg" aria-label="Юбилей — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-054.jpg" alt="Юбилей — пример 13" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -157,57 +178,58 @@
         <div class="carousel-head">
           <h3 id="wedding-anniversary-title">Годовщина и свадьба</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="wedding-anniversary-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="wedding-anniversary-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="wedding-anniversary-photos" tabindex="0" role="region" aria-labelledby="wedding-anniversary-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-055.jpg" alt="Годовщина и свадьба — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-056.jpg" alt="Годовщина и свадьба — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-057.jpg" alt="Годовщина и свадьба — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-058.jpg" alt="Годовщина и свадьба — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-059.jpg" alt="Годовщина и свадьба — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-060.jpg" alt="Годовщина и свадьба — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-061.jpg" alt="Годовщина и свадьба — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-069.jpg" alt="Годовщина и свадьба — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-070.jpg" alt="Годовщина и свадьба — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-071.jpg" alt="Годовщина и свадьба — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-072.jpg" alt="Годовщина и свадьба — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-073.jpg" alt="Годовщина и свадьба — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-074.jpg" alt="Годовщина и свадьба — пример 13" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-075.jpg" alt="Годовщина и свадьба — пример 14" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-076.jpg" alt="Годовщина и свадьба — пример 15" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-077.jpg" alt="Годовщина и свадьба — пример 16" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-078.jpg" alt="Годовщина и свадьба — пример 17" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-079.jpg" alt="Годовщина и свадьба — пример 18" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-080.jpg" alt="Годовщина и свадьба — пример 19" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-081.jpg" alt="Годовщина и свадьба — пример 20" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-082.jpg" alt="Годовщина и свадьба — пример 21" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-083.jpg" alt="Годовщина и свадьба — пример 22" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-084.jpg" alt="Годовщина и свадьба — пример 23" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-085.jpg" alt="Годовщина и свадьба — пример 24" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-086.jpg" alt="Годовщина и свадьба — пример 25" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-087.jpg" alt="Годовщина и свадьба — пример 26" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-088.jpg" alt="Годовщина и свадьба — пример 27" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-089.jpg" alt="Годовщина и свадьба — пример 28" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-090.jpg" alt="Годовщина и свадьба — пример 29" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-091.jpg" alt="Годовщина и свадьба — пример 30" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-092.jpg" alt="Годовщина и свадьба — пример 31" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-093.jpg" alt="Годовщина и свадьба — пример 32" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-094.jpg" alt="Годовщина и свадьба — пример 33" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-095.jpg" alt="Годовщина и свадьба — пример 34" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-096.jpg" alt="Годовщина и свадьба — пример 35" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-097.jpg" alt="Годовщина и свадьба — пример 36" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-098.jpg" alt="Годовщина и свадьба — пример 37" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-099.jpg" alt="Годовщина и свадьба — пример 38" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-100.jpg" alt="Годовщина и свадьба — пример 39" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-101.jpg" alt="Годовщина и свадьба — пример 40" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-102.jpg" alt="Годовщина и свадьба — пример 41" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-103.jpg" alt="Годовщина и свадьба — пример 42" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-104.jpg" alt="Годовщина и свадьба — пример 43" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-105.jpg" alt="Годовщина и свадьба — пример 44" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-106.jpg" alt="Годовщина и свадьба — пример 45" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-107.jpg" alt="Годовщина и свадьба — пример 46" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-055.jpg" aria-label="Годовщина и свадьба — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-055.jpg" alt="Годовщина и свадьба — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-056.jpg" aria-label="Годовщина и свадьба — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-056.jpg" alt="Годовщина и свадьба — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-057.jpg" aria-label="Годовщина и свадьба — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-057.jpg" alt="Годовщина и свадьба — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-058.jpg" aria-label="Годовщина и свадьба — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-058.jpg" alt="Годовщина и свадьба — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-059.jpg" aria-label="Годовщина и свадьба — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-059.jpg" alt="Годовщина и свадьба — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-060.jpg" aria-label="Годовщина и свадьба — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-060.jpg" alt="Годовщина и свадьба — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-061.jpg" aria-label="Годовщина и свадьба — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-061.jpg" alt="Годовщина и свадьба — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-069.jpg" aria-label="Годовщина и свадьба — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-069.jpg" alt="Годовщина и свадьба — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-070.jpg" aria-label="Годовщина и свадьба — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-070.jpg" alt="Годовщина и свадьба — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-071.jpg" aria-label="Годовщина и свадьба — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-071.jpg" alt="Годовщина и свадьба — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-072.jpg" aria-label="Годовщина и свадьба — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-072.jpg" alt="Годовщина и свадьба — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-073.jpg" aria-label="Годовщина и свадьба — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-073.jpg" alt="Годовщина и свадьба — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-074.jpg" aria-label="Годовщина и свадьба — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-074.jpg" alt="Годовщина и свадьба — пример 13" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-075.jpg" aria-label="Годовщина и свадьба — пример 14: открыть фото"><img src="assets/designs-portfolio/cake-075.jpg" alt="Годовщина и свадьба — пример 14" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-076.jpg" aria-label="Годовщина и свадьба — пример 15: открыть фото"><img src="assets/designs-portfolio/cake-076.jpg" alt="Годовщина и свадьба — пример 15" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-077.jpg" aria-label="Годовщина и свадьба — пример 16: открыть фото"><img src="assets/designs-portfolio/cake-077.jpg" alt="Годовщина и свадьба — пример 16" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-078.jpg" aria-label="Годовщина и свадьба — пример 17: открыть фото"><img src="assets/designs-portfolio/cake-078.jpg" alt="Годовщина и свадьба — пример 17" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-079.jpg" aria-label="Годовщина и свадьба — пример 18: открыть фото"><img src="assets/designs-portfolio/cake-079.jpg" alt="Годовщина и свадьба — пример 18" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-080.jpg" aria-label="Годовщина и свадьба — пример 19: открыть фото"><img src="assets/designs-portfolio/cake-080.jpg" alt="Годовщина и свадьба — пример 19" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-081.jpg" aria-label="Годовщина и свадьба — пример 20: открыть фото"><img src="assets/designs-portfolio/cake-081.jpg" alt="Годовщина и свадьба — пример 20" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-082.jpg" aria-label="Годовщина и свадьба — пример 21: открыть фото"><img src="assets/designs-portfolio/cake-082.jpg" alt="Годовщина и свадьба — пример 21" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-083.jpg" aria-label="Годовщина и свадьба — пример 22: открыть фото"><img src="assets/designs-portfolio/cake-083.jpg" alt="Годовщина и свадьба — пример 22" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-084.jpg" aria-label="Годовщина и свадьба — пример 23: открыть фото"><img src="assets/designs-portfolio/cake-084.jpg" alt="Годовщина и свадьба — пример 23" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-085.jpg" aria-label="Годовщина и свадьба — пример 24: открыть фото"><img src="assets/designs-portfolio/cake-085.jpg" alt="Годовщина и свадьба — пример 24" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-086.jpg" aria-label="Годовщина и свадьба — пример 25: открыть фото"><img src="assets/designs-portfolio/cake-086.jpg" alt="Годовщина и свадьба — пример 25" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-087.jpg" aria-label="Годовщина и свадьба — пример 26: открыть фото"><img src="assets/designs-portfolio/cake-087.jpg" alt="Годовщина и свадьба — пример 26" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-088.jpg" aria-label="Годовщина и свадьба — пример 27: открыть фото"><img src="assets/designs-portfolio/cake-088.jpg" alt="Годовщина и свадьба — пример 27" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-089.jpg" aria-label="Годовщина и свадьба — пример 28: открыть фото"><img src="assets/designs-portfolio/cake-089.jpg" alt="Годовщина и свадьба — пример 28" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-090.jpg" aria-label="Годовщина и свадьба — пример 29: открыть фото"><img src="assets/designs-portfolio/cake-090.jpg" alt="Годовщина и свадьба — пример 29" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-091.jpg" aria-label="Годовщина и свадьба — пример 30: открыть фото"><img src="assets/designs-portfolio/cake-091.jpg" alt="Годовщина и свадьба — пример 30" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-092.jpg" aria-label="Годовщина и свадьба — пример 31: открыть фото"><img src="assets/designs-portfolio/cake-092.jpg" alt="Годовщина и свадьба — пример 31" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-093.jpg" aria-label="Годовщина и свадьба — пример 32: открыть фото"><img src="assets/designs-portfolio/cake-093.jpg" alt="Годовщина и свадьба — пример 32" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-094.jpg" aria-label="Годовщина и свадьба — пример 33: открыть фото"><img src="assets/designs-portfolio/cake-094.jpg" alt="Годовщина и свадьба — пример 33" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-095.jpg" aria-label="Годовщина и свадьба — пример 34: открыть фото"><img src="assets/designs-portfolio/cake-095.jpg" alt="Годовщина и свадьба — пример 34" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-096.jpg" aria-label="Годовщина и свадьба — пример 35: открыть фото"><img src="assets/designs-portfolio/cake-096.jpg" alt="Годовщина и свадьба — пример 35" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-097.jpg" aria-label="Годовщина и свадьба — пример 36: открыть фото"><img src="assets/designs-portfolio/cake-097.jpg" alt="Годовщина и свадьба — пример 36" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-098.jpg" aria-label="Годовщина и свадьба — пример 37: открыть фото"><img src="assets/designs-portfolio/cake-098.jpg" alt="Годовщина и свадьба — пример 37" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-099.jpg" aria-label="Годовщина и свадьба — пример 38: открыть фото"><img src="assets/designs-portfolio/cake-099.jpg" alt="Годовщина и свадьба — пример 38" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-100.jpg" aria-label="Годовщина и свадьба — пример 39: открыть фото"><img src="assets/designs-portfolio/cake-100.jpg" alt="Годовщина и свадьба — пример 39" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-101.jpg" aria-label="Годовщина и свадьба — пример 40: открыть фото"><img src="assets/designs-portfolio/cake-101.jpg" alt="Годовщина и свадьба — пример 40" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-102.jpg" aria-label="Годовщина и свадьба — пример 41: открыть фото"><img src="assets/designs-portfolio/cake-102.jpg" alt="Годовщина и свадьба — пример 41" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-103.jpg" aria-label="Годовщина и свадьба — пример 42: открыть фото"><img src="assets/designs-portfolio/cake-103.jpg" alt="Годовщина и свадьба — пример 42" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-104.jpg" aria-label="Годовщина и свадьба — пример 43: открыть фото"><img src="assets/designs-portfolio/cake-104.jpg" alt="Годовщина и свадьба — пример 43" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-105.jpg" aria-label="Годовщина и свадьба — пример 44: открыть фото"><img src="assets/designs-portfolio/cake-105.jpg" alt="Годовщина и свадьба — пример 44" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-106.jpg" aria-label="Годовщина и свадьба — пример 45: открыть фото"><img src="assets/designs-portfolio/cake-106.jpg" alt="Годовщина и свадьба — пример 45" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-107.jpg" aria-label="Годовщина и свадьба — пример 46: открыть фото"><img src="assets/designs-portfolio/cake-107.jpg" alt="Годовщина и свадьба — пример 46" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -215,27 +237,28 @@
         <div class="carousel-head">
           <h3 id="gender-reveal-title">Гендерные торты</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="gender-reveal-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="gender-reveal-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="gender-reveal-photos" tabindex="0" role="region" aria-labelledby="gender-reveal-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-108.jpg" alt="Гендерные торты — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-109.jpg" alt="Гендерные торты — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-110.jpg" alt="Гендерные торты — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-111.jpg" alt="Гендерные торты — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-112.jpg" alt="Гендерные торты — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-113.jpg" alt="Гендерные торты — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-114.jpg" alt="Гендерные торты — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-115.jpg" alt="Гендерные торты — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-116.jpg" alt="Гендерные торты — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-117.jpg" alt="Гендерные торты — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-118.jpg" alt="Гендерные торты — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-119.jpg" alt="Гендерные торты — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-120.jpg" alt="Гендерные торты — пример 13" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-121.jpg" alt="Гендерные торты — пример 14" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-122.jpg" alt="Гендерные торты — пример 15" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-123.jpg" alt="Гендерные торты — пример 16" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-108.jpg" aria-label="Гендерные торты — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-108.jpg" alt="Гендерные торты — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-109.jpg" aria-label="Гендерные торты — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-109.jpg" alt="Гендерные торты — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-110.jpg" aria-label="Гендерные торты — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-110.jpg" alt="Гендерные торты — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-111.jpg" aria-label="Гендерные торты — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-111.jpg" alt="Гендерные торты — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-112.jpg" aria-label="Гендерные торты — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-112.jpg" alt="Гендерные торты — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-113.jpg" aria-label="Гендерные торты — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-113.jpg" alt="Гендерные торты — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-114.jpg" aria-label="Гендерные торты — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-114.jpg" alt="Гендерные торты — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-115.jpg" aria-label="Гендерные торты — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-115.jpg" alt="Гендерные торты — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-116.jpg" aria-label="Гендерные торты — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-116.jpg" alt="Гендерные торты — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-117.jpg" aria-label="Гендерные торты — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-117.jpg" alt="Гендерные торты — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-118.jpg" aria-label="Гендерные торты — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-118.jpg" alt="Гендерные торты — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-119.jpg" aria-label="Гендерные торты — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-119.jpg" alt="Гендерные торты — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-120.jpg" aria-label="Гендерные торты — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-120.jpg" alt="Гендерные торты — пример 13" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-121.jpg" aria-label="Гендерные торты — пример 14: открыть фото"><img src="assets/designs-portfolio/cake-121.jpg" alt="Гендерные торты — пример 14" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-122.jpg" aria-label="Гендерные торты — пример 15: открыть фото"><img src="assets/designs-portfolio/cake-122.jpg" alt="Гендерные торты — пример 15" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-123.jpg" aria-label="Гендерные торты — пример 16: открыть фото"><img src="assets/designs-portfolio/cake-123.jpg" alt="Гендерные торты — пример 16" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -243,45 +266,46 @@
         <div class="carousel-head">
           <h3 id="children-title">Детские торты</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="children-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="children-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="children-photos" tabindex="0" role="region" aria-labelledby="children-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-124.jpg" alt="Детские торты — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-125.jpg" alt="Детские торты — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-126.jpg" alt="Детские торты — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-127.jpg" alt="Детские торты — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-128.jpg" alt="Детские торты — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-129.jpg" alt="Детские торты — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-130.jpg" alt="Детские торты — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-131.jpg" alt="Детские торты — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-132.jpg" alt="Детские торты — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-133.jpg" alt="Детские торты — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-134.jpg" alt="Детские торты — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-135.jpg" alt="Детские торты — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-136.jpg" alt="Детские торты — пример 13" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-137.jpg" alt="Детские торты — пример 14" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-138.jpg" alt="Детские торты — пример 15" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-139.jpg" alt="Детские торты — пример 16" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-140.jpg" alt="Детские торты — пример 17" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-141.jpg" alt="Детские торты — пример 18" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-142.jpg" alt="Детские торты — пример 19" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-143.jpg" alt="Детские торты — пример 20" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-144.jpg" alt="Детские торты — пример 21" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-145.jpg" alt="Детские торты — пример 22" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-146.jpg" alt="Детские торты — пример 23" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-147.jpg" alt="Детские торты — пример 24" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-148.jpg" alt="Детские торты — пример 25" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-149.jpg" alt="Детские торты — пример 26" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-150.jpg" alt="Детские торты — пример 27" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-151.jpg" alt="Детские торты — пример 28" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-152.jpg" alt="Детские торты — пример 29" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-153.jpg" alt="Детские торты — пример 30" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-154.jpg" alt="Детские торты — пример 31" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-155.jpg" alt="Детские торты — пример 32" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-156.jpg" alt="Детские торты — пример 33" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-157.jpg" alt="Детские торты — пример 34" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-124.jpg" aria-label="Детские торты — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-124.jpg" alt="Детские торты — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-125.jpg" aria-label="Детские торты — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-125.jpg" alt="Детские торты — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-126.jpg" aria-label="Детские торты — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-126.jpg" alt="Детские торты — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-127.jpg" aria-label="Детские торты — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-127.jpg" alt="Детские торты — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-128.jpg" aria-label="Детские торты — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-128.jpg" alt="Детские торты — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-129.jpg" aria-label="Детские торты — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-129.jpg" alt="Детские торты — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-130.jpg" aria-label="Детские торты — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-130.jpg" alt="Детские торты — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-131.jpg" aria-label="Детские торты — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-131.jpg" alt="Детские торты — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-132.jpg" aria-label="Детские торты — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-132.jpg" alt="Детские торты — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-133.jpg" aria-label="Детские торты — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-133.jpg" alt="Детские торты — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-134.jpg" aria-label="Детские торты — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-134.jpg" alt="Детские торты — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-135.jpg" aria-label="Детские торты — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-135.jpg" alt="Детские торты — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-136.jpg" aria-label="Детские торты — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-136.jpg" alt="Детские торты — пример 13" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-137.jpg" aria-label="Детские торты — пример 14: открыть фото"><img src="assets/designs-portfolio/cake-137.jpg" alt="Детские торты — пример 14" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-138.jpg" aria-label="Детские торты — пример 15: открыть фото"><img src="assets/designs-portfolio/cake-138.jpg" alt="Детские торты — пример 15" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-139.jpg" aria-label="Детские торты — пример 16: открыть фото"><img src="assets/designs-portfolio/cake-139.jpg" alt="Детские торты — пример 16" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-140.jpg" aria-label="Детские торты — пример 17: открыть фото"><img src="assets/designs-portfolio/cake-140.jpg" alt="Детские торты — пример 17" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-141.jpg" aria-label="Детские торты — пример 18: открыть фото"><img src="assets/designs-portfolio/cake-141.jpg" alt="Детские торты — пример 18" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-142.jpg" aria-label="Детские торты — пример 19: открыть фото"><img src="assets/designs-portfolio/cake-142.jpg" alt="Детские торты — пример 19" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-143.jpg" aria-label="Детские торты — пример 20: открыть фото"><img src="assets/designs-portfolio/cake-143.jpg" alt="Детские торты — пример 20" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-144.jpg" aria-label="Детские торты — пример 21: открыть фото"><img src="assets/designs-portfolio/cake-144.jpg" alt="Детские торты — пример 21" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-145.jpg" aria-label="Детские торты — пример 22: открыть фото"><img src="assets/designs-portfolio/cake-145.jpg" alt="Детские торты — пример 22" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-146.jpg" aria-label="Детские торты — пример 23: открыть фото"><img src="assets/designs-portfolio/cake-146.jpg" alt="Детские торты — пример 23" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-147.jpg" aria-label="Детские торты — пример 24: открыть фото"><img src="assets/designs-portfolio/cake-147.jpg" alt="Детские торты — пример 24" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-148.jpg" aria-label="Детские торты — пример 25: открыть фото"><img src="assets/designs-portfolio/cake-148.jpg" alt="Детские торты — пример 25" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-149.jpg" aria-label="Детские торты — пример 26: открыть фото"><img src="assets/designs-portfolio/cake-149.jpg" alt="Детские торты — пример 26" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-150.jpg" aria-label="Детские торты — пример 27: открыть фото"><img src="assets/designs-portfolio/cake-150.jpg" alt="Детские торты — пример 27" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-151.jpg" aria-label="Детские торты — пример 28: открыть фото"><img src="assets/designs-portfolio/cake-151.jpg" alt="Детские торты — пример 28" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-152.jpg" aria-label="Детские торты — пример 29: открыть фото"><img src="assets/designs-portfolio/cake-152.jpg" alt="Детские торты — пример 29" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-153.jpg" aria-label="Детские торты — пример 30: открыть фото"><img src="assets/designs-portfolio/cake-153.jpg" alt="Детские торты — пример 30" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-154.jpg" aria-label="Детские торты — пример 31: открыть фото"><img src="assets/designs-portfolio/cake-154.jpg" alt="Детские торты — пример 31" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-155.jpg" aria-label="Детские торты — пример 32: открыть фото"><img src="assets/designs-portfolio/cake-155.jpg" alt="Детские торты — пример 32" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-156.jpg" aria-label="Детские торты — пример 33: открыть фото"><img src="assets/designs-portfolio/cake-156.jpg" alt="Детские торты — пример 33" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-157.jpg" aria-label="Детские торты — пример 34: открыть фото"><img src="assets/designs-portfolio/cake-157.jpg" alt="Детские торты — пример 34" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -289,83 +313,84 @@
         <div class="carousel-head">
           <h3 id="for-her-title">Для девушки</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="for-her-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="for-her-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="for-her-photos" tabindex="0" role="region" aria-labelledby="for-her-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-158.jpg" alt="Для девушки — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-159.jpg" alt="Для девушки — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-160.jpg" alt="Для девушки — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-161.jpg" alt="Для девушки — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-162.jpg" alt="Для девушки — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-163.jpg" alt="Для девушки — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-164.jpg" alt="Для девушки — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-165.jpg" alt="Для девушки — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-166.jpg" alt="Для девушки — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-167.jpg" alt="Для девушки — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-169.jpg" alt="Для девушки — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-170.jpg" alt="Для девушки — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-171.jpg" alt="Для девушки — пример 13" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-172.jpg" alt="Для девушки — пример 14" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-173.jpg" alt="Для девушки — пример 15" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-174.jpg" alt="Для девушки — пример 16" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-175.jpg" alt="Для девушки — пример 17" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-176.jpg" alt="Для девушки — пример 18" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-177.jpg" alt="Для девушки — пример 19" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-178.jpg" alt="Для девушки — пример 20" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-179.jpg" alt="Для девушки — пример 21" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-180.jpg" alt="Для девушки — пример 22" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-181.jpg" alt="Для девушки — пример 23" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-182.jpg" alt="Для девушки — пример 24" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-183.jpg" alt="Для девушки — пример 25" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-184.jpg" alt="Для девушки — пример 26" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-185.jpg" alt="Для девушки — пример 27" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-186.jpg" alt="Для девушки — пример 28" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-187.jpg" alt="Для девушки — пример 29" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-188.jpg" alt="Для девушки — пример 30" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-189.jpg" alt="Для девушки — пример 31" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-190.jpg" alt="Для девушки — пример 32" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-191.jpg" alt="Для девушки — пример 33" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-192.jpg" alt="Для девушки — пример 34" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-193.jpg" alt="Для девушки — пример 35" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-194.jpg" alt="Для девушки — пример 36" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-195.jpg" alt="Для девушки — пример 37" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-196.jpg" alt="Для девушки — пример 38" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-197.jpg" alt="Для девушки — пример 39" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-198.jpg" alt="Для девушки — пример 40" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-199.jpg" alt="Для девушки — пример 41" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-200.jpg" alt="Для девушки — пример 42" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-201.jpg" alt="Для девушки — пример 43" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-202.jpg" alt="Для девушки — пример 44" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-203.jpg" alt="Для девушки — пример 45" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-204.jpg" alt="Для девушки — пример 46" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-205.jpg" alt="Для девушки — пример 47" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-206.jpg" alt="Для девушки — пример 48" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-207.jpg" alt="Для девушки — пример 49" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-208.jpg" alt="Для девушки — пример 50" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-209.jpg" alt="Для девушки — пример 51" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-210.jpg" alt="Для девушки — пример 52" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-211.jpg" alt="Для девушки — пример 53" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-212.jpg" alt="Для девушки — пример 54" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-213.jpg" alt="Для девушки — пример 55" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-214.jpg" alt="Для девушки — пример 56" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-215.jpg" alt="Для девушки — пример 57" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-216.jpg" alt="Для девушки — пример 58" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-217.jpg" alt="Для девушки — пример 59" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-218.jpg" alt="Для девушки — пример 60" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-219.jpg" alt="Для девушки — пример 61" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-220.jpg" alt="Для девушки — пример 62" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-221.jpg" alt="Для девушки — пример 63" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-222.jpg" alt="Для девушки — пример 64" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-223.jpg" alt="Для девушки — пример 65" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-224.jpg" alt="Для девушки — пример 66" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-225.jpg" alt="Для девушки — пример 67" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-226.jpg" alt="Для девушки — пример 68" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-227.jpg" alt="Для девушки — пример 69" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-228.jpg" alt="Для девушки — пример 70" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-229.jpg" alt="Для девушки — пример 71" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-230.jpg" alt="Для девушки — пример 72" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-158.jpg" aria-label="Для девушки — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-158.jpg" alt="Для девушки — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-159.jpg" aria-label="Для девушки — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-159.jpg" alt="Для девушки — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-160.jpg" aria-label="Для девушки — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-160.jpg" alt="Для девушки — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-161.jpg" aria-label="Для девушки — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-161.jpg" alt="Для девушки — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-162.jpg" aria-label="Для девушки — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-162.jpg" alt="Для девушки — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-163.jpg" aria-label="Для девушки — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-163.jpg" alt="Для девушки — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-164.jpg" aria-label="Для девушки — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-164.jpg" alt="Для девушки — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-165.jpg" aria-label="Для девушки — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-165.jpg" alt="Для девушки — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-166.jpg" aria-label="Для девушки — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-166.jpg" alt="Для девушки — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-167.jpg" aria-label="Для девушки — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-167.jpg" alt="Для девушки — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-169.jpg" aria-label="Для девушки — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-169.jpg" alt="Для девушки — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-170.jpg" aria-label="Для девушки — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-170.jpg" alt="Для девушки — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-171.jpg" aria-label="Для девушки — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-171.jpg" alt="Для девушки — пример 13" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-172.jpg" aria-label="Для девушки — пример 14: открыть фото"><img src="assets/designs-portfolio/cake-172.jpg" alt="Для девушки — пример 14" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-173.jpg" aria-label="Для девушки — пример 15: открыть фото"><img src="assets/designs-portfolio/cake-173.jpg" alt="Для девушки — пример 15" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-174.jpg" aria-label="Для девушки — пример 16: открыть фото"><img src="assets/designs-portfolio/cake-174.jpg" alt="Для девушки — пример 16" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-175.jpg" aria-label="Для девушки — пример 17: открыть фото"><img src="assets/designs-portfolio/cake-175.jpg" alt="Для девушки — пример 17" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-176.jpg" aria-label="Для девушки — пример 18: открыть фото"><img src="assets/designs-portfolio/cake-176.jpg" alt="Для девушки — пример 18" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-177.jpg" aria-label="Для девушки — пример 19: открыть фото"><img src="assets/designs-portfolio/cake-177.jpg" alt="Для девушки — пример 19" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-178.jpg" aria-label="Для девушки — пример 20: открыть фото"><img src="assets/designs-portfolio/cake-178.jpg" alt="Для девушки — пример 20" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-179.jpg" aria-label="Для девушки — пример 21: открыть фото"><img src="assets/designs-portfolio/cake-179.jpg" alt="Для девушки — пример 21" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-180.jpg" aria-label="Для девушки — пример 22: открыть фото"><img src="assets/designs-portfolio/cake-180.jpg" alt="Для девушки — пример 22" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-181.jpg" aria-label="Для девушки — пример 23: открыть фото"><img src="assets/designs-portfolio/cake-181.jpg" alt="Для девушки — пример 23" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-182.jpg" aria-label="Для девушки — пример 24: открыть фото"><img src="assets/designs-portfolio/cake-182.jpg" alt="Для девушки — пример 24" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-183.jpg" aria-label="Для девушки — пример 25: открыть фото"><img src="assets/designs-portfolio/cake-183.jpg" alt="Для девушки — пример 25" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-184.jpg" aria-label="Для девушки — пример 26: открыть фото"><img src="assets/designs-portfolio/cake-184.jpg" alt="Для девушки — пример 26" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-185.jpg" aria-label="Для девушки — пример 27: открыть фото"><img src="assets/designs-portfolio/cake-185.jpg" alt="Для девушки — пример 27" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-186.jpg" aria-label="Для девушки — пример 28: открыть фото"><img src="assets/designs-portfolio/cake-186.jpg" alt="Для девушки — пример 28" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-187.jpg" aria-label="Для девушки — пример 29: открыть фото"><img src="assets/designs-portfolio/cake-187.jpg" alt="Для девушки — пример 29" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-188.jpg" aria-label="Для девушки — пример 30: открыть фото"><img src="assets/designs-portfolio/cake-188.jpg" alt="Для девушки — пример 30" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-189.jpg" aria-label="Для девушки — пример 31: открыть фото"><img src="assets/designs-portfolio/cake-189.jpg" alt="Для девушки — пример 31" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-190.jpg" aria-label="Для девушки — пример 32: открыть фото"><img src="assets/designs-portfolio/cake-190.jpg" alt="Для девушки — пример 32" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-191.jpg" aria-label="Для девушки — пример 33: открыть фото"><img src="assets/designs-portfolio/cake-191.jpg" alt="Для девушки — пример 33" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-192.jpg" aria-label="Для девушки — пример 34: открыть фото"><img src="assets/designs-portfolio/cake-192.jpg" alt="Для девушки — пример 34" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-193.jpg" aria-label="Для девушки — пример 35: открыть фото"><img src="assets/designs-portfolio/cake-193.jpg" alt="Для девушки — пример 35" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-194.jpg" aria-label="Для девушки — пример 36: открыть фото"><img src="assets/designs-portfolio/cake-194.jpg" alt="Для девушки — пример 36" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-195.jpg" aria-label="Для девушки — пример 37: открыть фото"><img src="assets/designs-portfolio/cake-195.jpg" alt="Для девушки — пример 37" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-196.jpg" aria-label="Для девушки — пример 38: открыть фото"><img src="assets/designs-portfolio/cake-196.jpg" alt="Для девушки — пример 38" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-197.jpg" aria-label="Для девушки — пример 39: открыть фото"><img src="assets/designs-portfolio/cake-197.jpg" alt="Для девушки — пример 39" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-198.jpg" aria-label="Для девушки — пример 40: открыть фото"><img src="assets/designs-portfolio/cake-198.jpg" alt="Для девушки — пример 40" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-199.jpg" aria-label="Для девушки — пример 41: открыть фото"><img src="assets/designs-portfolio/cake-199.jpg" alt="Для девушки — пример 41" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-200.jpg" aria-label="Для девушки — пример 42: открыть фото"><img src="assets/designs-portfolio/cake-200.jpg" alt="Для девушки — пример 42" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-201.jpg" aria-label="Для девушки — пример 43: открыть фото"><img src="assets/designs-portfolio/cake-201.jpg" alt="Для девушки — пример 43" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-202.jpg" aria-label="Для девушки — пример 44: открыть фото"><img src="assets/designs-portfolio/cake-202.jpg" alt="Для девушки — пример 44" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-203.jpg" aria-label="Для девушки — пример 45: открыть фото"><img src="assets/designs-portfolio/cake-203.jpg" alt="Для девушки — пример 45" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-204.jpg" aria-label="Для девушки — пример 46: открыть фото"><img src="assets/designs-portfolio/cake-204.jpg" alt="Для девушки — пример 46" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-205.jpg" aria-label="Для девушки — пример 47: открыть фото"><img src="assets/designs-portfolio/cake-205.jpg" alt="Для девушки — пример 47" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-206.jpg" aria-label="Для девушки — пример 48: открыть фото"><img src="assets/designs-portfolio/cake-206.jpg" alt="Для девушки — пример 48" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-207.jpg" aria-label="Для девушки — пример 49: открыть фото"><img src="assets/designs-portfolio/cake-207.jpg" alt="Для девушки — пример 49" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-208.jpg" aria-label="Для девушки — пример 50: открыть фото"><img src="assets/designs-portfolio/cake-208.jpg" alt="Для девушки — пример 50" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-209.jpg" aria-label="Для девушки — пример 51: открыть фото"><img src="assets/designs-portfolio/cake-209.jpg" alt="Для девушки — пример 51" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-210.jpg" aria-label="Для девушки — пример 52: открыть фото"><img src="assets/designs-portfolio/cake-210.jpg" alt="Для девушки — пример 52" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-211.jpg" aria-label="Для девушки — пример 53: открыть фото"><img src="assets/designs-portfolio/cake-211.jpg" alt="Для девушки — пример 53" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-212.jpg" aria-label="Для девушки — пример 54: открыть фото"><img src="assets/designs-portfolio/cake-212.jpg" alt="Для девушки — пример 54" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-213.jpg" aria-label="Для девушки — пример 55: открыть фото"><img src="assets/designs-portfolio/cake-213.jpg" alt="Для девушки — пример 55" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-214.jpg" aria-label="Для девушки — пример 56: открыть фото"><img src="assets/designs-portfolio/cake-214.jpg" alt="Для девушки — пример 56" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-215.jpg" aria-label="Для девушки — пример 57: открыть фото"><img src="assets/designs-portfolio/cake-215.jpg" alt="Для девушки — пример 57" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-216.jpg" aria-label="Для девушки — пример 58: открыть фото"><img src="assets/designs-portfolio/cake-216.jpg" alt="Для девушки — пример 58" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-217.jpg" aria-label="Для девушки — пример 59: открыть фото"><img src="assets/designs-portfolio/cake-217.jpg" alt="Для девушки — пример 59" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-218.jpg" aria-label="Для девушки — пример 60: открыть фото"><img src="assets/designs-portfolio/cake-218.jpg" alt="Для девушки — пример 60" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-219.jpg" aria-label="Для девушки — пример 61: открыть фото"><img src="assets/designs-portfolio/cake-219.jpg" alt="Для девушки — пример 61" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-220.jpg" aria-label="Для девушки — пример 62: открыть фото"><img src="assets/designs-portfolio/cake-220.jpg" alt="Для девушки — пример 62" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-221.jpg" aria-label="Для девушки — пример 63: открыть фото"><img src="assets/designs-portfolio/cake-221.jpg" alt="Для девушки — пример 63" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-222.jpg" aria-label="Для девушки — пример 64: открыть фото"><img src="assets/designs-portfolio/cake-222.jpg" alt="Для девушки — пример 64" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-223.jpg" aria-label="Для девушки — пример 65: открыть фото"><img src="assets/designs-portfolio/cake-223.jpg" alt="Для девушки — пример 65" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-224.jpg" aria-label="Для девушки — пример 66: открыть фото"><img src="assets/designs-portfolio/cake-224.jpg" alt="Для девушки — пример 66" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-225.jpg" aria-label="Для девушки — пример 67: открыть фото"><img src="assets/designs-portfolio/cake-225.jpg" alt="Для девушки — пример 67" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-226.jpg" aria-label="Для девушки — пример 68: открыть фото"><img src="assets/designs-portfolio/cake-226.jpg" alt="Для девушки — пример 68" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-227.jpg" aria-label="Для девушки — пример 69: открыть фото"><img src="assets/designs-portfolio/cake-227.jpg" alt="Для девушки — пример 69" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-228.jpg" aria-label="Для девушки — пример 70: открыть фото"><img src="assets/designs-portfolio/cake-228.jpg" alt="Для девушки — пример 70" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-229.jpg" aria-label="Для девушки — пример 71: открыть фото"><img src="assets/designs-portfolio/cake-229.jpg" alt="Для девушки — пример 71" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-230.jpg" aria-label="Для девушки — пример 72: открыть фото"><img src="assets/designs-portfolio/cake-230.jpg" alt="Для девушки — пример 72" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -373,91 +398,92 @@
         <div class="carousel-head">
           <h3 id="for-him-title">Для мужчины</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="for-him-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="for-him-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="for-him-photos" tabindex="0" role="region" aria-labelledby="for-him-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-231.jpg" alt="Для мужчины — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-232.jpg" alt="Для мужчины — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-233.jpg" alt="Для мужчины — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-234.jpg" alt="Для мужчины — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-235.jpg" alt="Для мужчины — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-236.jpg" alt="Для мужчины — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-237.jpg" alt="Для мужчины — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-238.jpg" alt="Для мужчины — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-239.jpg" alt="Для мужчины — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-240.jpg" alt="Для мужчины — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-241.jpg" alt="Для мужчины — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-242.jpg" alt="Для мужчины — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-243.jpg" alt="Для мужчины — пример 13" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-244.jpg" alt="Для мужчины — пример 14" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-245.jpg" alt="Для мужчины — пример 15" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-246.jpg" alt="Для мужчины — пример 16" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-247.jpg" alt="Для мужчины — пример 17" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-248.jpg" alt="Для мужчины — пример 18" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-249.jpg" alt="Для мужчины — пример 19" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-250.jpg" alt="Для мужчины — пример 20" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-251.jpg" alt="Для мужчины — пример 21" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-252.jpg" alt="Для мужчины — пример 22" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-253.jpg" alt="Для мужчины — пример 23" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-254.jpg" alt="Для мужчины — пример 24" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-255.jpg" alt="Для мужчины — пример 25" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-256.jpg" alt="Для мужчины — пример 26" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-257.jpg" alt="Для мужчины — пример 27" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-258.jpg" alt="Для мужчины — пример 28" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-259.jpg" alt="Для мужчины — пример 29" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-260.jpg" alt="Для мужчины — пример 30" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-261.jpg" alt="Для мужчины — пример 31" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-262.jpg" alt="Для мужчины — пример 32" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-263.jpg" alt="Для мужчины — пример 33" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-264.jpg" alt="Для мужчины — пример 34" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-265.jpg" alt="Для мужчины — пример 35" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-266.jpg" alt="Для мужчины — пример 36" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-267.jpg" alt="Для мужчины — пример 37" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-268.jpg" alt="Для мужчины — пример 38" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-269.jpg" alt="Для мужчины — пример 39" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-270.jpg" alt="Для мужчины — пример 40" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-271.jpg" alt="Для мужчины — пример 41" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-272.jpg" alt="Для мужчины — пример 42" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-273.jpg" alt="Для мужчины — пример 43" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-274.jpg" alt="Для мужчины — пример 44" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-275.jpg" alt="Для мужчины — пример 45" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-276.jpg" alt="Для мужчины — пример 46" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-277.jpg" alt="Для мужчины — пример 47" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-278.jpg" alt="Для мужчины — пример 48" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-279.jpg" alt="Для мужчины — пример 49" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-280.jpg" alt="Для мужчины — пример 50" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-281.jpg" alt="Для мужчины — пример 51" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-282.jpg" alt="Для мужчины — пример 52" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-283.jpg" alt="Для мужчины — пример 53" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-284.jpg" alt="Для мужчины — пример 54" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-285.jpg" alt="Для мужчины — пример 55" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-286.jpg" alt="Для мужчины — пример 56" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-287.jpg" alt="Для мужчины — пример 57" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-288.jpg" alt="Для мужчины — пример 58" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-289.jpg" alt="Для мужчины — пример 59" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-290.jpg" alt="Для мужчины — пример 60" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-291.jpg" alt="Для мужчины — пример 61" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-292.jpg" alt="Для мужчины — пример 62" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-293.jpg" alt="Для мужчины — пример 63" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-294.jpg" alt="Для мужчины — пример 64" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-295.jpg" alt="Для мужчины — пример 65" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-296.jpg" alt="Для мужчины — пример 66" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-297.jpg" alt="Для мужчины — пример 67" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-298.jpg" alt="Для мужчины — пример 68" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-299.jpg" alt="Для мужчины — пример 69" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-300.jpg" alt="Для мужчины — пример 70" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-301.jpg" alt="Для мужчины — пример 71" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-302.jpg" alt="Для мужчины — пример 72" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-303.jpg" alt="Для мужчины — пример 73" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-304.jpg" alt="Для мужчины — пример 74" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-305.jpg" alt="Для мужчины — пример 75" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-306.jpg" alt="Для мужчины — пример 76" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-307.jpg" alt="Для мужчины — пример 77" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-308.jpg" alt="Для мужчины — пример 78" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-309.jpg" alt="Для мужчины — пример 79" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-310.jpg" alt="Для мужчины — пример 80" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-231.jpg" aria-label="Для мужчины — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-231.jpg" alt="Для мужчины — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-232.jpg" aria-label="Для мужчины — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-232.jpg" alt="Для мужчины — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-233.jpg" aria-label="Для мужчины — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-233.jpg" alt="Для мужчины — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-234.jpg" aria-label="Для мужчины — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-234.jpg" alt="Для мужчины — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-235.jpg" aria-label="Для мужчины — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-235.jpg" alt="Для мужчины — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-236.jpg" aria-label="Для мужчины — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-236.jpg" alt="Для мужчины — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-237.jpg" aria-label="Для мужчины — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-237.jpg" alt="Для мужчины — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-238.jpg" aria-label="Для мужчины — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-238.jpg" alt="Для мужчины — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-239.jpg" aria-label="Для мужчины — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-239.jpg" alt="Для мужчины — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-240.jpg" aria-label="Для мужчины — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-240.jpg" alt="Для мужчины — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-241.jpg" aria-label="Для мужчины — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-241.jpg" alt="Для мужчины — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-242.jpg" aria-label="Для мужчины — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-242.jpg" alt="Для мужчины — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-243.jpg" aria-label="Для мужчины — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-243.jpg" alt="Для мужчины — пример 13" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-244.jpg" aria-label="Для мужчины — пример 14: открыть фото"><img src="assets/designs-portfolio/cake-244.jpg" alt="Для мужчины — пример 14" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-245.jpg" aria-label="Для мужчины — пример 15: открыть фото"><img src="assets/designs-portfolio/cake-245.jpg" alt="Для мужчины — пример 15" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-246.jpg" aria-label="Для мужчины — пример 16: открыть фото"><img src="assets/designs-portfolio/cake-246.jpg" alt="Для мужчины — пример 16" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-247.jpg" aria-label="Для мужчины — пример 17: открыть фото"><img src="assets/designs-portfolio/cake-247.jpg" alt="Для мужчины — пример 17" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-248.jpg" aria-label="Для мужчины — пример 18: открыть фото"><img src="assets/designs-portfolio/cake-248.jpg" alt="Для мужчины — пример 18" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-249.jpg" aria-label="Для мужчины — пример 19: открыть фото"><img src="assets/designs-portfolio/cake-249.jpg" alt="Для мужчины — пример 19" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-250.jpg" aria-label="Для мужчины — пример 20: открыть фото"><img src="assets/designs-portfolio/cake-250.jpg" alt="Для мужчины — пример 20" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-251.jpg" aria-label="Для мужчины — пример 21: открыть фото"><img src="assets/designs-portfolio/cake-251.jpg" alt="Для мужчины — пример 21" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-252.jpg" aria-label="Для мужчины — пример 22: открыть фото"><img src="assets/designs-portfolio/cake-252.jpg" alt="Для мужчины — пример 22" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-253.jpg" aria-label="Для мужчины — пример 23: открыть фото"><img src="assets/designs-portfolio/cake-253.jpg" alt="Для мужчины — пример 23" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-254.jpg" aria-label="Для мужчины — пример 24: открыть фото"><img src="assets/designs-portfolio/cake-254.jpg" alt="Для мужчины — пример 24" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-255.jpg" aria-label="Для мужчины — пример 25: открыть фото"><img src="assets/designs-portfolio/cake-255.jpg" alt="Для мужчины — пример 25" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-256.jpg" aria-label="Для мужчины — пример 26: открыть фото"><img src="assets/designs-portfolio/cake-256.jpg" alt="Для мужчины — пример 26" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-257.jpg" aria-label="Для мужчины — пример 27: открыть фото"><img src="assets/designs-portfolio/cake-257.jpg" alt="Для мужчины — пример 27" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-258.jpg" aria-label="Для мужчины — пример 28: открыть фото"><img src="assets/designs-portfolio/cake-258.jpg" alt="Для мужчины — пример 28" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-259.jpg" aria-label="Для мужчины — пример 29: открыть фото"><img src="assets/designs-portfolio/cake-259.jpg" alt="Для мужчины — пример 29" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-260.jpg" aria-label="Для мужчины — пример 30: открыть фото"><img src="assets/designs-portfolio/cake-260.jpg" alt="Для мужчины — пример 30" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-261.jpg" aria-label="Для мужчины — пример 31: открыть фото"><img src="assets/designs-portfolio/cake-261.jpg" alt="Для мужчины — пример 31" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-262.jpg" aria-label="Для мужчины — пример 32: открыть фото"><img src="assets/designs-portfolio/cake-262.jpg" alt="Для мужчины — пример 32" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-263.jpg" aria-label="Для мужчины — пример 33: открыть фото"><img src="assets/designs-portfolio/cake-263.jpg" alt="Для мужчины — пример 33" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-264.jpg" aria-label="Для мужчины — пример 34: открыть фото"><img src="assets/designs-portfolio/cake-264.jpg" alt="Для мужчины — пример 34" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-265.jpg" aria-label="Для мужчины — пример 35: открыть фото"><img src="assets/designs-portfolio/cake-265.jpg" alt="Для мужчины — пример 35" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-266.jpg" aria-label="Для мужчины — пример 36: открыть фото"><img src="assets/designs-portfolio/cake-266.jpg" alt="Для мужчины — пример 36" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-267.jpg" aria-label="Для мужчины — пример 37: открыть фото"><img src="assets/designs-portfolio/cake-267.jpg" alt="Для мужчины — пример 37" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-268.jpg" aria-label="Для мужчины — пример 38: открыть фото"><img src="assets/designs-portfolio/cake-268.jpg" alt="Для мужчины — пример 38" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-269.jpg" aria-label="Для мужчины — пример 39: открыть фото"><img src="assets/designs-portfolio/cake-269.jpg" alt="Для мужчины — пример 39" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-270.jpg" aria-label="Для мужчины — пример 40: открыть фото"><img src="assets/designs-portfolio/cake-270.jpg" alt="Для мужчины — пример 40" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-271.jpg" aria-label="Для мужчины — пример 41: открыть фото"><img src="assets/designs-portfolio/cake-271.jpg" alt="Для мужчины — пример 41" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-272.jpg" aria-label="Для мужчины — пример 42: открыть фото"><img src="assets/designs-portfolio/cake-272.jpg" alt="Для мужчины — пример 42" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-273.jpg" aria-label="Для мужчины — пример 43: открыть фото"><img src="assets/designs-portfolio/cake-273.jpg" alt="Для мужчины — пример 43" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-274.jpg" aria-label="Для мужчины — пример 44: открыть фото"><img src="assets/designs-portfolio/cake-274.jpg" alt="Для мужчины — пример 44" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-275.jpg" aria-label="Для мужчины — пример 45: открыть фото"><img src="assets/designs-portfolio/cake-275.jpg" alt="Для мужчины — пример 45" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-276.jpg" aria-label="Для мужчины — пример 46: открыть фото"><img src="assets/designs-portfolio/cake-276.jpg" alt="Для мужчины — пример 46" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-277.jpg" aria-label="Для мужчины — пример 47: открыть фото"><img src="assets/designs-portfolio/cake-277.jpg" alt="Для мужчины — пример 47" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-278.jpg" aria-label="Для мужчины — пример 48: открыть фото"><img src="assets/designs-portfolio/cake-278.jpg" alt="Для мужчины — пример 48" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-279.jpg" aria-label="Для мужчины — пример 49: открыть фото"><img src="assets/designs-portfolio/cake-279.jpg" alt="Для мужчины — пример 49" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-280.jpg" aria-label="Для мужчины — пример 50: открыть фото"><img src="assets/designs-portfolio/cake-280.jpg" alt="Для мужчины — пример 50" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-281.jpg" aria-label="Для мужчины — пример 51: открыть фото"><img src="assets/designs-portfolio/cake-281.jpg" alt="Для мужчины — пример 51" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-282.jpg" aria-label="Для мужчины — пример 52: открыть фото"><img src="assets/designs-portfolio/cake-282.jpg" alt="Для мужчины — пример 52" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-283.jpg" aria-label="Для мужчины — пример 53: открыть фото"><img src="assets/designs-portfolio/cake-283.jpg" alt="Для мужчины — пример 53" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-284.jpg" aria-label="Для мужчины — пример 54: открыть фото"><img src="assets/designs-portfolio/cake-284.jpg" alt="Для мужчины — пример 54" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-285.jpg" aria-label="Для мужчины — пример 55: открыть фото"><img src="assets/designs-portfolio/cake-285.jpg" alt="Для мужчины — пример 55" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-286.jpg" aria-label="Для мужчины — пример 56: открыть фото"><img src="assets/designs-portfolio/cake-286.jpg" alt="Для мужчины — пример 56" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-287.jpg" aria-label="Для мужчины — пример 57: открыть фото"><img src="assets/designs-portfolio/cake-287.jpg" alt="Для мужчины — пример 57" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-288.jpg" aria-label="Для мужчины — пример 58: открыть фото"><img src="assets/designs-portfolio/cake-288.jpg" alt="Для мужчины — пример 58" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-289.jpg" aria-label="Для мужчины — пример 59: открыть фото"><img src="assets/designs-portfolio/cake-289.jpg" alt="Для мужчины — пример 59" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-290.jpg" aria-label="Для мужчины — пример 60: открыть фото"><img src="assets/designs-portfolio/cake-290.jpg" alt="Для мужчины — пример 60" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-291.jpg" aria-label="Для мужчины — пример 61: открыть фото"><img src="assets/designs-portfolio/cake-291.jpg" alt="Для мужчины — пример 61" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-292.jpg" aria-label="Для мужчины — пример 62: открыть фото"><img src="assets/designs-portfolio/cake-292.jpg" alt="Для мужчины — пример 62" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-293.jpg" aria-label="Для мужчины — пример 63: открыть фото"><img src="assets/designs-portfolio/cake-293.jpg" alt="Для мужчины — пример 63" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-294.jpg" aria-label="Для мужчины — пример 64: открыть фото"><img src="assets/designs-portfolio/cake-294.jpg" alt="Для мужчины — пример 64" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-295.jpg" aria-label="Для мужчины — пример 65: открыть фото"><img src="assets/designs-portfolio/cake-295.jpg" alt="Для мужчины — пример 65" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-296.jpg" aria-label="Для мужчины — пример 66: открыть фото"><img src="assets/designs-portfolio/cake-296.jpg" alt="Для мужчины — пример 66" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-297.jpg" aria-label="Для мужчины — пример 67: открыть фото"><img src="assets/designs-portfolio/cake-297.jpg" alt="Для мужчины — пример 67" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-298.jpg" aria-label="Для мужчины — пример 68: открыть фото"><img src="assets/designs-portfolio/cake-298.jpg" alt="Для мужчины — пример 68" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-299.jpg" aria-label="Для мужчины — пример 69: открыть фото"><img src="assets/designs-portfolio/cake-299.jpg" alt="Для мужчины — пример 69" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-300.jpg" aria-label="Для мужчины — пример 70: открыть фото"><img src="assets/designs-portfolio/cake-300.jpg" alt="Для мужчины — пример 70" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-301.jpg" aria-label="Для мужчины — пример 71: открыть фото"><img src="assets/designs-portfolio/cake-301.jpg" alt="Для мужчины — пример 71" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-302.jpg" aria-label="Для мужчины — пример 72: открыть фото"><img src="assets/designs-portfolio/cake-302.jpg" alt="Для мужчины — пример 72" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-303.jpg" aria-label="Для мужчины — пример 73: открыть фото"><img src="assets/designs-portfolio/cake-303.jpg" alt="Для мужчины — пример 73" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-304.jpg" aria-label="Для мужчины — пример 74: открыть фото"><img src="assets/designs-portfolio/cake-304.jpg" alt="Для мужчины — пример 74" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-305.jpg" aria-label="Для мужчины — пример 75: открыть фото"><img src="assets/designs-portfolio/cake-305.jpg" alt="Для мужчины — пример 75" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-306.jpg" aria-label="Для мужчины — пример 76: открыть фото"><img src="assets/designs-portfolio/cake-306.jpg" alt="Для мужчины — пример 76" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-307.jpg" aria-label="Для мужчины — пример 77: открыть фото"><img src="assets/designs-portfolio/cake-307.jpg" alt="Для мужчины — пример 77" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-308.jpg" aria-label="Для мужчины — пример 78: открыть фото"><img src="assets/designs-portfolio/cake-308.jpg" alt="Для мужчины — пример 78" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-309.jpg" aria-label="Для мужчины — пример 79: открыть фото"><img src="assets/designs-portfolio/cake-309.jpg" alt="Для мужчины — пример 79" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-310.jpg" aria-label="Для мужчины — пример 80: открыть фото"><img src="assets/designs-portfolio/cake-310.jpg" alt="Для мужчины — пример 80" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -465,23 +491,24 @@
         <div class="carousel-head">
           <h3 id="minimalism-title">Минимализм</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="minimalism-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="minimalism-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="minimalism-photos" tabindex="0" role="region" aria-labelledby="minimalism-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-311.jpg" alt="Минимализм — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-312.jpg" alt="Минимализм — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-313.jpg" alt="Минимализм — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-314.jpg" alt="Минимализм — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-020.jpg" alt="Минимализм — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-316.jpg" alt="Минимализм — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-317.jpg" alt="Минимализм — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-318.jpg" alt="Минимализм — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-319.jpg" alt="Минимализм — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-320.jpg" alt="Минимализм — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-321.jpg" alt="Минимализм — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-322.jpg" alt="Минимализм — пример 12" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-311.jpg" aria-label="Минимализм — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-311.jpg" alt="Минимализм — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-312.jpg" aria-label="Минимализм — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-312.jpg" alt="Минимализм — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-313.jpg" aria-label="Минимализм — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-313.jpg" alt="Минимализм — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-314.jpg" aria-label="Минимализм — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-314.jpg" alt="Минимализм — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-020.jpg" aria-label="Минимализм — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-020.jpg" alt="Минимализм — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-316.jpg" aria-label="Минимализм — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-316.jpg" alt="Минимализм — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-317.jpg" aria-label="Минимализм — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-317.jpg" alt="Минимализм — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-318.jpg" aria-label="Минимализм — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-318.jpg" alt="Минимализм — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-319.jpg" aria-label="Минимализм — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-319.jpg" alt="Минимализм — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-320.jpg" aria-label="Минимализм — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-320.jpg" alt="Минимализм — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-321.jpg" aria-label="Минимализм — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-321.jpg" alt="Минимализм — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-322.jpg" aria-label="Минимализм — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-322.jpg" alt="Минимализм — пример 12" loading="lazy" decoding="async" /></a>
         </div>
       </section>
 
@@ -489,33 +516,34 @@
         <div class="carousel-head">
           <h3 id="just-because-title">Без повода</h3>
           <div class="portfolio-controls" hidden>
+            <span class="portfolio-count" aria-hidden="true"></span>
             <button type="button" data-direction="-1" aria-controls="just-because-photos" aria-label="Предыдущие фото" disabled>←</button>
             <button type="button" data-direction="1" aria-controls="just-because-photos" aria-label="Следующие фото">→</button>
           </div>
         </div>
         <div class="carousel portfolio-photos" id="just-because-photos" tabindex="0" role="region" aria-labelledby="just-because-title">
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-323.jpg" alt="Без повода — пример 1" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-324.jpg" alt="Без повода — пример 2" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-325.jpg" alt="Без повода — пример 3" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-326.jpg" alt="Без повода — пример 4" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-327.jpg" alt="Без повода — пример 5" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-328.jpg" alt="Без повода — пример 6" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-329.jpg" alt="Без повода — пример 7" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-330.jpg" alt="Без повода — пример 8" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-331.jpg" alt="Без повода — пример 9" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-332.jpg" alt="Без повода — пример 10" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-333.jpg" alt="Без повода — пример 11" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-334.jpg" alt="Без повода — пример 12" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-335.jpg" alt="Без повода — пример 13" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-336.jpg" alt="Без повода — пример 14" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-337.jpg" alt="Без повода — пример 15" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-338.jpg" alt="Без повода — пример 16" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-339.jpg" alt="Без повода — пример 17" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-340.jpg" alt="Без повода — пример 18" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-341.jpg" alt="Без повода — пример 19" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-342.jpg" alt="Без повода — пример 20" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-343.jpg" alt="Без повода — пример 21" loading="lazy" decoding="async" />
-          <img class="carousel-photo" src="assets/designs-portfolio/cake-344.jpg" alt="Без повода — пример 22" loading="lazy" decoding="async" />
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-323.jpg" aria-label="Без повода — пример 1: открыть фото"><img src="assets/designs-portfolio/cake-323.jpg" alt="Без повода — пример 1" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-324.jpg" aria-label="Без повода — пример 2: открыть фото"><img src="assets/designs-portfolio/cake-324.jpg" alt="Без повода — пример 2" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-325.jpg" aria-label="Без повода — пример 3: открыть фото"><img src="assets/designs-portfolio/cake-325.jpg" alt="Без повода — пример 3" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-326.jpg" aria-label="Без повода — пример 4: открыть фото"><img src="assets/designs-portfolio/cake-326.jpg" alt="Без повода — пример 4" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-327.jpg" aria-label="Без повода — пример 5: открыть фото"><img src="assets/designs-portfolio/cake-327.jpg" alt="Без повода — пример 5" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-328.jpg" aria-label="Без повода — пример 6: открыть фото"><img src="assets/designs-portfolio/cake-328.jpg" alt="Без повода — пример 6" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-329.jpg" aria-label="Без повода — пример 7: открыть фото"><img src="assets/designs-portfolio/cake-329.jpg" alt="Без повода — пример 7" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-330.jpg" aria-label="Без повода — пример 8: открыть фото"><img src="assets/designs-portfolio/cake-330.jpg" alt="Без повода — пример 8" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-331.jpg" aria-label="Без повода — пример 9: открыть фото"><img src="assets/designs-portfolio/cake-331.jpg" alt="Без повода — пример 9" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-332.jpg" aria-label="Без повода — пример 10: открыть фото"><img src="assets/designs-portfolio/cake-332.jpg" alt="Без повода — пример 10" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-333.jpg" aria-label="Без повода — пример 11: открыть фото"><img src="assets/designs-portfolio/cake-333.jpg" alt="Без повода — пример 11" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-334.jpg" aria-label="Без повода — пример 12: открыть фото"><img src="assets/designs-portfolio/cake-334.jpg" alt="Без повода — пример 12" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-335.jpg" aria-label="Без повода — пример 13: открыть фото"><img src="assets/designs-portfolio/cake-335.jpg" alt="Без повода — пример 13" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-336.jpg" aria-label="Без повода — пример 14: открыть фото"><img src="assets/designs-portfolio/cake-336.jpg" alt="Без повода — пример 14" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-337.jpg" aria-label="Без повода — пример 15: открыть фото"><img src="assets/designs-portfolio/cake-337.jpg" alt="Без повода — пример 15" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-338.jpg" aria-label="Без повода — пример 16: открыть фото"><img src="assets/designs-portfolio/cake-338.jpg" alt="Без повода — пример 16" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-339.jpg" aria-label="Без повода — пример 17: открыть фото"><img src="assets/designs-portfolio/cake-339.jpg" alt="Без повода — пример 17" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-340.jpg" aria-label="Без повода — пример 18: открыть фото"><img src="assets/designs-portfolio/cake-340.jpg" alt="Без повода — пример 18" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-341.jpg" aria-label="Без повода — пример 19: открыть фото"><img src="assets/designs-portfolio/cake-341.jpg" alt="Без повода — пример 19" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-342.jpg" aria-label="Без повода — пример 20: открыть фото"><img src="assets/designs-portfolio/cake-342.jpg" alt="Без повода — пример 20" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-343.jpg" aria-label="Без повода — пример 21: открыть фото"><img src="assets/designs-portfolio/cake-343.jpg" alt="Без повода — пример 21" loading="lazy" decoding="async" /></a>
+          <a class="carousel-photo portfolio-preview" href="assets/designs-portfolio/cake-344.jpg" aria-label="Без повода — пример 22: открыть фото"><img src="assets/designs-portfolio/cake-344.jpg" alt="Без повода — пример 22" loading="lazy" decoding="async" /></a>
         </div>
       </section>
     </div>
@@ -566,6 +594,10 @@
       const [previous, next] = controls.querySelectorAll("button");
 
       function updateControls() {
+        const count = track.children.length;
+        const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+        const start = step > 0 ? Math.min(count, Math.round(track.scrollLeft / step) + 1) : 1;
+        controls.querySelector(".portfolio-count").textContent = start + " / " + count;
         const maxScroll = track.scrollWidth - track.clientWidth;
         previous.disabled = track.scrollLeft < 2;
         next.disabled = track.scrollLeft >= maxScroll - 2;
@@ -589,6 +621,72 @@
       window.addEventListener("resize", updateControls);
       updateControls();
     });
+  </script>
+  <dialog class="portfolio-dialog" id="portfolio-viewer" aria-labelledby="portfolio-caption">
+    <div class="portfolio-dialog-content">
+      <div class="portfolio-dialog-actions">
+        <button type="button" class="btn btn-outline" id="portfolio-copy">Скопировать ссылку</button>
+        <form method="dialog"><button class="btn btn-outline">Закрыть</button></form>
+      </div>
+      <img id="portfolio-large" alt="" />
+      <p id="portfolio-caption"></p>
+      <label for="portfolio-url">Ссылка на фото</label>
+      <input id="portfolio-url" type="url" readonly />
+      <p id="portfolio-copy-status" role="status"></p>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const viewer = document.getElementById("portfolio-viewer");
+      if (typeof viewer.showModal !== "function") return;
+      const picture = document.getElementById("portfolio-large");
+      const caption = document.getElementById("portfolio-caption");
+      const address = document.getElementById("portfolio-url");
+      const status = document.getElementById("portfolio-copy-status");
+      const copy = document.getElementById("portfolio-copy");
+      const gallery = document.querySelector("[aria-labelledby='portfolio-title']");
+      const imageId = (link) => link.getAttribute("href").split("/").pop();
+
+      function show(link) {
+        const thumbnail = link.querySelector("img");
+        const url = new URL(location.href);
+        url.searchParams.set("photo", imageId(link));
+        url.hash = link.closest(".portfolio-album").id;
+        picture.src = link.href;
+        picture.alt = thumbnail.alt;
+        caption.textContent = thumbnail.alt;
+        address.value = url.href;
+        status.textContent = "";
+        viewer.showModal();
+        copy.focus();
+      }
+
+      gallery.addEventListener("click", (event) => {
+        const link = event.target.closest(".portfolio-preview");
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(link);
+      });
+
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(address.value);
+          status.textContent = "Ссылка скопирована.";
+        } catch (error) {
+          address.focus();
+          address.select();
+          status.textContent = "Скопируйте выделенную ссылку вручную.";
+        }
+      });
+
+      const url = new URL(location.href);
+      const requestedPhoto = url.searchParams.get("photo");
+      if (!requestedPhoto) return;
+      const album = document.getElementById(url.hash.slice(1));
+      const previews = (album || gallery).querySelectorAll(".portfolio-preview");
+      const requested = Array.from(previews).find((link) => imageId(link) === requestedPhoto);
+      if (requested) show(requested);
+    })();
   </script>
 </body>
 </html>

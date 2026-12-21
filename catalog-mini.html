@@ -11,6 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=174" />
+  <style>
+    #categories { scroll-margin-top: 100px; }
+    #categories .dessert-info .mini-price { margin-top: 9px; color: var(--bx); font-weight: 700; font-size: .98rem; }
+    @media (max-width: 640px) {
+      #categories { padding-block: 42px; scroll-margin-top: 76px; }
+      #categories .section-head { margin-bottom: 22px; }
+      .mini-overview { padding-block: 28px 36px; }
+      .mini-overview .subhero-inner { gap: 22px; }
+      .mini-overview .subhero-inner > .subhero-photo-card { display: none; }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -35,20 +46,20 @@
     </div>
   </header>
 
-  <section class="section subhero">
+  <section class="section subhero mini-overview">
     <div class="container">
       <nav class="breadcrumb"><a href="index.html">Главная</a> / <a href="index.html#catalog">Каталог</a> / Мини-позиции</nav>
       <div class="subhero-inner">
         <div>
           <span class="format-weight">Каталог</span>
-          <h1>Мини-позиции</h1>
+          <h1>Бенто и мини-десерты</h1>
           <p class="lead">Небольшие десерты для тех случаев, когда большой торт не нужен: угощение для двоих или для себя, приятный подарок, маленький праздник или дополнение к основному торту.</p>
           <div class="subhero-actions">
             <a href="#categories" class="btn btn-primary">Выбрать формат</a>
             <a href="https://t.me/cakesmilee" class="btn btn-outline js-tg" target="_blank" rel="noopener">Написать в Telegram</a>
           </div>
         </div>
-        <figure class="subhero-photo-card"><img src="assets/mini.png" alt="Бенто-торт и порционные десерты в стаканчиках" loading="lazy" /></figure>
+        <figure class="subhero-photo-card"><img src="assets/mini-720.webp" srcset="assets/mini-420.webp 420w, assets/mini-720.webp 720w, assets/mini-1020.webp 1020w" sizes="(max-width: 640px) 440px, 50vw" alt="Бенто-торт и порционные десерты в стаканчиках" loading="lazy" /></figure>
       </div>
     </div>
   </section>
@@ -58,18 +69,18 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Форматы</span>
-        <h2>Выберите мини-позицию</h2>
+        <h2>Выберите десерт</h2>
         <p class="section-sub">Каждый формат — на отдельной странице: размеры, вкусы, оформление и цены.</p>
       </div>
       <div class="dessert-grid">
-        <a class="dessert-card" href="catalog-bento.html"><div class="subhero-photo-card"><img src="assets/bento-birthday-blue.jpg" alt="Голубой бенто-торт с поздравительной надписью" loading="lazy" /></div><div class="dessert-info"><h3>Бенто-торты</h3><p>Мини-торт на 1–2 человек, в подарок или сюрприз.</p></div></a>
-        <a class="dessert-card" href="catalog-cake1kg.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cake-04.jpg" alt="Торт с белым кремом и зелёным декором" loading="lazy" /></div><div class="dessert-info"><h3>Торт на 1 кг</h3><p>Камерный формат на 3–5 человек.</p></div></a>
-        <a class="dessert-card" href="catalog-cupcakes.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cupcakes-14.jpg" alt="Капкейки с розовым кремом в подарочных коробках" loading="lazy" /></div><div class="dessert-info"><h3>Капкейки</h3><p>Порционные десерты с индивидуальным дизайном.</p></div></a>
-        <a class="dessert-card" href="catalog-cups.html"><div class="subhero-photo-card"><img src="assets/mini-cupcakes-dinosaurs.jpg" alt="Порционные десерты с ярким декором в виде динозавров" loading="lazy" /></div><div class="dessert-info"><h3>Десерты в стаканчиках</h3><p>Удобный формат для мероприятия.</p></div></a>
-        <a class="dessert-card" href="catalog-macarons.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/macarons-46.jpg" alt="Разноцветные макаронс в прозрачной коробке" loading="lazy" /></div><div class="dessert-info"><h3>Макаронс</h3><p>Миндальные десерты в ассортименте.</p></div></a>
-        <a class="dessert-card" href="catalog-mochi.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/mochi-67.jpg" alt="Набор классических моти" loading="lazy" /></div><div class="dessert-info"><h3>Моти</h3><p>Классические моти и Moon Cakes.</p></div></a>
-        <a class="dessert-card" href="catalog-trifle.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cookies-70.jpg" alt="Подарочная коробка Cookies MAXI" loading="lazy" /></div><div class="dessert-info"><h3>Cookies с начинкой</h3><p>Подарочные наборы MINI и MAXI.</p></div></a>
-        <a class="dessert-card" href="catalog-potato.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/potato-73.jpg" alt="Пирожные «Картошка» в форме ракушек" loading="lazy" /></div><div class="dessert-info"><h3>Пирожное «Картошка»</h3><p>Классика в авторском исполнении.</p></div></a>
+        <a class="dessert-card" href="catalog-bento.html"><div class="subhero-photo-card"><img src="assets/bento-birthday-blue.jpg" alt="Голубой бенто-торт с поздравительной надписью" loading="lazy" /></div><div class="dessert-info"><h3>Бенто-торты</h3><p>Мини-торт на 1–2 человек, в подарок или сюрприз.</p><p class="mini-price">От 2 000 ₽ · на 1–2 человек</p></div></a>
+        <a class="dessert-card" href="catalog-cake1kg.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cake-04.jpg" alt="Торт с белым кремом и зелёным декором" loading="lazy" /></div><div class="dessert-info"><h3>Торт на 1 кг</h3><p>Камерный формат на 3–5 человек.</p><p class="mini-price">3 300 ₽ + дизайн и доставка при необходимости · на 3–5 человек</p></div></a>
+        <a class="dessert-card" href="catalog-cupcakes.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cupcakes-14.jpg" alt="Капкейки с розовым кремом в подарочных коробках" loading="lazy" /></div><div class="dessert-info"><h3>Капкейки</h3><p>Порционные десерты с индивидуальным дизайном.</p><p class="mini-price">300 ₽/шт. + дополнительный декор · от 4 шт.</p></div></a>
+        <a class="dessert-card" href="catalog-cups.html"><div class="subhero-photo-card"><img src="assets/mini-cupcakes-dinosaurs.jpg" alt="Порционные десерты с ярким декором в виде динозавров" loading="lazy" /></div><div class="dessert-info"><h3>Десерты в стаканчиках</h3><p>Удобный формат для мероприятия.</p><p class="mini-price">600 ₽/шт. с базовым дизайном · от 2 шт.</p></div></a>
+        <a class="dessert-card" href="catalog-macarons.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/macarons-46.jpg" alt="Разноцветные макаронс в прозрачной коробке" loading="lazy" /></div><div class="dessert-info"><h3>Макаронс</h3><p>Миндальные десерты в ассортименте.</p><p class="mini-price">200 ₽/шт. · от 5 шт.</p></div></a>
+        <a class="dessert-card" href="catalog-mochi.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/mochi-67.jpg" alt="Набор классических моти" loading="lazy" /></div><div class="dessert-info"><h3>Моти</h3><p>Классические моти и Moon Cakes.</p><p class="mini-price">260 ₽/шт. · наборы от 1 500 ₽</p></div></a>
+        <a class="dessert-card" href="catalog-trifle.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cookies-70.jpg" alt="Подарочная коробка Cookies MAXI" loading="lazy" /></div><div class="dessert-info"><h3>Cookies с начинкой</h3><p>Подарочные наборы MINI и MAXI.</p><p class="mini-price">Наборы от 1 250 ₽ · MINI 5 шт., MAXI 12 шт.</p></div></a>
+        <a class="dessert-card" href="catalog-potato.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/potato-73.jpg" alt="Пирожные «Картошка» в форме ракушек" loading="lazy" /></div><div class="dessert-info"><h3>Пирожное «Картошка»</h3><p>Классика в авторском исполнении.</p><p class="mini-price">220 ₽/шт.</p></div></a>
       </div>
     </div>
   </section>
