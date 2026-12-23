@@ -205,11 +205,55 @@
 
   <script src="script.js?v=order-v2"></script>
   <script>
+    const fillingMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     document.querySelectorAll(".flavor-details").forEach((details) => {
+      const summary = details.querySelector("summary");
+      let animation;
+      let wantedOpen = details.open;
+
+      function clearAnimation() {
+        if (animation) {
+          animation.cancel();
+          animation = undefined;
+        }
+        details.style.removeProperty("overflow");
+      }
+
+      function setOpen(open) {
+        wantedOpen = open;
+        const start = details.getBoundingClientRect().height;
+        clearAnimation();
+
+        if (fillingMotion.matches || typeof details.animate !== "function") {
+          details.open = open;
+          return;
+        }
+
+        details.style.overflow = "hidden";
+        details.open = true;
+        const end = open ? details.getBoundingClientRect().height : summary.getBoundingClientRect().height;
+        const current = details.animate(
+          { height: [start + "px", end + "px"] },
+          { duration: 320, easing: "cubic-bezier(.22, .72, .26, 1)", fill: "both" }
+        );
+        animation = current;
+        current.onfinish = () => {
+          if (animation !== current) return;
+          details.open = open;
+          clearAnimation();
+        };
+      }
+
+      summary.addEventListener("click", (event) => {
+        event.preventDefault();
+        setOpen(!(animation ? wantedOpen : details.open));
+      });
       details.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || !details.open) return;
-        details.open = false;
-        details.querySelector("summary").focus();
+        event.preventDefault();
+        setOpen(false);
+        summary.focus();
       });
     });
   </script>
