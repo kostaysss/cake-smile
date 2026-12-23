@@ -1019,3 +1019,33 @@ h1 em, h2 em { font-family: var(--serif); }
 .request-actions .btn { white-space: normal; }
 #calcNote:empty { margin: 0; }
 .cat-card:focus-visible { outline: 3px solid var(--bx); outline-offset: 3px; }
+
+@media (forced-colors: none) {
+  .carousel { scrollbar-color: var(--bx) var(--li-line); scrollbar-width: thin; }
+  @supports selector(::-webkit-scrollbar) {
+    .carousel { scrollbar-color: auto; scrollbar-width: auto; }
+    .carousel::-webkit-scrollbar { height: 10px; }
+    .carousel::-webkit-scrollbar-track { background: var(--li-line); border-radius: 999px; }
+    .carousel::-webkit-scrollbar-thumb { background: var(--bx); border: 2px solid var(--li-line); border-radius: 999px; }
+    .carousel::-webkit-scrollbar-thumb:hover { background: var(--bx-d); }
+    .carousel::-webkit-scrollbar-button { display: none; }
+  }
+}
+
+.pp-mobile { display: none; }
+@media (max-width: 640px) {
+  #partners { padding-block: 36px; scroll-margin-top: 76px; }
+  #partners .partners-panel { border: 1px solid var(--li-line); border-radius: var(--rad-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+  #partners .pp-text { padding: 22px 20px; background: var(--cr2); color: var(--ink); }
+  #partners .pp-text::before { content: none; }
+  #partners .pp-label { color: var(--bx); }
+  #partners .pp-text h2 { color: var(--ink); font-size: clamp(1.75rem, 7vw, 2.1rem); line-height: 1.18; margin: 8px 0 12px; }
+  #partners .pp-text h2 em { color: var(--li-d); }
+  #partners .pp-lead { display: none; }
+  #partners .pp-mobile { display: block; color: var(--muted); font-size: .98rem; line-height: 1.5; }
+  #partners .pp-mobile ul { margin: 10px 0 15px; padding-inline-start: 1.15em; }
+  #partners .pp-mobile li + li { margin-top: 4px; }
+  #partners .pp-btn { padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; background: var(--bx); border-color: var(--bx); border-radius: var(--rad); line-height: 1.35; letter-spacing: .04em; white-space: normal; }
+  #partners .pp-photo { min-height: 0; height: clamp(88px, 25vw, 130px); }
+  #partners .pp-photo::after { inset: 8px; }
+}
