@@ -26,6 +26,17 @@
   <style>
     #portfolio-title { scroll-margin-top: 110px; }
     .portfolio-photos img { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    @media (forced-colors: none) {
+      .portfolio-photos { scrollbar-color: var(--bx) var(--li-line); scrollbar-width: thin; }
+      @supports selector(::-webkit-scrollbar) {
+        .portfolio-photos { scrollbar-color: auto; scrollbar-width: auto; }
+        .portfolio-photos::-webkit-scrollbar { height: 10px; }
+        .portfolio-photos::-webkit-scrollbar-track { background: var(--li-line); border-radius: 999px; }
+        .portfolio-photos::-webkit-scrollbar-thumb { background: var(--bx); border: 2px solid var(--li-line); border-radius: 999px; }
+        .portfolio-photos::-webkit-scrollbar-thumb:hover { background: var(--bx-d); }
+        .portfolio-photos::-webkit-scrollbar-button { display: none; }
+      }
+    }
     .portfolio-photos:focus:not(:focus-visible) { outline: none; }
     @media (hover: none) { .portfolio-photos:focus { outline: none; } }
     .portfolio-count { min-width: 52px; align-self: center; text-align: center; color: var(--muted); font-size: .82rem; }
