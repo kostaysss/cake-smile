@@ -1046,6 +1046,5 @@ h1 em, h2 em { font-family: var(--serif); }
   #partners .pp-mobile ul { margin: 10px 0 15px; padding-inline-start: 1.15em; }
   #partners .pp-mobile li + li { margin-top: 4px; }
   #partners .pp-btn { padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; background: var(--bx); border-color: var(--bx); border-radius: var(--rad); line-height: 1.35; letter-spacing: .04em; white-space: normal; }
-  #partners .pp-photo { min-height: 0; height: clamp(88px, 25vw, 130px); }
   #partners .pp-photo::after { inset: 8px; }
 }
