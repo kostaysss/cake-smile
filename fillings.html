@@ -32,119 +32,34 @@
     }
   </style>
   <style>
-    .flavor-tiles:has(.flavor-details) { align-items: stretch; }
-    .flavor-ph > .filling-highlight {
-      position: absolute;
-      z-index: 1;
-      inset-block-start: 16px;
-      inset-inline: 14px;
-      width: fit-content;
-      max-width: calc(100% - 28px);
-      margin: 0 auto;
-      padding: .3rem .6rem;
-      line-height: 1.25;
-      text-align: center;
-      background: #fff5e9;
-      box-shadow: 0 2px 8px rgb(58 20 32 / 12%);
-    }
-    .flavor-tiles:not(:has(.flavor-card-meta > span)) .flavor-card-meta { display: none; }
-    .flavor-card-meta {
-      display: grid;
-      place-items: center;
-      min-block-size: 2.75rem;
-    }
-    .flavor-details > summary h3 {
-      display: grid;
-      place-items: center;
-      min-block-size: 2.5em;
-      margin-block: 0;
-      overflow-wrap: anywhere;
-    }
-    @media (max-width: 760px) {
-      .flavor-card-meta { min-block-size: 3.75rem; }
-      .flavor-details > summary h3 { min-block-size: 3.75em; }
-    }
-    .flavor-tile:has(.flavor-details):hover { transform: none; }
-    .flavor-details .flavor-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: .45rem;
-      min-height: 36px;
-      margin-top: .55rem;
-      padding: .25rem .75rem;
-      border: 1px solid var(--li);
-      border-radius: 999px;
-      background: #fbf1e5;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .flavor-toggle::after { content: "+"; font-size: 1.1rem; line-height: 1; }
-    .flavor-details[open] .flavor-toggle::after { content: "−"; }
-    .flavor-details .flavor-description {
-      margin: 0 0 10px;
-      padding: clamp(12px, 1.2vw, 20px);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff9f1;
-      color: var(--ink);
-      text-align: left;
-      line-height: 1.5;
-    }
+    .flavor-tiles { gap: clamp(12px, 1.7vw, 22px); align-items: start; }
+    .section-alt .flavor-tile:has(.flavor-details) { padding: 0; overflow: hidden; border-color: var(--li-line); background: var(--cr2); }
+    .flavor-tile:has(.flavor-details):hover { transform: none; border-color: var(--li); box-shadow: var(--shadow-sm); }
+    .flavor-details .flavor-ph { border-radius: 0; aspect-ratio: 5 / 4; }
+    .flavor-details .flavor-photo { display: block; transform: none; }
+    .flavor-details .flavor-ph::after { content: none; }
+    .flavor-details .flavor-ph > .filling-highlight { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 20px); background: var(--cr2); border-color: var(--line); }
+    .flavor-details > summary > .flavor-cap { padding: 15px 16px 13px; text-align: left; }
+    .flavor-details > summary h3 { font: 400 clamp(1.05rem, 1.65vw, 1.35rem)/1.24 var(--serif); margin: 0; min-height: 2.48em; overflow-wrap: anywhere; }
+    .flavor-tiles:has(.flavor-card-meta > span) .flavor-card-meta { min-height: 1.8rem; }
+    .flavor-card-meta .filling-price { color: var(--bx); letter-spacing: normal; font-size: .92rem; }
+    .flavor-card-meta .e::after { content: none; }
+    .flavor-details .flavor-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 11px; margin-top: 8px; border: 1px solid var(--li-line); border-radius: var(--rad); background: var(--li-soft); color: var(--bx); text-decoration: none; font-weight: 700; }
+    .flavor-details .flavor-toggle::after { content: "+" / ""; flex: none; font-size: 1.15rem; }
+    .flavor-details[open] .flavor-toggle::after { content: "−" / ""; }
+    .flavor-details[open] .flavor-toggle, .flavor-details summary:hover .flavor-toggle, .flavor-details summary:focus-visible .flavor-toggle { background: var(--bx); border-color: var(--bx); color: #fff; }
+    .flavor-details .flavor-description { margin: 0 16px 16px; padding: 12px 0 0; border-top: 1px solid var(--li-line); text-align: left; color: var(--ink); line-height: 1.5; }
     .flavor-description p + p { margin-top: .55rem; }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .flavor-details[open] .flavor-description {
-        animation: reveal-flavor-description 260ms ease-out;
-      }
-      @supports (interpolate-size: allow-keywords) {
-        .flavor-details::details-content {
-          interpolate-size: allow-keywords;
-          block-size: 0;
-          overflow: clip;
-          transition: block-size 300ms ease, content-visibility 300ms allow-discrete;
-        }
-        .flavor-details[open]::details-content { block-size: auto; }
-      }
-    }
-
-    @keyframes reveal-flavor-description {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-      .flavor-label-mobile { display: none; }
-
+    .flavor-label-mobile { display: none; }
     @media (max-width: 600px) {
       .flavor-label-wide { display: none; }
       .flavor-label-mobile { display: inline; }
-
-      .flavor-tiles:has(.flavor-ph > .filling-highlight) .flavor-details .flavor-ph {
-        aspect-ratio: auto;
-        padding-block-start: 24px;
-      }
-      .flavor-ph::after { content: none; }
-      .flavor-details .flavor-photo {
-        display: block;
-        height: auto;
-        aspect-ratio: 1;
-        border-radius: 10px;
-      }
-      .flavor-ph > .filling-highlight {
-        inset-block-start: 0;
-        inset-inline: 0;
-        max-width: 100%;
-        padding: 2px 6px;
-        font-size: .625rem;
-        line-height: 1.25;
-        white-space: nowrap;
-      }
-      .flavor-details .flavor-toggle {
-        min-height: 44px;
-        padding-inline: .65rem;
-        font-size: .8125rem;
-        line-height: 1.2;
-        white-space: nowrap;
-      }
-      .flavor-card-meta { min-block-size: 2.25rem; }
+      .flavor-details .flavor-ph { aspect-ratio: 1; }
+      .flavor-details > summary > .flavor-cap { padding: 11px 10px 10px; }
+      .flavor-details > summary h3 { min-height: 3.72em; }
+      .flavor-details .flavor-toggle { padding-inline: 8px; }
+      .flavor-details .flavor-description { margin-inline: 10px; }
+      .flavor-details .flavor-ph > .filling-highlight { top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 3px 6px; font-size: .65rem; }
     }
   </style>
 </head>
@@ -290,36 +205,11 @@
 
   <script src="script.js?v=order-v2"></script>
   <script>
-    const mouseHover = matchMedia('(hover: hover) and (pointer: fine)');
-
-    document.querySelectorAll('.flavor-details').forEach((details) => {
-      const summary = details.querySelector('summary');
-      const toggle = summary.querySelector('.flavor-toggle');
-      let preview = false;
-
-      toggle.addEventListener('pointerenter', (event) => {
-        if (!mouseHover.matches || event.pointerType !== 'mouse' || details.open) return;
-        preview = true;
-        details.open = true;
-      });
-
-      details.closest('.flavor-tile').addEventListener('pointerleave', () => {
-        if (!preview) return;
-        preview = false;
+    document.querySelectorAll(".flavor-details").forEach((details) => {
+      details.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !details.open) return;
         details.open = false;
-      });
-
-      summary.addEventListener('click', (event) => {
-        if (!preview) return;
-        event.preventDefault();
-        preview = false;
-      });
-
-      details.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || !details.open) return;
-        preview = false;
-        details.open = false;
-        summary.focus();
+        details.querySelector("summary").focus();
       });
     });
   </script>
