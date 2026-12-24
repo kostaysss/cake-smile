@@ -30,6 +30,9 @@
     @media (max-width: 700px) {
       .tgal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     }
+    .pavlova-link { padding-block: 24px; text-align: center; }
+    .pavlova-link p { margin-bottom: 12px; color: var(--muted); }
+    .pavlova-link .btn { max-width: 100%; white-space: normal; }
   </style>
 </head>
 <body>
@@ -143,7 +146,7 @@
     </div>
   </section>
 
-  <div class="container"><p class="info-note">Информация о дегустации есть на <a href="catalog-pavlova.html">странице десерта «Павлова»</a>.</p></div>
+  <div class="container pavlova-link"><p>Информация о дегустации десерта «Павлова» — на отдельной странице.</p><a class="btn btn-primary" href="catalog-pavlova.html">Перейти к десерту «Павлова» →</a></div>
 
   <!-- Важно -->
   <section class="section section-alt">
