@@ -30,6 +30,9 @@
     @media (max-width: 700px) {
       .tgal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     }
+    #case-cakes .filling-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 761px) { #tasting-receive .delivery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { #case-cakes .filling-grid { gap: 8px; } #case-cakes .filling-item h3 { font-size: .9rem; } #case-cakes .filling-item p { font-size: .78rem; line-height: 1.4; } }
     .pavlova-link { padding-block: 24px; text-align: center; }
     .pavlova-link p { margin-bottom: 12px; color: var(--muted); }
     .pavlova-link .btn { max-width: 100%; white-space: normal; }
@@ -149,7 +152,7 @@
   <div class="container pavlova-link"><p>Информация о дегустации десерта «Павлова» — на отдельной странице.</p><a class="btn btn-primary" href="catalog-pavlova.html">Перейти к десерту «Павлова» →</a></div>
 
   <!-- Важно -->
-  <section class="section section-alt">
+  <section class="section section-alt" id="tasting-receive">
     <div class="container">
       <div class="section-head"><span class="eyebrow">Важно</span><h2>Как получить <em>набор</em></h2></div>
       <div class="delivery-grid">

@@ -11,6 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=dec24" />
+  <style>
+    .carousel-head:has(.decor-price) { justify-content: flex-start; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .carousel-head .decor-price { display: inline-flex; align-items: center; padding: 6px 13px; border: 1px solid var(--li-line); border-radius: 999px; background: var(--li-soft); color: var(--bx); font-size: .95rem; font-weight: 700; white-space: nowrap; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -71,7 +75,7 @@
       <div class="section-head"><span class="eyebrow">Категории</span><h2>Идеи оформления</h2></div>
 
       <div class="carousel-group">
-        <div class="carousel-head"><h3>Фигурки и герои</h3><span class="hint">от 800 ₽</span></div>
+        <div class="carousel-head"><h3>Фигурки и герои</h3><span class="hint decor-price">От 800 ₽</span></div>
         <div class="carousel" tabindex="0" role="group" aria-label="Фигурки и герои">
 
           <img class="carousel-photo" src="assets/kids-gallery-89.jpg" alt="Фигурки и герои — пример детского торта" loading="lazy" />
@@ -100,7 +104,7 @@
       </div>
 
       <div class="carousel-group">
-        <div class="carousel-head"><h3>Необычные формы</h3><span class="hint">от 500 ₽</span></div>
+        <div class="carousel-head"><h3>Необычные формы</h3><span class="hint decor-price">От 500 ₽</span></div>
         <div class="carousel" tabindex="0" role="group" aria-label="Необычные формы">
 
           <img class="carousel-photo" src="assets/kids-gallery-100.jpg" alt="Необычные формы — пример детского торта" loading="lazy" />
@@ -121,7 +125,7 @@
       </div>
 
       <div class="carousel-group">
-        <div class="carousel-head"><h3>Рисунок</h3><span class="hint">от 500 ₽</span></div>
+        <div class="carousel-head"><h3>Рисунок</h3><span class="hint decor-price">От 500 ₽</span></div>
         <div class="carousel" tabindex="0" role="group" aria-label="Рисунок">
 
           <img class="carousel-photo" src="assets/kids-gallery-107.jpg" alt="Рисунок — пример детского торта" loading="lazy" />
@@ -146,7 +150,7 @@
       </div>
 
       <div class="carousel-group">
-        <div class="carousel-head"><h3>Фотопечать</h3><span class="hint">от 500 ₽</span></div>
+        <div class="carousel-head"><h3>Фотопечать</h3><span class="hint decor-price">От 500 ₽</span></div>
         <div class="carousel" tabindex="0" role="group" aria-label="Фотопечать">
 
           <img class="carousel-photo" src="assets/kids-gallery-118.jpg" alt="Фотопечать — пример детского торта" loading="lazy" />
