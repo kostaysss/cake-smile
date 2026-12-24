@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=174" />
+  <link rel="stylesheet" href="styles.css?v=dec24" />
   <style>
     #categories { scroll-margin-top: 100px; }
     #categories .dessert-info .mini-price { margin-top: 9px; color: var(--bx); font-weight: 700; font-size: .98rem; }
@@ -53,7 +53,7 @@
         <div>
           <span class="format-weight">Каталог</span>
           <h1>Бенто и мини-десерты</h1>
-          <p class="lead">Небольшие десерты для тех случаев, когда большой торт не нужен: угощение для двоих или для себя, приятный подарок, маленький праздник или дополнение к основному торту.</p>
+          <p class="lead">Небольшие десерты для тех случаев, когда большой торт не нужен: угощение для двоих или для себя, приятный подарок, маленький праздник или дополнение к основному торту.</p><p class="lead"><strong>Срочный заказ возможен день в день</strong></p>
           <div class="subhero-actions">
             <a href="#categories" class="btn btn-primary">Выбрать формат</a>
             <a href="https://t.me/cakesmilee" class="btn btn-outline js-tg" target="_blank" rel="noopener">Написать в Telegram</a>
@@ -73,8 +73,8 @@
         <p class="section-sub">Каждый формат — на отдельной странице: размеры, вкусы, оформление и цены.</p>
       </div>
       <div class="dessert-grid">
-        <a class="dessert-card" href="catalog-bento.html"><div class="subhero-photo-card"><img src="assets/bento-birthday-blue.jpg" alt="Голубой бенто-торт с поздравительной надписью" loading="lazy" /></div><div class="dessert-info"><h3>Бенто-торты</h3><p>Мини-торт на 1–2 человек, в подарок или сюрприз.</p><p class="mini-price">От 2 000 ₽ · на 1–2 человек</p></div></a>
-        <a class="dessert-card" href="catalog-cake1kg.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cake-04.jpg" alt="Торт с белым кремом и зелёным декором" loading="lazy" /></div><div class="dessert-info"><h3>Торт на 1 кг</h3><p>Камерный формат на 3–5 человек.</p><p class="mini-price">3 300 ₽ + дизайн и доставка при необходимости · на 3–5 человек</p></div></a>
+        <a class="dessert-card" href="catalog-bento.html"><div class="subhero-photo-card"><img src="assets/bento-birthday-blue.jpg" alt="Голубой бенто-торт с поздравительной надписью" loading="lazy" /></div><div class="dessert-info"><h3>Бенто-торты</h3><p>Мини-торт на 1–2 человека.</p><p class="mini-price">От 2 000 ₽</p></div></a>
+        <a class="dessert-card" href="catalog-cake1kg.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cake-04.jpg" alt="Торт с белым кремом и зелёным декором" loading="lazy" /></div><div class="dessert-info"><h3>Торт на 1 кг</h3><p>Камерный формат на 3–5 человек.</p><p class="mini-price">3 300 ₽ + дизайн · на 3–5 человек</p></div></a>
         <a class="dessert-card" href="catalog-cupcakes.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/cupcakes-14.jpg" alt="Капкейки с розовым кремом в подарочных коробках" loading="lazy" /></div><div class="dessert-info"><h3>Капкейки</h3><p>Порционные десерты с индивидуальным дизайном.</p><p class="mini-price">300 ₽/шт. + дополнительный декор · от 4 шт.</p></div></a>
         <a class="dessert-card" href="catalog-cups.html"><div class="subhero-photo-card"><img src="assets/mini-cupcakes-dinosaurs.jpg" alt="Порционные десерты с ярким декором в виде динозавров" loading="lazy" /></div><div class="dessert-info"><h3>Десерты в стаканчиках</h3><p>Удобный формат для мероприятия.</p><p class="mini-price">600 ₽/шт. с базовым дизайном · от 2 шт.</p></div></a>
         <a class="dessert-card" href="catalog-macarons.html"><div class="subhero-photo-card"><img src="assets/mini-catalog/macarons-46.jpg" alt="Разноцветные макаронс в прозрачной коробке" loading="lazy" /></div><div class="dessert-info"><h3>Макаронс</h3><p>Миндальные десерты в ассортименте.</p><p class="mini-price">200 ₽/шт. · от 5 шт.</p></div></a>
@@ -98,12 +98,8 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="container cta-inner">
-      <h2>Не определились с форматом?</h2>
-      <p>Напишите в Telegram — подскажем, что лучше подойдёт под ваш повод и бюджет.</p>
-      <a href="https://t.me/cakesmilee" class="btn btn-light js-tg" target="_blank" rel="noopener">Написать в Telegram</a>
-    </div>
+  <section class="section" id="calc" data-order-form aria-label="Подготовьте заявку">
+    <noscript><div class="container"><p>Для оформления заказа <a href="https://t.me/cakesmilee">напишите в Telegram</a> или позвоните <a href="tel:+79819479913">8 (981) 947-99-13</a>.</p></div></noscript>
   </section>
 
   <footer class="site-footer">
@@ -135,6 +131,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=order-v2"></script>
+  <script src="script.js?v=order-v3"></script>
 </body>
 </html>

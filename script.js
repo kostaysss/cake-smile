@@ -54,6 +54,47 @@
   })();
 
   /* ===== Подготовка заявки ===== */
+  var requestMount = document.querySelector("[data-order-form]");
+  if (requestMount) {
+    requestMount.innerHTML = `
+      <div class="container">
+      <div class="calc-head">
+        <h2>Подготовьте заявку</h2>
+        <p class="section-sub">Укажите детали заказа. Готовое сообщение можно скопировать или открыть в Telegram.</p>
+      </div>
+      <form class="calc-v2" id="calcForm">
+        <div class="request-fields">
+          <label for="requestGuests">Количество гостей</label>
+          <input id="requestGuests" name="guests" type="number" inputmode="numeric" min="1" step="1" placeholder="Например, 27" required />
+          <label for="requestDate">Дата события <span>(если известна)</span></label>
+          <input id="requestDate" name="date" type="date" />
+          <label for="requestOccasion">Повод</label>
+          <select id="requestOccasion" name="occasion">
+            <option value="">Выберите повод</option><option>День рождения</option><option>Свадьба</option><option>Детский праздник</option><option>Корпоратив</option><option>Без повода</option><option>Другой повод</option>
+          </select>
+          <label for="requestFlavor">Вкус</label>
+          <select id="requestFlavor" name="taste">
+            <option value="">Помогите выбрать / нужна дегустация</option><option>Пломбир</option><option>Шоколад — вишня</option><option>Сникерс</option><option>Шоколад — банан — карамель</option><option>Манго — маракуйя</option><option>Фисташка — малина</option><option>Красный бархат с клубникой</option><option>Шоколадный с крошкой</option><option>Ряженка — брусника</option><option>Лайм — базилик — клубника</option><option>Лаванда — черника</option><option>Морковь — лимон</option><option>Тирамису</option><option>Павлова</option><option>Медовик</option><option>Наполеон</option>
+          </select>
+          <label for="requestFulfillment">Получение заказа</label>
+          <select id="requestFulfillment" name="fulfillment">
+            <option value="">Выберите способ получения</option><option>Доставка</option><option>Самовывоз</option>
+          </select>
+        </div>
+        <div class="calc-summary">
+          <label class="request-draft-label" for="requestDraft">Текст заявки</label>
+          <textarea id="requestDraft" rows="7" readonly></textarea>
+          <div class="request-actions">
+            <button type="button" class="btn btn-light" id="copyRequest">Скопировать заявку</button>
+            <a class="btn btn-primary" id="openRequest" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Открыть Telegram</a>
+          </div>
+          <p class="request-phone"><a href="tel:+79819479913">8 (981) 947-99-13</a></p>
+          <p class="calc-note" id="calcNote" role="status"></p>
+        </div>
+      </form>
+    </div>
+    `;
+  }
   var calcForm = document.getElementById("calcForm");
   if (calcForm) {
     var draft = document.getElementById("requestDraft");
@@ -61,14 +102,22 @@
     var open = document.getElementById("openRequest");
     var note = document.getElementById("calcNote");
     var guests = calcForm.elements.guests;
+    var pageName = window.location.pathname.split("/").pop();
+    var eventPages = /^(?:index|catalog-(?:wedding|birthday|kids|company)|wedding-.+)\.html$/;
+    var itemTitle = document.title.split(" — ")[0];
+    if (pageName && !eventPages.test(pageName)) guests.required = false;
 
     function updateDraft() {
       var date = calcForm.elements.date.value;
-      var parts = ["Здравствуйте! Хочу заказать торт в cake.smile."];
+      var parts = ["Здравствуйте! Хочу оформить заказ в cake.smile."];
+      if (pageName && pageName !== "index.html" && itemTitle) parts.push("Раздел: " + itemTitle);
       if (guests.value && guests.validity.valid) parts.push("Количество гостей: " + guests.value);
       if (date) parts.push("Дата события: " + date.split("-").reverse().join("."));
       if (calcForm.elements.occasion.value) parts.push("Повод: " + calcForm.elements.occasion.value);
-      parts.push("Вкус: " + (calcForm.elements.taste.value || "помогите выбрать"));
+      parts.push("Вкус: " + (calcForm.elements.taste.value || "помогите выбрать / нужна дегустация"));
+      if (calcForm.elements.fulfillment && calcForm.elements.fulfillment.value) {
+        parts.push("Получение заказа: " + calcForm.elements.fulfillment.value);
+      }
       parts.push("Подскажите, пожалуйста, по стоимости и срокам.");
       draft.value = parts.join("\n");
       open.href = TG_LINK + "?text=" + encodeURIComponent(draft.value);

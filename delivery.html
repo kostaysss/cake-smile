@@ -10,7 +10,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=174" />
+  <link rel="stylesheet" href="styles.css?v=dec24" />
+  <style>
+    .delivery-guides { display: grid; gap: 14px; margin-top: clamp(24px, 4vw, 48px); }
+    .delivery-guide { background: var(--cr2); border: 1px solid var(--li-line); border-radius: var(--rad-lg); }
+    .delivery-guide > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: clamp(16px, 3vw, 28px);
+      border-radius: inherit;
+      list-style: none;
+      color: var(--bx);
+      cursor: pointer;
+      font: 400 clamp(1.18rem, 2.3vw, 1.6rem)/1.25 var(--serif);
+    }
+    .delivery-guide > summary::-webkit-details-marker { display: none; }
+    .delivery-guide > summary::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      margin-right: 4px;
+      flex: none;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .delivery-guide[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+    .delivery-guide > summary:focus-visible { outline-offset: 3px; }
+    .delivery-guide-body { padding: 0 clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px); }
+    .delivery-guide-body h3 { margin-top: 1.3em; margin-bottom: .5em; }
+    .delivery-guide-body p + p { margin-top: .7em; }
+    .delivery-guide-body ul { padding-inline-start: 1.25em; margin-bottom: 1em; }
+    .delivery-guide-body li + li { margin-top: .35em; }
+    .delivery-card .delivery-offer { margin-top: 12px; white-space: normal; text-align: center; }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -48,7 +83,8 @@
           <div class="d-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 10h3.5L21 13v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg></div>
           <h3 id="delivery">Доставка</h3>
           <p>Доставляем по Санкт-Петербургу. Возможность доставки за город и стоимость уточним по вашему адресу. Доставка оплачивается отдельно.</p>
-          <p>Курьер Cake Smile доступен при оформлении заказа минимум за 7 дней до доставки. Также можно самостоятельно вызвать курьера или выбрать самовывоз.</p>
+          <p>Курьер Cake Smile доступен при оформлении заказа минимум за 2 дня до доставки. Также можно самостоятельно вызвать курьера или выбрать самовывоз.</p>
+          <p><strong>Стоимость доставки по Санкт-Петербургу — от 500 ₽.</strong></p>
           <p>Интервалы доставки — <strong>10:00–13:00, 13:00–16:00 и 16:00–19:00</strong>. Другое время согласуем с менеджером.</p>
         </div>
         <div class="delivery-card">
@@ -64,6 +100,58 @@
           <h3>Часы работы</h3><p>08:00–18:00. Заказы рекомендуем оформлять заранее.</p>
         </div>
       </div>
+      <div class="delivery-guides">
+        <details class="delivery-guide">
+          <summary>Хранение и транспортировка торта</summary>
+          <div class="delivery-guide-body">
+          <p>Чтобы ваш торт сохранил свой вкус и безупречный внешний вид до начала торжества, пожалуйста, соблюдайте наши рекомендации.</p>
+          <h3>Перевозка</h3>
+          <ul>
+            <li>Перевозите торт строго в горизонтальном положении, на ровной и устойчивой поверхности.</li>
+            <li>Рекомендуем размещать коробку на полу автомобиля перед пассажирским сиденьем, а не на сиденье или коленях.</li>
+            <li>В летнее время заранее охладите салон автомобиля с помощью кондиционера.</li>
+            <li>Избегайте резких торможений, поворотов и ускорений.</li>
+            <li>При переноске придерживайте коробку двумя руками за основание.</li>
+            <li>Не наклоняйте коробку и не размещайте на ней посторонние предметы.</li>
+            <li>Не оставляйте торт в припаркованном автомобиле.</li>
+            <li>При длительной транспортировке обеспечьте соблюдение температурного режима с помощью подходящего термоконтейнера или холодильного оборудования.</li>
+          </ul>
+          <p>Для перевозки многоярусных тортов и тортов со сложными конструкциями рекомендуем воспользоваться доставкой CAKESMILE.</p>
+          <h3>Хранение и подача</h3>
+          <ul>
+            <li>Сразу после получения поместите торт в холодильник.</li>
+            <li>Рекомендуемая температура хранения — от +2 до +4 °C, с учётом условий, указанных на маркировке изделия.</li>
+            <li>Храните торт в оригинальной упаковке, вдали от продуктов с резким запахом.</li>
+            <li>Не допускайте попадания прямых солнечных лучей.</li>
+            <li>Не храните торт рядом с отопительными приборами, на балконе или в морозильной камере.</li>
+            <li>Соблюдайте срок годности, указанный на упаковке.</li>
+          </ul>
+          <p>Рекомендуем достать торт из холодильника за 15–30 минут до подачи, если особенности начинки и оформления позволяют это сделать.</p>
+          <p>Общее время нахождения торта вне холодильника, включая транспортировку и подачу, не должно превышать 2 часов, а при температуре окружающей среды выше +32 °C — 1 часа.</p>
+          <p>Перед нарезкой необходимо удалить несъедобные элементы декора, топперы, крепления и поддерживающие конструкции.</p>
+          <p>При заказе многоярусного торта заранее убедитесь, что в холодильнике свадебной или банкетной площадки достаточно места для его хранения.</p>
+          <p>Если у вас возникли вопросы, свяжитесь с нашим менеджером — мы с удовольствием поможем.</p>
+          <p>С заботой о вашем празднике,<br />Cake Smile</p>
+          </div>
+        </details>
+        <details class="delivery-guide">
+          <summary>Памятка покупателя</summary>
+          <div class="delivery-guide-body">
+            <p>Пожалуйста, ознакомьтесь с важной информацией перед получением и подачей торта.</p>
+            <h3>Яркие и тёмные оттенки</h3>
+            <p>Для получения глубоких и насыщенных оттенков мы используем пищевые красители из безопасных для здоровья ингредиентов. Они могут временно оставлять пигмент на языке и губах. Очень яркие и тёмные оттенки также могут придавать покрытию небольшую горчинку, что никак не влияет на вкус и качество начинки.</p>
+            <h3>Покрытие тортов свыше 4 кг</h3>
+            <p>Торты весом свыше 4 кг мы покрываем ганашем. Это более плотное и устойчивое покрытие, которое помогает торту держать форму и безопасно перенести транспортировку. Ганаш немного слаще стандартного кремового покрытия, но для больших тортов он необходим в первую очередь для надёжности конструкции — чтобы торт доехал до вас в целости и сохранности.</p>
+            <h3>Фигурки и сахарные цветы</h3>
+            <p>Декор из мастики съедобный, однако внутри некоторых элементов может находиться каркас из несъедобных материалов. Пожалуйста, учитывайте это перед употреблением.</p>
+            <h3>Многоярусные, 3D-торты и торты нестандартной формы</h3>
+            <p>Для устойчивости такие торты могут содержать межъярусные подложки, шпажки и другие укрепляющие элементы из несъедобных материалов. Перед подачей их необходимо удалить.</p>
+            <h3>Ручная работа</h3>
+            <p>Все изделия и декор создаются вручную, поэтому возможны небольшие отличия от фотографии-референса. Сделать торт абсолютно идентичным фотографии 1:1 невозможно, но мы постараемся максимально точно передать выбранный дизайн и сохранить все важные для вас детали.</p>
+            <p>Благодарим за доверие.</p>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -74,7 +162,7 @@
         <div class="delivery-card">
           <h3>До получения заказа</h3>
           <p>Условия отмены зависят от времени до доставки. Порядок и суммы возврата описаны в разделе 4 публичной оферты.</p>
-          <p><a href="offer.html#offer-returns">Открыть публичную оферту</a></p>
+          <a class="btn btn-primary delivery-offer" href="offer.html#offer-returns">Открыть публичную оферту</a>
         </div>
         <div class="delivery-card">
           <h3>Если с заказом что-то не так</h3>
@@ -90,6 +178,10 @@
       <p>Напишите в Telegram — подскажем по доставке, самовывозу и оплате и поможем оформить заказ.</p>
       <a href="https://t.me/cakesmilee" class="btn btn-light js-tg" target="_blank" rel="noopener">Написать в Telegram</a>
     </div>
+  </section>
+
+  <section class="section" id="calc" data-order-form aria-label="Подготовьте заявку">
+    <noscript><div class="container"><p>Для оформления заказа <a href="https://t.me/cakesmilee">напишите в Telegram</a> или позвоните <a href="tel:+79819479913">8 (981) 947-99-13</a>.</p></div></noscript>
   </section>
 
   <footer class="site-footer">
@@ -121,6 +213,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=order-v2"></script>
+  <script src="script.js?v=order-v3"></script>
 </body>
 </html>

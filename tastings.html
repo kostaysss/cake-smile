@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=174" />
+  <link rel="stylesheet" href="styles.css?v=dec24" />
   <style>
     .tgal > figure,
     .tgal > figure:nth-child(2) { margin-top: 0; aspect-ratio: 3 / 4; }
@@ -27,6 +27,9 @@
     .filling-item h3 { font-family: var(--serif); font-weight: 400; font-size: 1.04rem; color: var(--ink); text-align: center; margin-top: 10px; letter-spacing: .01em; }
     @media (max-width: 900px) { .filling-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 560px) { .filling-grid { grid-template-columns: repeat(2, 1fr); } .price-card { padding: 28px 20px; } .price-card .amount { font-size: 2.4rem; } }
+    @media (max-width: 700px) {
+      .tgal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    }
   </style>
 </head>
 <body>
@@ -82,23 +85,6 @@
     </div>
   </section>
 
-  <!-- Как проходит -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Как это устроено</span>
-        <h2>Дегустация за 4 простых <em>шага</em></h2>
-        <p class="section-sub">Пробуете вкусы вживую и заказываете торт без сомнений.</p>
-      </div>
-      <div class="delivery-grid">
-        <div class="delivery-card"><h3>1. Заявка</h3><p>Напишите нам в <a href="https://t.me/cakesmilee" class="js-tg" target="_blank" rel="noopener">Telegram</a> или в любом удобном мессенджере по номеру <a href="tel:+79819479913">8 (981) 947-99-13</a>.</p></div>
-        <div class="delivery-card"><h3>2. Получение</h3><p>Забираете набор самовывозом или получаете его доставкой.</p></div>
-        <div class="delivery-card"><h3>3. Дегустация</h3><p>Пробуете 8 начинок и выбираете любимые сочетания.</p></div>
-        <div class="delivery-card"><h3>4. Заказ торта</h3><p>Определились со вкусом — собираем ваш торт под ТЗ.</p></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Условия и цены -->
   <section class="section" id="conditions">
     <div class="container">
@@ -118,20 +104,6 @@
     </div>
   </section>
 
-  <!-- Важно -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head"><span class="eyebrow">Важно</span><h2>Как получить <em>набор</em></h2></div>
-      <div class="delivery-grid">
-        <div class="delivery-card"><h3>Место</h3><p>Наш цех — производственная площадка, поэтому дегустации там не проводим. Вы получаете готовый набор и пробуете вкусы самостоятельно, в комфортной для вас обстановке.</p></div>
-        <div class="delivery-card"><h3>Самовывоз</h3><p>Заберите набор в согласованное время по адресу: проспект Металлистов, 117.</p></div>
-        <div class="delivery-card"><h3>Доставка</h3><p>Привезём набор к вам — удобно и без лишних поездок.</p></div>
-        <div class="delivery-card"><h3>Сроки</h3><p>Желательно заказать набор за 3–5 дней до желаемой даты получения.</p></div>
-      </div>
-      <p class="info-note">Дату, способ и условия получения согласуем в удобном для вас мессенджере.</p>
-    </div>
-  </section>
-
   <!-- Фото начинок для дегустации -->
   <section class="section" id="fillings-visual">
     <div class="container">
@@ -140,18 +112,18 @@
         <p class="section-sub">Ниже — все доступные бисквитные вкусы. В набор входят 8 начинок, состав уточним при заказе.</p>
       </div>
       <div class="filling-grid">
-        <div class="filling-item"><img src="assets/filling-cut-18.jpg" alt="Разрез торта: Лайм, базилик и клубника" loading="lazy" /><h3>Лайм, базилик и клубника</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-18.jpg" alt="Разрез торта: Лайм — базилик — клубника" loading="lazy" /><h3>Лайм — базилик — клубника</h3></div>
         <div class="filling-item"><img src="assets/filling-cut-10.jpg" alt="Разрез торта: Красный бархат" loading="lazy" /><h3>Красный бархат</h3><p>Клубнику можно заменить на малину или вишню.</p></div>
         <div class="filling-item"><img src="assets/filling-cut-23.jpg" alt="Разрез торта: Пломбир" loading="lazy" /><h3>Пломбир</h3><p>Хорошо сочетается с клубникой, её можно добавить в начинку.</p></div>
         <div class="filling-item"><img src="assets/filling-cut-14.jpg" alt="Разрез торта: Сникерс" loading="lazy" /><h3>Сникерс</h3></div>
-        <div class="filling-item"><img src="assets/filling-cut-11.jpg" alt="Разрез торта: Шоколад, банан и карамель" loading="lazy" /><h3>Шоколад, банан и карамель</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-11.jpg" alt="Разрез торта: Шоколад — банан — карамель" loading="lazy" /><h3>Шоколад — банан — карамель</h3></div>
         <div class="filling-item"><img src="assets/filling-cut-19.jpg" alt="Разрез торта: Шоколадный с крошкой" loading="lazy" /><h3>Шоколадный с крошкой</h3></div>
-        <div class="filling-item"><img src="assets/filling-cut-13.jpg" alt="Разрез торта: Шоколад с вишней" loading="lazy" /><h3>Шоколад с вишней</h3></div>
-        <div class="filling-item"><img src="assets/filling-cut-12.jpg" alt="Разрез торта: Манго-маракуйя" loading="lazy" /><h3>Манго-маракуйя</h3></div>
-        <div class="filling-item"><img src="assets/filling-cut-15.jpg" alt="Разрез торта: Лаванда и черника" loading="lazy" /><h3>Лаванда и черника</h3></div>
-        <div class="filling-item"><img src="assets/filling-cut-20.jpg" alt="Разрез торта: Ряженка с брусникой" loading="lazy" /><h3>Ряженка с брусникой</h3></div>
-        <div class="filling-item"><img src="assets/filling-cut-17.jpg" alt="Разрез торта: Морковный с лимоном" loading="lazy" /><h3>Морковный с лимоном</h3></div>
-        <div class="filling-item"><img src="assets/filling-cut-21.jpg" alt="Разрез торта: Фисташка с малиной" loading="lazy" /><h3>Фисташка с малиной</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-13.jpg" alt="Разрез торта: Шоколад — вишня" loading="lazy" /><h3>Шоколад — вишня</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-12.jpg" alt="Разрез торта: Манго — маракуйя" loading="lazy" /><h3>Манго — маракуйя</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-15.jpg" alt="Разрез торта: Лаванда — черника" loading="lazy" /><h3>Лаванда — черника</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-20.jpg" alt="Разрез торта: Ряженка — брусника" loading="lazy" /><h3>Ряженка — брусника</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-17.jpg" alt="Разрез торта: Морковь — лимон" loading="lazy" /><h3>Морковь — лимон</h3></div>
+        <div class="filling-item"><img src="assets/filling-cut-21.jpg" alt="Разрез торта: Фисташка — малина" loading="lazy" /><h3>Фисташка — малина</h3></div>
       </div>
     </div>
   </section>
@@ -160,14 +132,32 @@
     <div class="container">
       <div class="section-head">
         <h2>Кейс-<em>торты</em></h2>
-        <p class="section-sub">Наполеон, медовик, «Павлова» и тирамису доступны отдельно в формате кейс-торта.</p>
+        <p class="section-sub"><strong>400 ₽ за штуку.</strong> При заказе торта от 4 кг стоимость дегустации в формате кейс-тортов полностью вычитается из цены торта.</p>
+        <p class="section-sub">Наполеон, медовик и тирамису доступны отдельно в формате кейс-торта.</p>
       </div>
       <div class="filling-grid">
         <div class="filling-item"><img src="assets/tasting-napoleon.jpg" alt="Разрез торта: Наполеон" loading="lazy" /><h3>Наполеон</h3><p>Идеально сочетается с брусникой, её можно добавить в начинку.</p></div>
         <div class="filling-item"><img src="assets/filling-cut-16.jpg" alt="Разрез торта: Медовик" loading="lazy" /><h3>Медовик</h3></div>
-        <div class="filling-item"><img src="assets/filling-pavlova.jpg" alt="Разрез торта «Павлова»" loading="lazy" /><h3>Павлова</h3></div>
         <div class="filling-item"><img src="assets/filling-tiramisu.jpg" alt="Разрез торта «Тирамису»" loading="lazy" /><h3>Тирамису</h3></div>
       </div>
+    </div>
+  </section>
+
+  <div class="container"><p class="info-note">Информация о дегустации есть на <a href="catalog-pavlova.html">странице десерта «Павлова»</a>.</p></div>
+
+  <!-- Важно -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Важно</span><h2>Как получить <em>набор</em></h2></div>
+      <div class="delivery-grid">
+        <div class="delivery-card"><h3>Оформите заявку</h3><p>Напишите в <a href="https://t.me/cakesmilee">Telegram</a> или свяжитесь с нами по номеру <a href="tel:+79819479913">8 (981) 947-99-13</a>.</p></div>
+        <div class="delivery-card"><h3>Место</h3><p>Наш цех — производственная площадка, поэтому дегустации там не проводим. Вы получаете готовый набор и пробуете вкусы самостоятельно, в комфортной для вас обстановке.</p></div>
+        <div class="delivery-card"><h3>Самовывоз</h3><p>Заберите набор в согласованное время по адресу: проспект Металлистов, 117.</p></div>
+        <div class="delivery-card"><h3>Доставка</h3><p>Привезём набор к вам — удобно и без лишних поездок.</p></div>
+        <div class="delivery-card"><h3>Сроки</h3><p>Желательно заказать набор за 3–5 дней до желаемой даты получения.</p></div>
+        <div class="delivery-card"><h3>После дегустации</h3><p>Обсудим ваш индивидуальный заказ торта и отправим ссылку на предоплату.</p></div>
+      </div>
+      <p class="info-note">Дату, способ и условия получения согласуем в удобном для вас мессенджере.</p>
     </div>
   </section>
 
@@ -177,6 +167,10 @@
       <p>Напишите в удобном мессенджере по номеру <a href="tel:+79819479913">8 (981) 947-99-13</a> — оформим набор на удобную дату.</p>
       <a href="https://t.me/cakesmilee?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B4%D0%B5%D0%B3%D1%83%D1%81%D1%82%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B0%D0%B1%D0%BE%D1%80.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BF%D0%BE%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D1%8B%D0%BC%20%D0%B4%D0%B0%D1%82%D0%B0%D0%BC." class="btn btn-light js-tg" target="_blank" rel="noopener">Заказать дегустацию</a>
     </div>
+  </section>
+
+  <section class="section" id="calc" data-order-form aria-label="Подготовьте заявку">
+    <noscript><div class="container"><p>Для оформления заказа <a href="https://t.me/cakesmilee">напишите в Telegram</a> или позвоните <a href="tel:+79819479913">8 (981) 947-99-13</a>.</p></div></noscript>
   </section>
 
   <footer class="site-footer">
@@ -208,6 +202,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=order-v2"></script>
+  <script src="script.js?v=order-v3"></script>
 </body>
 </html>
