@@ -71,8 +71,8 @@
       .home .hero-d-card .hero-actions { grid-column: 1; grid-row: 5; flex-direction: column; justify-content: flex-end; gap: 8px; align-self: end; }
       .home .hero-d-card .hero-actions .btn { width: 100%; min-height: 44px; padding: 8px 7px; white-space: normal; font-size: .83rem; }
       .home .hero-d-card .hero-catalog-link { grid-column: 1; grid-row: 6; align-self: start; min-height: 44px; margin-top: 8px; padding-inline: 8px; font-size: .86rem; }
-      .home .hero-mobile-cake { display: block; grid-column: 2; grid-row: 5 / 7; align-self: center; margin: 0; overflow: hidden; border: 3px solid #fbf7f1; border-radius: 48% 48% 16px 16px / 29% 29% 16px 16px; box-shadow: 0 18px 38px -22px rgba(58,20,32,.66); }
-      .home .hero-mobile-cake img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 40%; }
+      .home .hero-mobile-cake { display: block; grid-column: 2; grid-row: 5 / 7; align-self: center; margin: 0; min-width: 0; }
+      .home .hero-mobile-cake img { display: block; width: 100%; height: clamp(190px, 62vw, 270px); object-fit: contain; object-position: center; filter: drop-shadow(0 12px 12px rgba(58,20,32,.24)); }
     }
     @media (max-width: 640px) {
       #catalog { padding-block: 46px; scroll-margin-top: 76px; }
@@ -127,7 +127,7 @@
             <p>У каждого праздника своя история. Мы создаём торты, которые становятся её частью.</p>
             <p>Безупречный вкус, индивидуальный дизайн и забота о вас на каждом этапе.</p>
           </div>
-          <figure class="hero-mobile-cake"><img src="assets/wedding-tiered-20.jpg" alt="Трёхъярусный свадебный торт с бордовым кремовым декором" width="852" height="1280" /></figure>
+          <figure class="hero-mobile-cake"><img src="assets/mobile-wedding-cake.webp" alt="Трёхъярусный свадебный торт с белыми цветами и фактурным кремовым декором" width="650" height="1013" /></figure>
           <div class="hero-actions">
             <a href="https://t.me/cakesmilee" class="btn btn-primary js-tg" target="_blank" rel="noopener">Написать в Telegram</a>
             <a href="tel:+79819479913" class="btn btn-outline">8 (981) 947-99-13</a>
