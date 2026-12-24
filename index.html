@@ -127,6 +127,31 @@
       #catalog .section-head { margin-bottom: 22px; }
       #catalog .cat-card { min-height: 210px; }
     }
+    /* Mobile hero and catalog share the same continuous colour transition. */
+    @media (max-width: 900px) {
+      .home #catalog {
+        border-top: 0;
+        padding-top: clamp(104px, 29vw, 172px);
+        background: linear-gradient(180deg, #230c19 0, #543047 36px, #a18ba8 76px, var(--li-soft) 114px);
+      }
+      .home #catalog .section-head::before { margin-bottom: 12px; }
+    }
+    @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+      .home #catalog .section-head.section-arrived {
+        animation: catalog-arrive .85s cubic-bezier(.22, .61, .36, 1) both;
+      }
+      .home #catalog .section-head.section-arrived::before {
+        animation: catalog-ornament .95s ease-out both;
+      }
+      @keyframes catalog-arrive {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes catalog-ornament {
+        from { opacity: 0; transform: scaleX(.72); }
+        to { opacity: 1; transform: scaleX(1); }
+      }
+    }
   </style>
   <script>
     if (window.matchMedia("(max-width: 900px)").matches) {
@@ -471,6 +496,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=order-v3"></script>
+  <script src="script.js?v=hero-transition"></script>
 </body>
 </html>

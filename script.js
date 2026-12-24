@@ -45,7 +45,7 @@
     var hero = document.querySelector(".hero-d");
     if (!header || !hero) return;
     var onScroll = function () {
-      var threshold = hero.offsetHeight - header.offsetHeight - 10;
+      var threshold = window.matchMedia("(max-width: 900px)").matches ? 48 : hero.offsetHeight - header.offsetHeight - 10;
       header.classList.toggle("scrolled", window.scrollY > threshold);
     };
     onScroll();
