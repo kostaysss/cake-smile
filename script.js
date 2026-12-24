@@ -53,6 +53,54 @@
     window.addEventListener("resize", onScroll);
   })();
 
+  /* Mobile home: scrub the hero-to-catalog transition with native scrolling. */
+  (function () {
+    var hero = document.querySelector(".home .hero-d");
+    var catalog = document.getElementById("catalog");
+    if (!hero || !catalog) return;
+
+    var mobile = window.matchMedia("(max-width: 900px)");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var root = document.body;
+    var frame = 0;
+
+    function clamp(value) { return Math.max(0, Math.min(1, value)); }
+    function smooth(value) { return value * value * (3 - 2 * value); }
+
+    function render() {
+      frame = 0;
+      if (!mobile.matches || reduced.matches) {
+        root.classList.remove("hero-motion");
+        return;
+      }
+
+      root.classList.add("hero-motion");
+      var heroBounds = hero.getBoundingClientRect();
+      var viewport = window.innerHeight;
+      var progress = clamp(-heroBounds.top / (heroBounds.height * .85));
+      var fade = smooth(progress);
+      var catalogBounds = catalog.getBoundingClientRect();
+      var entrance = smooth(clamp((viewport - catalogBounds.top - 60) / (viewport * .5)));
+
+      hero.style.setProperty("--hero-shift", (progress * 92).toFixed(1) + "px");
+      hero.style.setProperty("--hero-scale", (1 + progress * .09).toFixed(3));
+      hero.style.setProperty("--hero-photo-opacity", (1 - fade * .92).toFixed(3));
+      catalog.style.setProperty("--catalog-shift", ((1 - entrance) * 44).toFixed(1) + "px");
+      catalog.style.setProperty("--catalog-opacity", (.25 + entrance * .75).toFixed(3));
+      catalog.style.setProperty("--ornament-scale", (.65 + entrance * .35).toFixed(3));
+    }
+
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(render);
+    }
+
+    render();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    mobile.addEventListener("change", schedule);
+    reduced.addEventListener("change", schedule);
+  })();
+
   /* ===== Подготовка заявки ===== */
   var requestMount = document.querySelector("[data-order-form]");
   if (requestMount) {
