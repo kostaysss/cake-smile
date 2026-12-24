@@ -53,7 +53,7 @@
     window.addEventListener("resize", onScroll);
   })();
 
-  /* Mobile home: scrub the hero-to-catalog transition with native scrolling. */
+  /* Mobile home: damp scroll progress before painting the colour and motion. */
   (function () {
     var hero = document.querySelector(".home .hero-d");
     var catalog = document.getElementById("catalog");
@@ -63,38 +63,57 @@
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     var root = document.body;
     var frame = 0;
+    var lastTime = 0;
+    var current = null;
 
     function clamp(value) { return Math.max(0, Math.min(1, value)); }
     function smooth(value) { return value * value * (3 - 2 * value); }
 
-    function render() {
+    function render(time) {
       frame = 0;
       if (!mobile.matches || reduced.matches) {
         root.classList.remove("hero-motion");
+        catalog.style.removeProperty("--catalog-color");
+        catalog.style.removeProperty("--curve-shift");
+        current = null;
+        lastTime = 0;
         return;
       }
 
       root.classList.add("hero-motion");
       var heroBounds = hero.getBoundingClientRect();
       var viewport = window.innerHeight;
-      var progress = clamp(-heroBounds.top / (heroBounds.height * .85));
-      var fade = smooth(progress);
-      var catalogBounds = catalog.getBoundingClientRect();
-      var entrance = smooth(clamp((viewport - catalogBounds.top - 60) / (viewport * .5)));
+      var target = clamp(-heroBounds.top / (heroBounds.height * .9));
+      var dt = lastTime ? Math.min(time - lastTime, 64) : 16;
+      lastTime = time;
+      if (current === null) current = target;
+      current += (target - current) * (1 - Math.exp(-dt / 155));
+      if (Math.abs(target - current) < .001) current = target;
 
-      hero.style.setProperty("--hero-shift", (progress * 92).toFixed(1) + "px");
-      hero.style.setProperty("--hero-scale", (1 + progress * .09).toFixed(3));
-      hero.style.setProperty("--hero-photo-opacity", (1 - fade * .92).toFixed(3));
-      catalog.style.setProperty("--catalog-shift", ((1 - entrance) * 44).toFixed(1) + "px");
-      catalog.style.setProperty("--catalog-opacity", (.25 + entrance * .75).toFixed(3));
-      catalog.style.setProperty("--ornament-scale", (.65 + entrance * .35).toFixed(3));
+      var progress = smooth(current);
+      var entrance = smooth(clamp((current - .04) / .53));
+      var colour = [197, 175, 203].map(function (value, index) {
+        return Math.round(value + ([236, 228, 240][index] - value) * entrance);
+      });
+
+      hero.style.setProperty("--hero-shift", (progress * 32).toFixed(2) + "px");
+      hero.style.setProperty("--hero-scale", (1 + progress * .035).toFixed(4));
+      hero.style.setProperty("--hero-photo-opacity", (1 - progress * .72).toFixed(4));
+      catalog.style.setProperty("--curve-shift", ((1 - entrance) * 32).toFixed(2) + "px");
+      catalog.style.setProperty("--catalog-color", "rgb(" + colour.join(", ") + ")");
+      catalog.style.setProperty("--catalog-shift", ((1 - entrance) * 22).toFixed(2) + "px");
+      catalog.style.setProperty("--catalog-opacity", (.5 + entrance * .5).toFixed(3));
+      catalog.style.setProperty("--ornament-scale", (.85 + entrance * .15).toFixed(3));
+
+      if (current !== target) schedule();
+      else lastTime = 0;
     }
 
     function schedule() {
       if (!frame) frame = window.requestAnimationFrame(render);
     }
 
-    render();
+    schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     mobile.addEventListener("change", schedule);

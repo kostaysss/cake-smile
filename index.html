@@ -129,22 +129,44 @@
     }
     @media (max-width: 900px) {
       .home #catalog {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
         border-top: 0;
-        padding-top: clamp(90px, 24vw, 144px);
-        background: linear-gradient(180deg, #230c19 0, #68485f 38px, var(--li-soft) 94px);
+        padding-top: clamp(92px, 25vw, 150px);
+        background: var(--catalog-color, var(--li-soft));
+      }
+      .home #catalog::before,
+      .home #catalog::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .home #catalog::before {
+        inset: 0 0 auto;
+        height: 78px;
+        background: #230c19;
+      }
+      .home #catalog::after {
+        top: 0;
+        left: -20%;
+        width: 140%;
+        height: 104px;
+        border-radius: 50% 50% 0 0 / 55% 55% 0 0;
+        background: var(--catalog-color, var(--li-soft));
+        transform: translate3d(0, var(--curve-shift, 0px), 0);
       }
       .home #catalog .section-head::before { margin-bottom: 12px; }
       .home.hero-motion .hero-d-blur {
         transform: translate3d(0, var(--hero-shift, 0px), 0) scale(var(--hero-scale, 1));
         opacity: var(--hero-photo-opacity, 1);
-        will-change: transform, opacity;
       }
       .home.hero-motion .hero-d { background: #230c19; }
       .home.hero-motion #catalog .section-head {
         animation: none;
         transform: translate3d(0, var(--catalog-shift, 0px), 0);
         opacity: var(--catalog-opacity, 1);
-        will-change: transform, opacity;
       }
       .home.hero-motion #catalog .section-head::before {
         transform: scaleX(var(--ornament-scale, 1));
@@ -494,6 +516,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=hero-motion-v2"></script>
+  <script src="script.js?v=hero-motion-v3"></script>
 </body>
 </html>
