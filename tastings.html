@@ -45,7 +45,22 @@
     @media (max-width: 900px) { .filling-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 560px) { .filling-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 700px) {
-      .tgal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .tgal {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        gap: 12px;
+        max-width: none;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        scrollbar-color: var(--li) transparent;
+      }
+      .tgal > figure { scroll-snap-align: start; min-width: 0; }
+      .tgal::-webkit-scrollbar { height: 5px; }
+      .tgal::-webkit-scrollbar-thumb { background: var(--li); border-radius: 999px; }
+      .tgal::-webkit-scrollbar-track { background: transparent; }
     }
     #case-cakes .filling-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (min-width: 761px) { #tasting-receive .delivery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -102,7 +117,7 @@
         <span class="eyebrow">Набор вживую</span>
         <h2>Как выглядит наш <em>набор</em></h2>
       </div>
-      <div class="tgal">
+      <div class="tgal" role="region" aria-label="Фотографии дегустационного набора" tabindex="0">
         <figure><img src="assets/tasting-box-closed.jpg" alt="Закрытая бордовая коробка дегустационного набора" loading="lazy" /></figure>
         <figure><img src="assets/tasting-set-detail.jpg" alt="Бисквитные начинки в дегустационном наборе крупным планом" loading="lazy" /></figure>
         <figure><img src="assets/tasting-box-open.jpg" alt="Открытая коробка с дегустационным набором" loading="lazy" /></figure>
