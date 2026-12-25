@@ -84,6 +84,7 @@
       var heroBounds = hero.getBoundingClientRect();
       var viewport = window.innerHeight;
       var target = clamp(-heroBounds.top / (heroBounds.height * .9));
+      if (target === current && !lastTime) return;
       var dt = lastTime ? Math.min(time - lastTime, 64) : 16;
       lastTime = time;
       if (current === null) current = target;
@@ -223,7 +224,7 @@
     soc.className = "footer-social";
     soc.innerHTML =
       '<a href="' + TG_LINK + '" target="_blank" rel="noopener" aria-label="Telegram">' + tg + "</a>" +
-      '<a href="https://instagram.com/cake.smile" target="_blank" rel="noopener" aria-label="Instagram">' + ig + "</a>";
+      '<a href="https://www.instagram.com/cakesmile.ru/" target="_blank" rel="noopener" aria-label="Instagram">' + ig + "</a>";
     brandCol.appendChild(soc);
   }
 
@@ -252,12 +253,13 @@
     var prev = rail.querySelector(".rev-prev");
     var next = rail.querySelector(".rev-next");
     var step = function () { return Math.max(240, track.clientWidth * 0.85); };
-    if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
-    if (next) next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+    if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+    if (next) next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
     var down = false, sx = 0, sl = 0;
-    track.addEventListener("pointerdown", function (e) { down = true; sx = e.clientX; sl = track.scrollLeft; });
+    track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button !== 0) return; down = true; sx = e.clientX; sl = track.scrollLeft; });
     track.addEventListener("pointermove", function (e) { if (!down) return; track.scrollLeft = sl - (e.clientX - sx); });
     window.addEventListener("pointerup", function () { down = false; });
+    window.addEventListener("pointercancel", function () { down = false; });
   })();
 
   /* Section headings softly fade in on their first entry. */

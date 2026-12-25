@@ -2,15 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nfHuoyZ7/Kyx6kJk2dOa8NfHl8KKU/mJ0lMj1dDYRoU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Примеры дизайнов тортов cake.smile — портфолио оформлений: минимализм, цветочный, ягодный, свадебный, детский и современный стиль. Заказ в Telegram." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Примеры дизайнов — cake.smile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=request-review-v4" />
+  <link rel="stylesheet" href="styles.css?v=final-qa-v2" />
   <style>
     .portfolio-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: clamp(36px, 6vw, 72px); }
     .portfolio-index a { padding: 8px 16px; border: 1px solid var(--li-line); border-radius: 24px; background: var(--cr2); color: var(--bx); text-align: center; }
@@ -71,7 +70,7 @@
             <a href="index.html#catalog" class="btn btn-outline">В каталог</a>
           </div>
         </div>
-        <figure class="subhero-photo-card"><img src="assets/design-example-76.jpg" alt="Торт cake.smile со светлыми цветами" loading="lazy" /></figure>
+        <figure class="subhero-photo-card"><img src="assets/design-example-76.jpg" alt="Торт cake.smile со светлыми цветами" loading="eager" fetchpriority="high" decoding="async" /></figure>
       </div>
     </div>
   </section>
@@ -570,7 +569,7 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="https://t.me/cakesmilee" class="js-tg" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <a href="https://www.instagram.com/cakesmile.ru/">Instagram</a>
         <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
@@ -582,7 +581,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=request-review-v4"></script>
+  <script src="script.js?v=final-qa-v2"></script>
   <script>
     document.querySelectorAll(".portfolio-album").forEach((album) => {
       const track = album.querySelector(".portfolio-photos");
@@ -593,7 +592,9 @@
         const count = track.children.length;
         const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
         const start = step > 0 ? Math.min(count, Math.round(track.scrollLeft / step) + 1) : 1;
-        controls.querySelector(".portfolio-count").textContent = start + " / " + count;
+        const counter = controls.querySelector(".portfolio-count");
+        const label = start + " / " + count;
+        if (counter.textContent !== label) counter.textContent = label;
         const maxScroll = track.scrollWidth - track.clientWidth;
         previous.disabled = track.scrollLeft < 2;
         next.disabled = track.scrollLeft >= maxScroll - 2;
@@ -613,7 +614,14 @@
         });
       });
 
-      track.addEventListener("scroll", updateControls, { passive: true });
+      let controlsFrame = 0;
+      track.addEventListener("scroll", () => {
+        if (controlsFrame) return;
+        controlsFrame = requestAnimationFrame(() => {
+          controlsFrame = 0;
+          updateControls();
+        });
+      }, { passive: true });
       window.addEventListener("resize", updateControls);
       updateControls();
     });

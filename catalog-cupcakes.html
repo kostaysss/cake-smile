@@ -2,15 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Капкейки с индивидуальным оформлением. 300 ₽ за штуку + дополнительный декор. Заказ от 4 штук." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Капкейки — cake.smile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=request-review-v4" />
+  <link rel="stylesheet" href="styles.css?v=final-qa-v2" />
   <style>
     .cupcake-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .cupcake-option { padding: clamp(20px, 3vw, 34px); border: 1px solid var(--li-line); border-radius: var(--rad-lg); background: var(--cr2); }
@@ -66,7 +65,7 @@
             <a href="catalog-mini.html" class="btn btn-outline">Все мини-позиции</a>
           </div>
         </div>
-        <figure class="subhero-photo-card"><img src="assets/mini-catalog/cupcakes-14.jpg" alt="Капкейки с розовым кремом в подарочных коробках" loading="lazy" /></figure>
+        <figure class="subhero-photo-card"><img src="assets/mini-catalog/cupcakes-14.jpg" alt="Капкейки с розовым кремом в подарочных коробках" loading="eager" fetchpriority="high" decoding="async" /></figure>
       </div>
     </div>
   </section>
@@ -157,7 +156,7 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="https://t.me/cakesmilee" class="js-tg" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <a href="https://www.instagram.com/cakesmile.ru/">Instagram</a>
         <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
@@ -169,6 +168,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=request-review-v4"></script>
+  <script src="script.js?v=final-qa-v2"></script>
 </body>
 </html>

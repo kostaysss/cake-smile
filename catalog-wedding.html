@@ -2,15 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pVMxm/UiJulw7m0B7Fh2V434SNNv48pfqxkexnMo8PM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Свадебные торты — cake.smile. Индивидуальный проект под вашу пару: дегустация, условия заказа, от 3300 ₽/кг + дизайн и доставка. Форматы, доставка по СПб и ЛО, сертификаты для площадок." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Свадебные торты — cake.smile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=request-review-v4" />
+  <link rel="stylesheet" href="styles.css?v=final-qa-v2" />
   <style>
     #formats, #additions { scroll-margin-top: 104px; }
     .wedding-portfolio-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
@@ -68,7 +67,7 @@
             <a href="#price" class="btn btn-outline">Рассчитать стоимость</a>
           </div>
         </div>
-        <figure class="subhero-photo-card"><img src="assets/wedding-hero.jpg" alt="Свадебный торт cake.smile" /></figure>
+        <figure class="subhero-photo-card"><img src="assets/wedding-hero.jpg" alt="Свадебный торт cake.smile" loading="eager" fetchpriority="high" decoding="async" /></figure>
       </div>
     </div>
   </section>
@@ -92,7 +91,7 @@
         <a class="dessert-card" href="wedding-unusual.html"><div class="subhero-photo-card"><img src="assets/design-4.jpg" alt="Скульптурный торт в форме вишен" loading="lazy" /></div><div class="dessert-info"><h3>Необычные формы</h3><div class="meta">индивидуальный проект</div></div></a>
         <a class="dessert-card" href="wedding-desserts.html"><div class="subhero-photo-card"><img src="assets/wedding-desserts-58.jpg" alt="Торт и капкейки с кремовым декором" loading="lazy" /></div><div class="dessert-info"><h3>Торт + десерты</h3><p>Небольшой торт и дополнительные десерты для гостей.</p><div class="meta">больше вкусов · этажерки</div></div></a>
         <a class="dessert-card" href="wedding-intimate.html"><div class="subhero-photo-card"><img src="assets/wedding-intimate-69.jpg" alt="Небольшой свадебный торт с лебедями" loading="lazy" /></div><div class="dessert-info"><h3>На камерную свадьбу</h3><p>Небольшой торт для тёплого праздника в узком кругу.</p><div class="meta">камерный формат</div></div></a>
-        <a class="dessert-card" href="wedding-dopamine.html"><div class="subhero-photo-card"><img src="assets/wedding.png" alt="Яркий многоярусный свадебный торт" loading="lazy" /></div><div class="dessert-info"><h3>Дофаминовый торт</h3><p>Яркий, радостный и «вкусный» на вид дизайн.</p></div></a>
+        <a class="dessert-card" href="wedding-dopamine.html"><div class="subhero-photo-card"><img src="assets/wedding-optimized.webp" alt="Яркий многоярусный свадебный торт" loading="lazy" /></div><div class="dessert-info"><h3>Дофаминовый торт</h3><p>Яркий, радостный и «вкусный» на вид дизайн.</p></div></a>
       </div>
     </div>
   </section>
@@ -238,7 +237,7 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="https://t.me/cakesmilee" class="js-tg" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <a href="https://www.instagram.com/cakesmile.ru/">Instagram</a>
         <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
@@ -250,7 +249,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=request-review-v4"></script>
+  <script src="script.js?v=final-qa-v2"></script>
   <script>
     (() => {
       const guests = document.getElementById("wedding-guests");

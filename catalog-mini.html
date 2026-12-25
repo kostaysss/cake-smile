@@ -2,15 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Мини-позиции — cake.smile. Небольшие десерты для двоих, в подарок, на маленький праздник или в дополнение к торту: бенто, торт на 1 кг, капкейки, стаканчики, макаронс, моти, Cookies, картошка, павлова, тирамису." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Мини-позиции — cake.smile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=request-review-v4" />
+  <link rel="stylesheet" href="styles.css?v=final-qa-v2" />
   <style>
     #categories { scroll-margin-top: 100px; }
     #categories .dessert-info .mini-price { margin-top: 9px; color: var(--bx); font-weight: 700; font-size: .98rem; }
@@ -59,7 +58,7 @@
             <a href="https://t.me/cakesmilee" class="btn btn-outline js-tg" target="_blank" rel="noopener">Написать в Telegram</a>
           </div>
         </div>
-        <figure class="subhero-photo-card"><img src="assets/mini-720.webp" srcset="assets/mini-420.webp 420w, assets/mini-720.webp 720w, assets/mini-1020.webp 1020w" sizes="(max-width: 640px) 440px, 50vw" alt="Бенто-торт и порционные десерты в стаканчиках" loading="lazy" /></figure>
+        <figure class="subhero-photo-card"><img src="assets/mini-720.webp" srcset="assets/mini-420.webp 420w, assets/mini-720.webp 720w, assets/mini-1020.webp 1020w" sizes="(max-width: 640px) 440px, 50vw" alt="Бенто-торт и порционные десерты в стаканчиках" loading="eager" fetchpriority="high" decoding="async" /></figure>
       </div>
     </div>
   </section>
@@ -119,7 +118,7 @@
       <div class="footer-col">
         <h4>Контакты</h4>
         <a href="https://t.me/cakesmilee" class="js-tg" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <a href="https://www.instagram.com/cakesmile.ru/">Instagram</a>
         <span class="footer-muted">08:00–18:00</span>
         <span class="footer-muted">Город · доставка по договорённости</span>
       </div>
@@ -131,6 +130,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=request-review-v4"></script>
+  <script src="script.js?v=final-qa-v2"></script>
 </body>
 </html>

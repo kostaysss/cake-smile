@@ -2,15 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Контакты — CakeSmile, кондитерская в Санкт-Петербурге." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Контакты — cake.smile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spectral:ital,wght@1,400;1,500&family=Manrope:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=request-review-v4" />
+  <link rel="stylesheet" href="styles.css?v=final-qa-v2" />
   <style>
     #partners h1 { color: inherit; font-size: clamp(1.8rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: .65em; }
     .partner-gallery .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 46%), 1fr)); gap: 12px; }
@@ -61,7 +60,7 @@
           </div>
         </div>
         <div class="contacts-list">
-          <a class="cl-row" href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4" target="_blank" rel="noopener"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="cl-txt"><span class="clabel">Instagram</span><span class="cl-val">@cakesmile.ru</span></span></a>
+          <a class="cl-row" href="https://www.instagram.com/cakesmile.ru/" target="_blank" rel="noopener"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><span class="cl-txt"><span class="clabel">Instagram</span><span class="cl-val">@cakesmile.ru</span></span></a>
           <a class="cl-row" href="tel:+79819479913"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5c0 8.3 6.7 15 15 15 .8 0 1.5-.7 1.5-1.5v-2.6c0-.7-.5-1.3-1.2-1.5l-2.7-.5c-.6-.1-1.2.1-1.5.6l-.7.9C11.7 14 10 12.3 8.6 10l.9-.7c.5-.3.7-.9.6-1.5l-.5-2.7C9.4 4.5 8.8 4 8.1 4H5.5C4.7 4 4 4.7 4 5Z"/></svg></span><span class="cl-txt"><span class="clabel">Телефон / MAX</span><span class="cl-val">8 (981) 947-99-13</span></span></a>
           <a class="cl-row" href="mailto:cakesmile_ru@mail.ru"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span class="cl-txt"><span class="clabel">Почта</span><span class="cl-val">cakesmile_ru@mail.ru</span></span></a>
           <div class="cl-row"><span class="cl-i"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="cl-txt"><span class="clabel">Адрес</span><span class="cl-val"><a href="https://yandex.ru/maps/org/cakesmile_ru/232460557740?si=c7c5fm4rxqwjqpt8vgndkjw0hg">Санкт-Петербург, проспект Металлистов, 117</a><br />Ориентир — 4-я парадная. Вход справа через коричневую металлическую дверь с надписью «Вход для курьеров».</span></span></div>
@@ -94,7 +93,7 @@
         <span class="footer-muted">ИП Вольская Екатерина Саядовна</span>
         <span class="footer-muted">ИНН 237307075606</span>
         <a href="https://t.me/cakesmilee" class="js-tg" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://www.instagram.com/cakesmile.ru?gwpx=NXU2OHY0dm1wZGJ4">Instagram</a>
+        <a href="https://www.instagram.com/cakesmile.ru/">Instagram</a>
         <span class="footer-muted">08:00–18:00</span>
         <a href="tel:+79819479913">8 (981) 947-99-13</a>
         <a href="mailto:cakesmile_ru@mail.ru">cakesmile_ru@mail.ru</a>
@@ -107,6 +106,6 @@
       <a href="offer.html" class="footer-muted">Публичная оферта</a>
     </div>
   </footer>
-  <script src="script.js?v=request-review-v4"></script>
+  <script src="script.js?v=final-qa-v2"></script>
 </body>
 </html>
