@@ -50,7 +50,9 @@
     #case-cakes .filling-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (min-width: 761px) { #tasting-receive .delivery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 560px) { #case-cakes .filling-grid { gap: 8px; } #case-cakes .filling-item h3 { font-size: .9rem; } #case-cakes .filling-item p { font-size: .78rem; line-height: 1.4; } }
-    .pavlova-link { padding-block: 24px; text-align: center; }
+    #case-cakes { border-bottom: 0; padding-bottom: clamp(20px, 3vw, 36px); }
+    #tasting-receive { border-top: 0; padding-top: clamp(24px, 4vw, 48px); }
+    .pavlova-link { margin-top: clamp(24px, 4vw, 42px); padding-top: 22px; border-top: 1px solid var(--li-line); text-align: center; }
     .pavlova-link p { margin-bottom: 12px; color: var(--muted); }
     .pavlova-link .btn { max-width: 100%; white-space: normal; }
   </style>
@@ -176,10 +178,9 @@
         <div class="filling-item"><img src="assets/filling-cut-16.jpg" alt="Разрез торта: Медовик" loading="lazy" /><h3>Медовик</h3></div>
         <div class="filling-item"><img src="assets/filling-tiramisu.jpg" alt="Разрез торта «Тирамису»" loading="lazy" /><h3>Тирамису</h3></div>
       </div>
+      <div class="pavlova-link"><p>Информация о дегустации десерта «Павлова» — на отдельной странице.</p><a class="btn btn-primary" href="catalog-pavlova.html">Перейти к десерту «Павлова» →</a></div>
     </div>
   </section>
-
-  <div class="container pavlova-link"><p>Информация о дегустации десерта «Павлова» — на отдельной странице.</p><a class="btn btn-primary" href="catalog-pavlova.html">Перейти к десерту «Павлова» →</a></div>
 
   <!-- Важно -->
   <section class="section section-alt" id="tasting-receive">
