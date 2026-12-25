@@ -128,7 +128,7 @@
       <div class="container">
       <div class="calc-head">
         <h2>Подготовьте заявку</h2>
-        <p class="section-sub">Укажите детали заказа. Готовое сообщение можно скопировать или открыть в Telegram.</p>
+        <p class="section-sub">Укажите детали заказа. Скопируйте готовую заявку и отправьте её в Telegram или MAX.</p>
       </div>
       <form class="calc-v2" id="calcForm">
         <div class="request-fields">
@@ -154,9 +154,9 @@
           <textarea id="requestDraft" rows="7" readonly></textarea>
           <div class="request-actions">
             <button type="button" class="btn btn-light" id="copyRequest">Скопировать заявку</button>
-            <a class="btn btn-primary" id="openRequest" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Открыть Telegram</a>
             <a class="request-phone" href="tel:+79819479913">8 (981) 947-99-13</a>
-            <a class="btn btn-light request-max" href="https://web.max.ru/303255451?" target="_blank" rel="noopener">Открыть MAX</a>
+            <a class="btn btn-primary" id="openRequest" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Открыть Telegram</a>
+            <a class="btn btn-primary request-max" href="https://web.max.ru/303255451?" target="_blank" rel="noopener">Открыть MAX</a>
           </div>
           <p class="calc-note" id="calcNote" role="status"></p>
         </div>
