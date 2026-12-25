@@ -45,7 +45,62 @@
     .home #catalog .section-head::before, .home #about .section-head::before { content: ""; display: block; width: 72px; height: 32px; margin: 0 auto 8px; background: url("assets/brand-kit/ornament-11.png") center / contain no-repeat; }
     @media (min-width: 901px) {
       .hero-d-grid { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 30px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
-      .hero-d-main { padding-inline: 0; }
+      .hero-d-main { padding: 120px 0 52px; }
+      .home .hero-d::after {
+        background: linear-gradient(100deg, rgba(41, 13, 28, .92) 0%, rgba(53, 23, 41, .76) 35%, rgba(58, 24, 42, .28) 63%, rgba(30, 12, 21, .06) 100%);
+      }
+      .home .hero-d-card {
+        width: 100%;
+        max-width: 540px;
+        padding: 24px 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .home .hero-d-card .eyebrow {
+        color: var(--cr);
+        max-width: 43ch;
+        margin-bottom: 24px;
+        letter-spacing: .18em;
+        line-height: 1.7;
+      }
+      .home .hero-d-card .eyebrow::before { background: var(--li); }
+      .home .hero-d-card .hero-brand { margin-bottom: 20px; }
+      .home .hero-d-card .hero-brand img { width: min(100%, 390px); }
+      .home .hero-d-card .hero-offer {
+        color: var(--cr);
+        margin-bottom: 16px;
+        font-size: clamp(1rem, 1.2vw, 1.18rem);
+        font-weight: 600;
+      }
+      .home .hero-d-card .hero-slogan {
+        border: 0;
+        border-radius: 0;
+        padding: 19px 0 0;
+        position: relative;
+        gap: .7em;
+        max-width: 40ch;
+        color: var(--cr2);
+        font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+        line-height: 1.58;
+        text-shadow: none;
+      }
+      .home .hero-d-card .hero-slogan::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 65px;
+        height: 1px;
+        background: var(--li);
+      }
+      .home .hero-d-card .hero-actions .btn-outline {
+        border-color: rgba(255, 242, 230, .55);
+        background: transparent;
+      }
       .hero-d-photo { padding-inline: 0; justify-content: flex-end; }
       .hero-d-photo .hero-frame { width: min(100%, calc((min(64vh, 560px) - 18px) * 863 / 870 + 18px)); height: auto; }
       .hero-d-photo .hf-inner { width: 100%; height: auto; }
