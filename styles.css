@@ -760,7 +760,22 @@ body.home .site-header.scrolled .burger span { background: var(--ink); }
 }
 .wedding-review-grid img { width: 100%; height: auto; border-radius: var(--rad-lg); }
 @media (max-width: 760px) {
-  .return-grid, .wedding-review-grid { grid-template-columns: minmax(0, 1fr); }
+  .return-grid { grid-template-columns: minmax(0, 1fr); }
+  .wedding-review-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 88%;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--li) transparent;
+  }
+  .wedding-review-grid figure { min-width: 0; scroll-snap-align: start; }
+  .wedding-review-grid img { display: block; }
+  .wedding-review-grid::-webkit-scrollbar { height: 5px; }
+  .wedding-review-grid::-webkit-scrollbar-thumb { background: var(--li); border-radius: 999px; }
 }
 
 .wedding-pie-layout {
@@ -1015,8 +1030,15 @@ h1 em, h2 em { font-family: var(--serif); }
 .request-fields input, .request-fields select, #requestDraft { width: 100%; min-width: 0; padding: 10px 12px; background: white; color: var(--ink); border: 1px solid var(--li-d); border-radius: 8px; font: inherit; }
 .request-draft-label { display: block; color: white; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
 #requestDraft { display: block; resize: vertical; }
-.request-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-.request-actions .btn { white-space: normal; }
+.request-actions { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 10px 12px; margin-top: 12px; }
+.request-actions .btn { white-space: normal; min-width: 0; }
+.request-actions #copyRequest { grid-column: 1 / -1; justify-self: start; }
+.request-actions #openRequest { padding-inline: clamp(7px, 2vw, 18px); }
+.request-actions .request-phone { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; color: white; text-decoration: underline; text-underline-offset: 3px; font-size: clamp(.74rem, 3vw, 1rem); }
+@media (max-width: 360px) {
+  .request-actions { column-gap: 7px; }
+  .request-actions #openRequest { font-size: .78rem; }
+}
 #calcNote:empty { margin: 0; }
 .cat-card:focus-visible { outline: 3px solid var(--bx); outline-offset: 3px; }
 
@@ -1049,7 +1071,5 @@ h1 em, h2 em { font-family: var(--serif); }
   #partners .pp-photo::after { inset: 8px; }
 }
 
-.request-phone { margin-top: 12px; }
-.request-phone a { color: inherit; }
 [data-order-form] { scroll-margin-top: 104px; }
 @media (max-width: 1100px) { [data-order-form] { scroll-margin-top: 76px; } }

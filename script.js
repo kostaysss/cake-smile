@@ -154,8 +154,8 @@
           <div class="request-actions">
             <button type="button" class="btn btn-light" id="copyRequest">Скопировать заявку</button>
             <a class="btn btn-primary" id="openRequest" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Открыть Telegram</a>
+            <a class="request-phone" href="tel:+79819479913">8 (981) 947-99-13</a>
           </div>
-          <p class="request-phone"><a href="tel:+79819479913">8 (981) 947-99-13</a></p>
           <p class="calc-note" id="calcNote" role="status"></p>
         </div>
       </form>
