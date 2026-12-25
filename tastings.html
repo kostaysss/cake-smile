@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Дегустация в cake.smile — набор из 8 начинок за 2 500 ₽. Попробуйте вкусы до заказа торта. Стоимость набора учитывается при заказе торта от 4 кг. Самовывоз или доставка." />
+  <meta name="description" content="Дегустация в cake.smile — набор из 8 начинок за 2 500 ₽. Попробуйте вкусы до заказа торта. Зачёт 50% при заказе от 4 до 6 кг (не включая 6 кг), 100% — от 6 кг. Самовывоз или доставка." />
   <meta name="theme-color" content="#6B1F32" />
   <title>Дегустация — cake.smile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,19 +14,36 @@
   <style>
     .tgal > figure,
     .tgal > figure:nth-child(2) { margin-top: 0; aspect-ratio: 3 / 4; }
-    .price-card { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 38px; text-align: center; box-shadow: 0 24px 50px -34px rgba(58,20,32,.4); }
-    .price-card .amount { font-family: var(--serif); font-size: 3rem; color: var(--bordeaux); line-height: 1; }
-    .price-card .amount small { display: block; margin-top: 10px; font-size: 1rem; color: var(--muted); font-family: var(--sans); letter-spacing: .02em; }
-    .price-rules { list-style: none; margin: 28px auto 0; max-width: 580px; text-align: left; display: grid; gap: 14px; }
-    .price-rules li { display: flex; gap: 13px; color: var(--text); font-size: .98rem; align-items: flex-start; }
-    .price-rules li b { color: var(--bordeaux); }
-    .price-rules .mark { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--lilac-soft); border: 1px solid var(--lilac); color: var(--bordeaux); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; margin-top: 1px; }
+    #tasting-gallery { padding-bottom: clamp(14px, 2vw, 26px); }
+    #conditions { padding-top: clamp(18px, 3vw, 36px); }
+    #conditions .section-head { margin-bottom: 26px; }
+    .price-card { max-width: 780px; margin: 0 auto; background: var(--cr2); border: 1px solid var(--line); border-radius: var(--rad-lg); padding: clamp(18px, 4vw, 38px); text-align: left; box-shadow: var(--shadow-sm); }
+    .price-card h3 { font: 500 clamp(1.25rem, 3vw, 1.65rem)/1.25 var(--serif); color: var(--ink); margin: 0 0 10px; }
+    .price-card .price-label { color: var(--muted); margin: 0; }
+    .price-card .amount { font: 500 clamp(2.6rem, 6vw, 3.5rem)/1.1 var(--serif); color: var(--bx); margin: 18px 0 26px; }
+    .price-credits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--li-line); padding: 22px 0; }
+    .price-credit { display: flex; flex-direction: column; gap: 9px; padding-inline: 20px; }
+    .price-credit:first-child { padding-left: 0; border-right: 1px solid var(--li-line); }
+    .price-credit:last-child { padding-right: 0; }
+    .price-credit strong { color: var(--bx); font: 500 clamp(1.9rem, 5vw, 2.5rem)/1.15 var(--serif); }
+    .price-credit p { margin: 0; color: var(--text); line-height: 1.5; }
+    .price-credit .credit-amount { font-weight: 700; color: var(--muted); margin-top: auto; }
+    .price-rules { margin: 24px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--text); }
+    @media (max-width: 560px) {
+      .price-credit { padding-inline: 12px; }
+      .price-credit p, .price-rules { font-size: .9rem; }
+    }
+    @media (max-width: 350px) {
+      .price-credits { grid-template-columns: 1fr; gap: 16px; }
+      .price-credit { padding: 0; }
+      .price-credit:first-child { border-right: 0; border-bottom: 1px solid var(--li-line); padding-bottom: 16px; }
+    }
     .filling-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .filling-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
     .filling-item p { margin: 5px 0 0; text-align: center; }
     .filling-item h3 { font-family: var(--serif); font-weight: 400; font-size: 1.04rem; color: var(--ink); text-align: center; margin-top: 10px; letter-spacing: .01em; }
     @media (max-width: 900px) { .filling-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 560px) { .filling-grid { grid-template-columns: repeat(2, 1fr); } .price-card { padding: 28px 20px; } .price-card .amount { font-size: 2.4rem; } }
+    @media (max-width: 560px) { .filling-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 700px) {
       .tgal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     }
@@ -77,7 +94,7 @@
   </section>
 
   <!-- Как выглядит набор (галерея) -->
-  <section class="section">
+  <section class="section" id="tasting-gallery">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Набор вживую</span>
@@ -97,14 +114,27 @@
       <div class="section-head">
         <span class="eyebrow">Условия</span>
         <h2>Стоимость <em>дегустации</em></h2>
-        <p class="section-sub">В набор входит 8 начинок.</p>
       </div>
       <div class="price-card">
-        <div class="amount">2 500 ₽<small>Набор из 8 начинок</small></div>
+        <h3>Дегустационный набор CAKESMILE</h3>
+        <p class="price-label">8 авторских начинок</p>
+        <div class="amount">2 500 ₽</div>
+        <div class="price-credits">
+          <div class="price-credit">
+            <strong>50%</strong>
+            <p>Зачтём в стоимость торта весом от 4 до 6 кг, не включая 6 кг.</p>
+            <span class="credit-amount">1 250 ₽</span>
+          </div>
+          <div class="price-credit">
+            <strong>100%</strong>
+            <p>Зачтём в стоимость торта весом от 6 кг.</p>
+            <span class="credit-amount">2 500 ₽</span>
+          </div>
+        </div>
         <ul class="price-rules">
-          <li><span class="mark">1</span><span>При заказе торта <b>от 4 кг до 6 кг, не включая 6 кг</b> — <b>50% стоимости набора (1 250 ₽)</b> вычитается из цены торта.</span></li>
-          <li><span class="mark">2</span><span>При заказе торта <b>от 6 кг</b> — стоимость дегустации <b>вычитается полностью</b>.</span></li>
-          <li><span class="mark">3</span><span>Дегустацию можно заказать <b>и без последующего заказа торта</b> — в этом случае стоимость набора не возвращается.</span></li>
+          <li>Самовывоз или доставка.</li>
+          <li>Рекомендуемый срок заказа — за 3–5 дней.</li>
+          <li>Дегустацию можно заказать отдельно, без последующего заказа торта. В этом случае стоимость набора не возвращается.</li>
         </ul>
       </div>
     </div>
