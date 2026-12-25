@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#6B1F32" />
   <title>cake.smile — кондитерская ручной работы</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=max-v3" />
+  <link rel="stylesheet" href="styles.css?v=client-final-v1" />
   <style>
     .home .nav .home-mobile-link { display: none; }
     .home #catalog h2 em, .home #designs h2 em, .home #fillings h2 em, .home #tastings h2 em, .home #about h2 em {
@@ -34,7 +34,7 @@
     .home .reviews-head { font-size: clamp(1.5rem, 3vw, 2.5rem); margin: 0 0 10px; }
     .home .reviews-sub { font-weight: 700; color: var(--bx); margin-bottom: 12px; }
     .home-review-map { display: flex; justify-content: center; margin-bottom: 18px; }
-    .home #catalog .section-head::before, .home #about .section-head::before { content: ""; display: block; width: 72px; height: 32px; margin: 0 auto 8px; background: url("assets/brand-kit/ornament-11.png") center / contain no-repeat; }
+    .home #catalog .section-head::before, .home #about .section-head::before { content: ""; display: block; width: min(100%, 460px); height: 28px; margin: 0 auto 10px; background: url("assets/brand-kit/ornament-11.png") center / 84px auto no-repeat, linear-gradient(90deg, transparent, var(--li-d)) left center / calc(50% - 50px) 1px no-repeat, linear-gradient(90deg, var(--li-d), transparent) right center / calc(50% - 50px) 1px no-repeat; }
     @media (min-width: 901px) {
       .hero-d-grid { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 30px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
       .hero-d-main { padding: 120px 0 52px; }
@@ -94,7 +94,7 @@
         background: transparent;
       }
       .hero-d-photo { padding-inline: 0; justify-content: flex-end; }
-      .hero-d-photo .hero-frame { width: min(100%, calc((min(64vh, 560px) - 18px) * 863 / 870 + 18px)); height: auto; }
+      .hero-d-photo .hero-frame { width: min(100%, calc(min(64vh, 560px) * 863 / 870)); height: auto; }
       .hero-d-photo .hf-inner { width: 100%; height: auto; }
       .hero-d-card .hero-actions > .btn { flex-grow: 1; }
       .home .hero-d + .works-strip { margin-block: 24px; }
@@ -108,7 +108,7 @@
       .home .hero-offer, .home .hero-d-card .hero-slogan,
       .home .hero-d-card .hero-actions, .home .hero-d-card .hero-catalog-link { display: none; }
       .home .hero-d-blur {
-        background: url("assets/tiered-cake-decor-4.jpg") center 39% / cover no-repeat;
+        background: url("assets/hero2.jpg?v=2") 38% top / auto 82% no-repeat;
         filter: none;
         transform: none;
       }
@@ -180,7 +180,7 @@
         isolation: isolate;
         overflow: clip;
         border-top: 0;
-        padding-top: clamp(92px, 25vw, 150px);
+        padding-top: clamp(58px, 14vw, 90px);
         background: var(--catalog-color, var(--li-soft));
       }
       .home #catalog::before,
@@ -249,7 +249,7 @@
           <a href="contacts.html" class="home-mobile-link">Контакты</a>
         </div>
       </nav>
-      <div class="nav-messengers"><a class="btn btn-primary nav-cta js-tg" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Telegram</a><a class="btn btn-primary nav-cta" href="https://web.max.ru/303255451?" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div>
+      <div class="nav-messengers"><a class="header-phone" href="tel:+79819479913">8 (981) 947-99-13</a><a class="btn btn-primary nav-cta js-tg" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Telegram</a><a class="btn btn-primary nav-cta" href="https://web.max.ru/303255451?" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div><a class="header-phone-mobile" href="tel:+79819479913">8 (981) 947-99-13</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -563,6 +563,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=max-v3"></script>
+  <script src="script.js?v=client-final-v1"></script>
 </body>
 </html>

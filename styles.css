@@ -2085,3 +2085,35 @@ h1 em, h2 em { font-family: var(--serif); }
   .nav-messengers { display: none; }
   .nav.open .nav-mobile-max { margin-top: 6px; }
 }
+
+/* Client review: typography, ornaments and contact header */
+body:not(.home) h1, body:not(.home) h1 em, .section-head h2 em, .section-head h2:not(:has(em)), .showcase h2, .showcase h2 em, .calc-head h2 em { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400; letter-spacing: 0; }
+body:not(.home) h1 { font-size: clamp(2.9rem, 5.8vw, 5rem); line-height: 1.12; }
+body:not(.home) h1 em { color: inherit; }
+.section-head h2 em, .calc-head h2 em { font-size: 1.3em; line-height: 1; }
+.showcase h2 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.12; }
+.section-head::before, .calc-head::before { content: ""; display: block; width: min(100%, 460px); height: 28px; margin: 0 auto 12px; background: url("assets/brand-kit/ornament-11.png") center / 84px auto no-repeat, linear-gradient(90deg, transparent, var(--li-d)) left center / calc(50% - 50px) 1px no-repeat, linear-gradient(90deg, var(--li-d), transparent) right center / calc(50% - 50px) 1px no-repeat; }
+.section { padding-block: clamp(38px, 4.6vw, 68px); }
+.section-head { margin-bottom: clamp(24px, 4vw, 42px); }
+.header-phone { grid-column: 1 / -1; justify-self: center; font-size: .93rem; font-weight: 700; line-height: 1.2; white-space: nowrap; color: var(--bx); }
+.header-phone-mobile { display: none; }
+.nav-messengers { row-gap: 4px; }
+body.home .site-header:not(.scrolled) .header-phone, body.home .site-header:not(.scrolled) .header-phone-mobile { color: #fff; }
+.product-hero-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px; }
+.product-hero-title h1 { margin: 0; }
+.same-day { font-weight: 700; color: var(--bx); font-size: clamp(.85rem, 2.6vw, 1.15rem); line-height: 1.2; border-left: 1px solid var(--li); padding-left: 12px; }
+.rental-price { font-size: 1.3rem; font-weight: 700; color: var(--bx); }
+.subhero-photo-card .wedding-desserts-cover { object-position: center 8%; }
+.home .hero-d-photo .hero-frame { padding: 0; background: transparent; box-shadow: none; border-radius: 0; }
+.home .hero-d-photo .hf-inner { border-radius: 0; }
+.home .hero-d-photo .hf-inner::after { content: none; }
+@media (max-width: 1100px) {
+  .header-phone-mobile { display: inline-block; white-space: nowrap; font-weight: 700; font-size: clamp(.73rem, 2.8vw, .96rem); margin-left: auto; color: var(--bx); }
+  .header-inner { gap: 10px; }
+  .site-header .logo img { width: clamp(104px, 30vw, 150px); }
+}
+@media (max-width: 640px) {
+  .section { padding-block: 36px; }
+  .product-hero-title { gap: 8px 10px; }
+  .same-day { padding-left: 8px; }
+}

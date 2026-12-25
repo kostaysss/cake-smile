@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#6B1F32" />
   <title>Свадебные торты — cake.smile</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=max-v3" />
+  <link rel="stylesheet" href="styles.css?v=client-final-v1" />
   <style>
     #formats, #additions { scroll-margin-top: 104px; }
     .wedding-portfolio-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
@@ -50,7 +50,7 @@
           <a href="index.html#contacts">Контакты</a>
         </div>
       </nav>
-      <div class="nav-messengers"><a class="btn btn-primary nav-cta js-tg" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Telegram</a><a class="btn btn-primary nav-cta" href="https://web.max.ru/303255451?" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div>
+      <div class="nav-messengers"><a class="header-phone" href="tel:+79819479913">8 (981) 947-99-13</a><a class="btn btn-primary nav-cta js-tg" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Telegram</a><a class="btn btn-primary nav-cta" href="https://web.max.ru/303255451?" target="_blank" rel="noopener" aria-label="Написать в MAX">MAX</a></div><a class="header-phone-mobile" href="tel:+79819479913">8 (981) 947-99-13</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -89,7 +89,7 @@
         <a class="dessert-card" href="wedding-oval.html"><div class="subhero-photo-card"><img src="assets/wedding-oval-37.jpg" alt="Двухъярусный овальный торт с ягодами" loading="lazy" /></div><div class="dessert-info"><h3>Овальный</h3><p>Изящная форма, одно- и двухъярусный.</p><div class="meta">от 2 кг · двухъярусный от 5 кг</div></div></a>
         <a class="dessert-card" href="wedding-heart.html"><div class="subhero-photo-card"><img src="assets/wedding-heart-24.jpg" alt="Торт-сердце со свежей малиной" loading="lazy" /></div><div class="dessert-info"><h3>Сердце</h3><p>Низкий или высокий торт-сердце.</p><div class="meta">две половинки · две разные начинки</div></div></a>
         <a class="dessert-card" href="wedding-unusual.html"><div class="subhero-photo-card"><img src="assets/design-4.jpg" alt="Скульптурный торт в форме вишен" loading="lazy" /></div><div class="dessert-info"><h3>Необычные формы</h3><div class="meta">индивидуальный проект</div></div></a>
-        <a class="dessert-card" href="wedding-desserts.html"><div class="subhero-photo-card"><img src="assets/wedding-desserts-58.jpg" alt="Торт и капкейки с кремовым декором" loading="lazy" /></div><div class="dessert-info"><h3>Торт + десерты</h3><p>Небольшой торт и дополнительные десерты для гостей.</p><div class="meta">больше вкусов · этажерки</div></div></a>
+        <a class="dessert-card" href="wedding-desserts.html"><div class="subhero-photo-card"><img class="wedding-desserts-cover" src="assets/wedding-desserts-58.jpg" alt="Торт и капкейки с кремовым декором" loading="lazy" /></div><div class="dessert-info"><h3>Торт + десерты</h3><p>Небольшой торт и дополнительные десерты для гостей.</p><div class="meta">больше вкусов · этажерки</div></div></a>
         <a class="dessert-card" href="wedding-intimate.html"><div class="subhero-photo-card"><img src="assets/wedding-intimate-69.jpg" alt="Небольшой свадебный торт с лебедями" loading="lazy" /></div><div class="dessert-info"><h3>На камерную свадьбу</h3><p>Небольшой торт для тёплого праздника в узком кругу.</p><div class="meta">камерный формат</div></div></a>
         <a class="dessert-card" href="wedding-dopamine.html"><div class="subhero-photo-card"><img src="assets/wedding-optimized.webp" alt="Яркий многоярусный свадебный торт" loading="lazy" /></div><div class="dessert-info"><h3>Дофаминовый торт</h3><p>Яркий, радостный и «вкусный» на вид дизайн.</p></div></a>
       </div>
@@ -115,7 +115,7 @@
           </div>
           <div>
             <output id="wedding-estimate" for="wedding-guests" aria-live="polite">5,4–6 кг · от 17 820 ₽</output>
-            <p>Минимальный вес зависит от формата. Стоимость дизайна и доставки рассчитываем индивидуально.</p>
+            <p>Стоимость дизайна и доставки рассчитываем индивидуально.</p>
           </div>
         </div>
       </div>
@@ -249,7 +249,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=max-v3"></script>
+  <script src="script.js?v=client-final-v1"></script>
   <script>
     (() => {
       const guests = document.getElementById("wedding-guests");
