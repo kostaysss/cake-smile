@@ -154,7 +154,7 @@
           <textarea id="requestDraft" rows="7" readonly></textarea>
           <div class="request-actions">
             <button type="button" class="btn btn-light" id="copyRequest">Скопировать заявку</button>
-            <a class="request-phone" href="tel:+79819479913">8 (981) 947-99-13</a>
+            <a class="btn btn-light request-phone" href="tel:+79819479913">8 (981) 947-99-13</a>
             <a class="btn btn-primary" id="openRequest" href="https://t.me/cakesmilee" target="_blank" rel="noopener">Открыть Telegram</a>
             <a class="btn btn-primary request-max" href="https://web.max.ru/303255451?" target="_blank" rel="noopener">Открыть MAX</a>
           </div>
