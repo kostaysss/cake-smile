@@ -2075,3 +2075,13 @@ h1 em, h2 em { font-family: var(--serif); }
 
 [data-order-form] { scroll-margin-top: 104px; }
 @media (max-width: 1100px) { [data-order-form] { scroll-margin-top: 76px; } }
+
+/* Messenger links */
+.nav-messengers { display: flex; align-items: center; gap: 7px; justify-self: end; }
+.nav-messengers .nav-cta { padding-inline: 14px; }
+.contact-messengers { display: flex; flex-wrap: wrap; gap: 10px; }
+.request-actions .request-max { grid-column: 1; justify-self: stretch; }
+@media (max-width: 1100px) {
+  .nav-messengers { display: none; }
+  .nav.open .nav-mobile-max { margin-top: 6px; }
+}
