@@ -2117,3 +2117,6 @@ body.home .site-header:not(.scrolled) .header-phone, body.home .site-header:not(
   .product-hero-title { gap: 8px 10px; }
   .same-day { padding-left: 8px; }
 }
+
+/* Latin names retain the original readable brand typeface. */
+h1 .heading-latin, h2 .heading-latin, h3 .heading-latin, h4 .heading-latin { font-family: var(--serif); font-style: normal; font-weight: 400; letter-spacing: .01em; }
